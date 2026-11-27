@@ -72,13 +72,13 @@ export default function Guide() {
         </dl>
       </section>
 
-      <section aria-labelledby="prio-h">
+      {role !== "citizen" && <section aria-labelledby="prio-h">
         <h2 id="prio-h" className="mb-2 text-2xl">{t("guide.prioTitle")}</h2>
         <p className="mb-4 text-ink-soft">{t("guide.prioIntro")}</p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {prio.map((x) => <li key={x.k} className="rounded-2xl border border-line bg-white p-4"><b>{x.k}</b><p className="mt-1 text-sm text-ink-soft">{x.d}</p></li>)}
         </ul>
-      </section>
+      </section>}
 
       <section aria-labelledby="faq-h">
         <h2 id="faq-h" className="mb-4 text-2xl">{t("guide.faqTitle")}</h2>

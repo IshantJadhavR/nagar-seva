@@ -1,697 +1,616 @@
-# Nagar Seva – Multilingual Civic Complaint Triage System (English + Hindi)
+# Nagar Seva — Multilingual Civic Complaint Triage and Auto-Routing
 
-> A citizen writes a civic problem (pothole, garbage, water leak…) in **English or Hindi**.
-> The system reads it, picks the **department**, decides the **priority**, checks the **location**,
-> and sends it to the right officer. **When it is not sure, or the problem is dangerous, a human decides.**
+> Report a civic problem with a **photo** and/or a few words in **English, Hindi or Marathi**.
+> AI reads the text and the photo, finds the problem, sends it to the right municipal department, and keeps a
+> **human in control** whenever the AI is not sure.
 
-Built as a B.Tech final-year project. Everything used is **free and open source**.
+*B.Tech final-year project, Department of Computer Engineering, Sanjivani College of Engineering, Kopargaon (Group 21).*
 
 ---
 
 ## Table of contents
 
-1. [What problem does it solve?](#1-what-problem-does-it-solve)
+1. [What is Nagar Seva?](#1-what-is-nagar-seva)
 2. [Main features](#2-main-features)
-3. [The three roles](#3-the-three-roles)
-4. [How a complaint travels (the logic)](#4-how-a-complaint-travels-the-logic)
-5. [Architecture](#5-architecture)
-6. [Technology used (and why)](#6-technology-used-and-why)
-7. [Project folder structure](#7-project-folder-structure)
-8. [Quick start (Windows)](#8-quick-start-windows)
-9. [Configuration (`.env`)](#9-configuration-env)
-10. [Database](#10-database)
-11. [Demo logins](#11-demo-logins)
-12. [The AI model in detail](#12-the-ai-model-in-detail)
-13. [Priority engine in detail](#13-priority-engine-in-detail)
-14. [Location intelligence in detail](#14-location-intelligence-in-detail)
-15. [Complaint status life-cycle](#15-complaint-status-life-cycle)
-16. [Privacy and safety rules](#16-privacy-and-safety-rules)
-17. [API endpoints](#17-api-endpoints)
-18. [Database tables](#18-database-tables)
-19. [Tests](#19-tests)
-20. [Frontend pages](#20-frontend-pages)
-21. [Glossary – every term explained](#21-glossary--every-term-explained)
-22. [Troubleshooting](#22-troubleshooting)
-23. [Honest limitations](#23-honest-limitations)
-24. [Future work](#24-future-work)
-25. [Working with GitHub](#25-working-with-github)
+3. [How it works (simple explanation)](#3-how-it-works-simple-explanation)
+4. [The AI models](#4-the-ai-models)
+5. [Technology used](#5-technology-used)
+6. [Project folder structure](#6-project-folder-structure)
+7. [**Run it on your own laptop (step by step)**](#7-run-it-on-your-own-laptop-step-by-step)
+8. [Demo accounts and a quick tour](#8-demo-accounts-and-a-quick-tour)
+9. [Settings (`.env`)](#9-settings-env)
+10. [Optional: PostgreSQL instead of SQLite](#10-optional-postgresql-instead-of-sqlite)
+11. [Run the tests](#11-run-the-tests)
+12. [Retrain the models (optional)](#12-retrain-the-models-optional)
+13. [API overview](#13-api-overview)
+14. [Privacy and safety](#14-privacy-and-safety)
+15. [Troubleshooting](#15-troubleshooting)
+16. [Honest limitations and future work](#16-honest-limitations-and-future-work)
+17. [Glossary](#17-glossary)
+18. [Team, credits and licence](#18-team-credits-and-licence)
 
 ---
 
-## 1. What problem does it solve?
+## 1. What is Nagar Seva?
 
-In a city office, hundreds of complaints arrive every day.
+In many towns, complaints about potholes, garbage, blocked drains or broken streetlights arrive in large numbers.
+Staff read each one, decide which department should handle it, and forward it by hand. Dangerous cases wait in the same
+queue as minor ones, and citizens rarely know who is working on their complaint.
 
-- Staff read each complaint by hand and decide which department should get it. This is **slow**.
-- A dangerous problem (an open drain next to a school) waits in the **same line** as a small one.
-- Citizens do not know **who is handling** their complaint or what happened to it.
-- Addresses written in words are often **wrong or unclear**, so officers waste time finding the place.
+**Nagar Seva** automates the boring part and keeps people for the judgement part:
 
-**Nagar Seva** fixes this with: automatic department selection, an **explainable** priority score,
-map-based location checks, a human review step for anything risky, and a full status history that the
-citizen can see.
-
----
+* A citizen takes a photo, marks the place on a map and (optionally) types a few words.
+* The system works out the problem (Roads, Garbage, Water Supply, Drainage, Streetlight, Public Health,
+  Encroachment or Other) and picks the department and an officer.
+* If the AI is **unsure**, the text and photo **disagree**, or the case is an **emergency**, a person (the admin) decides.
+* The citizen follows every step until the problem is fixed and then confirms or reopens the complaint.
 
 ## 2. Main features
 
-| Feature | In simple words |
+| For | What you can do |
 |---|---|
-| English + Hindi | The whole website and the complaint reading work in both languages. Switch with the **EN / हिन्दी** button. |
-| Automatic department | The AI reads the text and picks one of **8 categories**, each linked to a department. |
-| Explained priority | High / Medium / Low / Critical, with a **points breakdown** so nobody has to trust a black box. |
-| Human in the loop | Low confidence, category "Other", and critical complaints always go to a person. |
-| Map pin | The citizen drops a pin on an OpenStreetMap map. |
-| Location checks | Nearby school / hospital / main road add priority points. Typed address vs pin and photo GPS vs pin are compared. |
-| Photo upload | Optional photo of the problem. |
-| Wrong-location flow | An officer can report a wrong location; the admin fixes the pin. |
-| Ask admin for help | An officer who cannot find the place can ask the admin, who may share the citizen's phone for that one complaint. |
-| Reject option | The admin can reject fake or duplicate complaints with a written reason (the record is kept). |
-| Status tracking | The citizen sees every change in a history timeline. |
-| Rate and reopen | After resolution the citizen can confirm, rate, or reopen. |
-| Role-based entry points | Separate Citizen / Officer / Admin cards on the front page and tabs on the login page. |
-| User guide | Public bilingual guide at `/guide`. |
-| Analytics | Admin charts: counts by category, priority and status. |
-| Real database | PostgreSQL (SQLite for tests), plus a CSV export script. |
+| **Citizen** | Register and log in. Report with a photo and a map pin (words are optional). Use the app in **English, Hindi or Marathi**. See where the complaint was sent, follow its history, confirm or reopen it. |
+| **Officer** | See complaints assigned to your department and ward. Mark **Start work** and **Resolved** with a note. Report a **wrong location** or ask the admin for help. |
+| **Admin** | Review the queue of uncertain or urgent complaints and choose the correct category. Fix wrong locations. Reply to officer help requests. Reject fake or duplicate complaints with a reason. See analytics. Change which department handles each category. |
 
----
+Other highlights:
 
-## 3. The three roles
+* **Photo-first form.** A clear photo is often enough. The photo's own GPS location can place the map pin.
+* **Location-based priority.** Complaints near a school, hospital, bus/railway station or market are marked **High priority**.
+* **Safe by design.** Citizens never see priority or model confidence. The admin always has the last word.
+* **Free to run.** Only free tools and free map services (OpenStreetMap) are used.
 
-| Role | Who | What they can do |
+## 3. How it works (simple explanation)
+
+### 3.1 What the citizen sees (outside)
+
+```
+Take a photo  ->  Tap the map to mark the spot  ->  (optional) type a few words  ->  Submit
+                                      |
+        "Sent to Public Works Department"   or   "Our team will check it first"
+                                      |
+          Track status  ->  Officer fixes it  ->  Citizen confirms or reopens
+```
+
+### 3.2 What the system does (inside)
+
+```
+ Citizen: photo + map pin + optional text
+            |
+  +---------+----------+
+  |                    |
+ TEXT                 PHOTO
+ MuRIL reads it       MobileNetV3 looks at it
+ (8 categories)       (Roads / Garbage / Drainage / Streetlight / Unclear)
+  |                    |
+  +---------+----------+
+            |
+   FUSION RULES  (plain if/else, easy to explain)
+            |
+   CONFIDENCE GATE  -> sure enough?  --- yes --> assign department + officer automatically
+            |
+            no / photo disagrees / emergency phrase
+            v
+   ADMIN REVIEW QUEUE (a person chooses the category)
+
+ Separately: PRIORITY = is the pin within 200 m of a school, hospital, station or market?
+```
+
+### 3.3 What "confidence" means
+
+The text model gives every complaint a percentage for each category, for example
+`Roads 89%, Other 4%, Garbage 3% ...`. The top percentage is the **confidence**.
+
+A complaint is sent to an officer **automatically** only if all three checks pass:
+
+1. **Sure enough:** top confidence is at least **0.85**.
+2. **Clear winner:** the top category beats the second one by at least **0.10**.
+3. **Not "Other":** vague complaints always go to a person.
+
+Anything else goes to the **admin review queue**. Emergency phrases such as *open manhole* or *live wire* always go to a
+person, however confident the model is. The threshold (0.85) was chosen from a coverage-versus-accuracy curve on
+validation data (`ml/muril_gate_curve.py`). On the new English/Hindi/Marathi test set about **79% of complaints were routed
+automatically and about 94% of those were correct**; the rest went to a person on purpose.
+
+### 3.4 When the photo and the text disagree, or one of them fails
+
+The photo is **evidence, not the decider**. A photo counts only if it shows one of the four known problems with at least
+**60%** confidence (`IMAGE_MIN_CONF`).
+
+| Situation | Result |
+|---|---|
+| Photo only (no text), photo clear | Category from the photo, routed automatically |
+| Photo only, photo unclear or under 60% | Admin review |
+| Text given, photo unclear | Photo ignored, the text rules decide as usual |
+| Text sure and the photo agrees | Routed automatically |
+| Text sure, but the photo shows a different known problem | **Admin review**, both answers shown to the reviewer |
+| Text says "Other" (vague), photo clear | Category from the photo, routed automatically |
+| Text unsure, photo matches the runner-up category (text at least 40%) | The photo breaks the tie, routed automatically |
+| Text unsure, photo matches nothing useful | Admin review |
+| Text category has no photo class (Water Supply, Public Health, Encroachment) | The photo is only shown to the admin as a hint |
+
+More detail is in [`docs/ROUTING_AND_PRIORITY.md`](docs/ROUTING_AND_PRIORITY.md).
+
+### 3.5 How priority works
+
+Priority depends on **location only**, never on a guess by the AI. A complaint is **High priority** if its pin is within
+**200 m** of a school or college, hospital or clinic, bus station, railway station or marketplace (found with
+OpenStreetMap). Everything else is Normal and has no label. Staff can open *Details* to see exactly which place caused it.
+Citizens never see priority.
+
+## 4. The AI models
+
+### 4.1 Text model: MuRIL (fine-tuned)
+
+* **What it is:** *MuRIL* (Multilingual Representations for Indian Languages) is a BERT-style Transformer from Google,
+  pre-trained on English and many Indian languages including Hindi and Marathi. We use `google/muril-base-cased`
+  (12 layers, about 237 million parameters).
+* **How it reads a complaint:** the text is cut into word pieces (tokenizer), every piece becomes 768 numbers
+  (embedding), 12 Transformer layers let the words look at each other (attention), the first special token `[CLS]`
+  summarises the sentence, and a small new layer with softmax turns that summary into 8 percentages.
+* **Fine-tuning:** about 6,400 labelled complaints (English, Hindi, Marathi), 4 epochs, batch 16, learning rate 3e-5,
+  AdamW, 10% warm-up, 96 tokens maximum. The best epoch is chosen on a separate validation set. Sentences that appear in
+  validation or test are removed from training. A *temperature* (about 1.009) is fitted on the validation set so that
+  "90% sure" really means about 90%.
+* **Backup:** if MuRIL or PyTorch is not available, a lightweight **TF-IDF (character 2–5 grams) + calibrated Logistic
+  Regression** model (`ml/models/model.joblib`) is used automatically.
+
+### 4.2 Photo model: MobileNetV3-Large (fine-tuned)
+
+* **What it is:** a small, fast **CNN** (convolutional neural network) from Google, about 5.4 million parameters, so it
+  runs on a normal CPU. It is a computer-vision deep-learning model that *learns* its own filters, unlike classic image
+  processing (resize, blur) which uses fixed rules.
+* **Classes:** Drainage, Garbage, Roads, Streetlight, **Unclear** (no complaint visible).
+* **Fine-tuning:** it starts from weights pre-trained on ImageNet (transfer learning). Phase 1: 3 epochs training only
+  the new last layer (learning rate 1e-3). Phase 2: 8 epochs on the whole network (learning rate 1e-4). Random crop,
+  flip and colour jitter, class weights and label smoothing are used, and a temperature (about 0.57) calibrates the
+  confidence. At prediction time the photo and its mirror image are averaged.
+* **Data:** 2,671 photos from public datasets (QR4Change potholes and garbage, a drain-overflow set, Flood10k, a Chennai
+  streetlight set), split 70/15/15 with near-duplicates removed. The file `ml/data_images/final/manifest.csv`
+  (created when you build the dataset) lists the source of every image.
+
+### 4.3 Results
+
+| Model | Test set | Result |
 |---|---|---|
-| **Citizen** | Any person | Sign up, report a problem (text, map pin, optional photo and phone), track status, confirm / rate / reopen, edit profile and phone. Sees **only their own** complaints. |
-| **Officer** | Department staff | See complaints assigned to them (most urgent first), move status `assigned → in_progress → resolved` (a note is required to resolve), report a wrong location, ask the admin for help. Sees the citizen's phone **only if the admin shared it**. |
-| **Admin** | Control-room head | Review the queue of complaints the AI was unsure about, assign a department / officer, fix locations, reject complaints, answer help requests, edit the category → department table, see analytics. Always sees the citizen's phone. |
+| MuRIL (text) | New English/Hindi/Marathi test, 180 rows | **88.3%** accuracy (English 91.5%, Hindi 85.2%, Marathi 88.3%) |
+| TF-IDF + Logistic Regression (baseline) | Same 180 rows | 73.3% accuracy |
+| MuRIL | Older English/Hindi template test (1,200) and external test (1,344) | 98.4% and 97.6% (easier, template-style text) |
+| MobileNetV3 (photo) | 405 test photos | **93.1%** accuracy, macro-F1 92.6% |
+| Confidence gate at 0.85 | New test set | about 79% auto-routed, about 94% of those correct |
 
-Only **citizens** can sign up themselves. Officer and admin accounts are created by the administration
-(seeded in `backend/app/seed.py`). A login attempt through the wrong role tab returns a clear message.
+Full numbers are in `ml/reports/` (`muril_vs_tfidf.json`, `image_metrics.json`, `muril_gate_curve.json`, charts).
 
----
+> **Please read:** the photo test images come from the **same public sources** as the training images, and no test with
+> real citizen photos has been done yet. Part of the text data is generated. Water Supply, Public Health and
+> Encroachment have no photo class. See [section 16](#16-honest-limitations-and-future-work).
 
-## 4. How a complaint travels (the logic)
+## 5. Technology used
 
-```
- Citizen writes complaint (text + map pin + optional photo)
-            │
-            ▼
- 1. LANGUAGE   detect English or Hindi (Devanagari letters)
-            │
-            ▼
- 2. AI CLASSIFIER  → probability for each of the 8 categories
-            │
-            ▼
- 3. PRIORITY ENGINE (rules)  → points → High / Medium / Low   (+ Critical for emergencies)
-            │      uses: category risk, danger words, location, days open, repeat reports
-            ▼
- 4. LOCATION CHECKS  → school/hospital/main road nearby, address vs pin, photo GPS vs pin
-            │
-            ▼
-        Sure and safe?
-       ┌───────┴────────┐
-      YES               NO  (low confidence, close top-2, "Other", critical)
-       │                 │
-       ▼                 ▼
- AUTO-ROUTE        ADMIN REVIEW QUEUE
- category→department   admin decides category / department
- → officer with the     → officer assigned
-   fewest open cases
-       └───────┬────────┘
-               ▼
- OFFICER visits → in_progress → resolved   (can report wrong location / ask admin for help)
-               ▼
- CITIZEN sees every status change → confirms (closed) or reopens
-```
+| Part | Tools |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS v4, i18next (English / Hindi / Marathi), Leaflet maps |
+| Backend | Python, FastAPI, SQLAlchemy 2, JWT login (PyJWT), bcrypt password hashing, Pillow (photo GPS) |
+| Database | SQLite by default (no setup); PostgreSQL optional via Docker |
+| AI | PyTorch, Hugging Face Transformers (MuRIL), torchvision (MobileNetV3), scikit-learn (TF-IDF + Logistic Regression) |
+| Free outside services | OpenStreetMap tiles, Nominatim (address lookup), Overpass (nearby places) |
+| Tests | pytest, httpx |
 
-**The routing rule in one sentence:** a complaint is auto-routed only if the AI confidence is
-**≥ 0.64**, the best category beats the second best by **≥ 0.10**, the category is **not "Other"**, and
-the text has **no critical emergency phrase**. Otherwise a human decides.
-
-**Officer choice:** an officer of the same department, preferring the same ward, with the **fewest open
-complaints** (`assigned`, `in_progress`, `reopened`).
-
-Every admin correction is stored in the `corrections` table so it can become **future training data**.
-
----
-
-## 5. Architecture
+## 6. Project folder structure
 
 ```
-┌──────────────┐   ┌──────────────┐   ┌──────────────┐
-│   Citizen    │   │   Officer    │   │    Admin     │      (web browser)
-└──────┬───────┘   └──────┬───────┘   └──────┬───────┘
-       └──────────────────┼──────────────────┘
-                          ▼
-┌─────────────────────────────────────────────────────────┐
-│ FRONTEND  React 18 + TypeScript + Vite + Tailwind        │
-│ i18next (EN/हिन्दी) · Leaflet map · role-based pages      │
-└──────────────────────────┬──────────────────────────────┘
-                           │  HTTPS · JSON · JWT login token
-                           ▼
-┌─────────────────────────────────────────────────────────┐
-│ BACKEND  FastAPI (Python)                                │
-│  routers:  auth · complaints · officer · admin · geo ·   │
-│            public                                        │
-│  services: classifier · severity (priority) · routing ·  │
-│            geo (location) · common                       │
-└───────┬───────────────┬─────────────────┬───────────────┘
-        ▼               ▼                 ▼
- PostgreSQL DB     Photo files       Free outside services
- (users, complaints, (backend/uploads) OpenStreetMap tiles,
-  history, audit,                     Nominatim, Overpass
-  geo_cache …)
-        ▲
- ML model file  ml/models/model.joblib  (loaded by the classifier service)
-```
-
-The **browser never calls OpenStreetMap services directly for lookups**; the **server** does, so results
-can be cached and rate-limited.
-
----
-
-## 6. Technology used (and why)
-
-| Part | Tool | Why we chose it |
-|---|---|---|
-| Server | **FastAPI** (Python) | Fast, simple, gives automatic API documentation at `/docs` |
-| Database | **PostgreSQL** (SQLite for tests / zero-setup) | Real multi-user database, free |
-| Database access | **SQLAlchemy 2** | Python classes instead of hand-written SQL |
-| Login | **JWT** tokens + **bcrypt** password hashes | Standard and safe; passwords are never stored as text |
-| Frontend | **React 18 + TypeScript + Vite** | Modern, fast, errors caught while coding |
-| Styling | **Tailwind CSS v4** | Quick, consistent design |
-| Languages | **i18next / react-i18next** | Switch English ↔ Hindi on every page |
-| Maps | **Leaflet** + **OpenStreetMap** | Free, no API key needed |
-| Icons | **lucide-react** | Clean icon set |
-| ML | **scikit-learn** (TF-IDF + Logistic Regression), **joblib**, pandas, matplotlib | Light, explainable, runs on a laptop |
-| Images | **Pillow** | Reads GPS data stored inside a photo (EXIF) |
-| Tests | **pytest**, **httpx** | Automatic checking of the backend |
-| Config | **python-dotenv** | Reads secrets from a `.env` file |
-
----
-
-## 7. Project folder structure
-
-```
-complaint-triage/
-├── README.md                  ← this file
-├── .env.example               ← template for your secrets (copy to .env)
-├── .gitignore                 ← files Git must NOT upload (.env, node_modules, uploads…)
-├── requirements.txt           ← all Python packages
-├── docker-compose.yml         ← optional ready-made PostgreSQL in Docker
-├── CLAUDE.md                  ← notes file used during development
-│
-├── backend/                   ← the server (FastAPI)
-│   ├── export_data.py         ← writes every table to CSV files (open in Excel)
+nagar-seva/
+├── backend/
 │   ├── app/
-│   │   ├── main.py            ← starts the app, connects routers, seeds data on start-up
-│   │   ├── config.py          ← settings read from environment / .env
-│   │   ├── database.py        ← database connection, sessions, adds new columns automatically
-│   │   ├── models.py          ← database tables (users, complaints, …)
-│   │   ├── schemas.py         ← rules for incoming/outgoing data (validation)
-│   │   ├── auth.py            ← password hashing, JWT tokens, role checks
-│   │   ├── seed.py            ← creates departments, categories and demo users
-│   │   ├── routers/           ← the web addresses (endpoints)
-│   │   │   ├── auth_router.py ← register, login, profile, phone, password
-│   │   │   ├── complaints.py  ← predict, create, my complaints, photo, confirm, reopen
-│   │   │   ├── officer.py     ← officer list, status update, wrong location, ask for help
-│   │   │   ├── admin.py       ← review queue, route, reject, fix location, analytics, settings
-│   │   │   ├── geo_router.py  ← map check and photo GPS check
-│   │   │   └── public.py      ← public statistics for the front page
-│   │   └── services/          ← the "brains"
-│   │       ├── classifier.py  ← loads the AI model and predicts the category
-│   │       ├── severity.py    ← priority engine (rules and points)
-│   │       ├── routing.py     ← auto-route vs human, officer choice, repeat-report count
-│   │       ├── geo.py         ← OpenStreetMap lookups, caching, photo GPS
-│   │       └── common.py      ← shared helpers (output format, history, audit log)
-│   └── tests/                 ← 41 automatic tests
-│       ├── conftest.py        ← test set-up (uses a temporary SQLite file)
-│       ├── test_api.py        ← end-to-end API tests
-│       ├── test_geo.py        ← location feature tests (OSM replaced by fakes)
-│       └── test_severity.py   ← priority engine tests
-│
-├── frontend/                  ← the website (React)
-│   ├── package.json           ← JavaScript packages and scripts
-│   ├── vite.config.ts         ← build tool settings
-│   ├── public/images/         ← front-page photos (hero-office, pothole, drainage, garbage, streetlight, water-leak)
-│   └── src/
-│       ├── main.tsx, App.tsx  ← start-up and page routes
-│       ├── api.ts             ← all calls to the backend
-│       ├── auth.tsx           ← login state and token handling
-│       ├── i18n.ts            ← language set-up
-│       ├── types.ts           ← TypeScript types
-│       ├── locales/en.json, hi.json  ← every text on the site, in both languages
-│       ├── lib/               ← helpers (geo, roles, time in IST)
-│       ├── components/        ← reusable parts (Layout, ComplaintCard, MapView, LocationPanel, Breakdown, Badges, Photo…)
-│       └── pages/             ← one file per screen (Landing, Login, NewComplaint, MyComplaints, Officer,
-│                                 AdminQueue, AdminAnalytics, AdminSettings, Profile, Guide)
-│
-├── ml/                        ← machine learning
-│   ├── generate_dataset.py    ← creates the template complaint dataset (EN + HI)
-│   ├── data/                  ← training and test CSV files
+│   │   ├── main.py              starts the API, seeds demo data on first start
+│   │   ├── config.py            all settings (read from .env)
+│   │   ├── models.py, schemas.py, database.py, auth.py
+│   │   ├── seed.py              departments, categories, demo users
+│   │   ├── routers/             auth, complaints, officer, admin, public, geo
+│   │   └── services/
+│   │       ├── classifier.py    loads MuRIL (or the TF-IDF backup)
+│   │       ├── image_classifier.py   loads the MobileNetV3 photo model
+│   │       ├── routing.py       the confidence gate
+│   │       ├── fusion.py        combines photo and text
+│   │       ├── priority.py      location-only priority
+│   │       ├── geo.py           map, address and photo-GPS checks
+│   │       └── severity.py      emergency phrase list (legacy scoring kept for old rows)
+│   ├── tests/                   automatic tests
+│   └── export_data.py           exports admin corrections as training data
+├── frontend/
 │   ├── src/
-│   │   ├── validate_data.py   ← checks the CSV files
-│   │   └── train_baseline.py  ← trains the model, picks the threshold, writes reports
-│   ├── models/                ← model.joblib, model_template_only.joblib, routing_config.json
-│   └── reports/               ← metrics.json and charts (confusion matrix, reliability, coverage)
-│
-└── docs/progress.md           ← progress log with numbers
+│   │   ├── pages/               Landing, Login, NewComplaint, MyComplaints, Officer, Admin*, Guide, Profile
+│   │   ├── components/          ComplaintCard, Layout, MapView, Badges ...
+│   │   └── locales/             en.json, hi.json, mr.json (all screen text)
+│   └── package.json
+├── ml/
+│   ├── data/                    complaint CSV files (text training and test data)
+│   ├── models/                  model.joblib (TF-IDF), image_mobilenetv3.pth, image_classes.json,
+│   │                            routing_config.json   (the MuRIL folder is NOT in GitHub, see 7.6)
+│   ├── reports/                 accuracy numbers and charts
+│   ├── train_muril.py           fine-tune MuRIL and compare with TF-IDF
+│   ├── muril_gate_curve.py      coverage vs accuracy, used to pick the threshold
+│   ├── build_image_dataset.py   prepare the photo dataset
+│   ├── train_image_model.py     fine-tune MobileNetV3
+│   └── src/                     older TF-IDF baseline scripts
+├── docs/                        ROUTING_AND_PRIORITY.md, PROJECT_BRIEF.md, progress.md
+├── requirements.txt             backend + core packages
+├── requirements-ai.txt          optional: torch, torchvision, transformers
+├── docker-compose.yml           optional PostgreSQL
+└── .env.example                 copy to .env
 ```
 
----
+## 7. Run it on your own laptop (step by step)
 
-## 8. Quick start (Windows)
+You will start **two programs** at the same time: the **backend** (Python, port 8000) and the **frontend**
+(the website, port 5173). Keep both terminal windows open.
 
-You need: **Python 3.10+**, **Node.js 18+**, and (recommended) **PostgreSQL**.
+### 7.1 What you need first
 
-### A. Get the code
-```powershell
+| Tool | Version | Check with | Download |
+|---|---|---|---|
+| **Python** | 3.10 or newer (3.11 recommended) | `python --version` | https://www.python.org/downloads/ (tick **Add Python to PATH** on Windows) |
+| **Node.js** (includes npm) | 18 or newer (20 LTS recommended) | `node --version` | https://nodejs.org |
+| **Git** | any | `git --version` | https://git-scm.com/downloads |
+| A browser | Chrome, Edge or Firefox | | |
+
+Optional: **Docker Desktop** (only for PostgreSQL), and about **3 GB** of free disk space if you install the AI packages.
+An internet connection is needed for installing packages and for the map (OpenStreetMap).
+
+### 7.2 Download the project
+
+**Option A: with Git (recommended)**
+
+```bash
 git clone https://github.com/IshantJadhavR/nagar-seva.git
 cd nagar-seva
 ```
 
-### B. Backend (first terminal)
+**Option B: without Git.** On the GitHub page click the green **Code** button, choose **Download ZIP**, extract it, and
+open a terminal inside the extracted folder (`nagar-seva`).
+
+### 7.3 Backend setup (Terminal 1)
+
+Run all backend commands from the **project root folder** (the one that contains `backend`, `frontend` and `ml`).
+
+**Windows (PowerShell):**
+
 ```powershell
 python -m venv .venv
-.venv\Scripts\activate                       # if blocked:  Set-ExecutionPolicy -Scope Process Bypass
+.venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env                       # then edit .env (see section 9)
-pytest backend/tests -q                      # optional: 41 tests should pass
-uvicorn backend.app.main:app --reload        # API at http://127.0.0.1:8000/docs
-```
-The **trained model is already included** in `ml/models/`. If the server complains about the model
-(this can happen if your scikit-learn version is different), retrain it:
-```powershell
-python ml/src/validate_data.py
-python ml/src/train_baseline.py              # about a minute
 ```
 
-### C. Frontend (second terminal)
-```powershell
+If PowerShell says scripts are blocked, run `Set-ExecutionPolicy -Scope Process Bypass` once and activate again.
+
+**macOS / Linux:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Create your settings file (optional but recommended):
+
+```bash
+# Windows PowerShell
+copy .env.example .env
+# macOS / Linux
+cp .env.example .env
+```
+
+Then open `.env` and replace the `SECRET_KEY` value with a long random text. You can generate one with:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Start the backend:
+
+```bash
+uvicorn backend.app.main:app --reload
+```
+
+When you see `Application startup complete`, the API is running at **http://127.0.0.1:8000**. Open
+**http://127.0.0.1:8000/docs** to see the interactive API page. On the first start the database file
+(`backend/complaints.db`) and the demo users are created automatically.
+
+### 7.4 Frontend setup (Terminal 2, a new window)
+
+```bash
 cd frontend
-npm install                                  # first time, or after package.json changes
-npm run dev                                  # website at http://localhost:5173
+npm install
+npm run dev
 ```
-Open **http://localhost:5173**. The website talks to the API on port **8000**, so keep both running.
-Use port **5173** for the website, because the API only allows that address (CORS).
 
-> Optional: put `VITE_SHOW_DEMO=false` in `frontend/.env` to hide the demo-login box.
+Open **http://localhost:5173** in your browser. That is the Nagar Seva website.
 
----
+> If your backend is not on `http://127.0.0.1:8000`, copy `frontend/.env.example` to `frontend/.env` and change
+> `VITE_API_URL`.
 
-## 9. Configuration (`.env`)
+### 7.5 Optional: switch on the photo model (MobileNetV3)
 
-Copy `.env.example` to **`.env`** in the project root. **`.env` is never uploaded to GitHub** (it is in
-`.gitignore`). Keep only the `.env` file with your real values; `.env.example` stays as the template.
+The trained photo model (`ml/models/image_mobilenetv3.pth`) is already in the repository, but it needs PyTorch. Without
+PyTorch the app still works: photos are stored and shown to staff, but they are **not analysed**.
 
-| Setting | Meaning | Default |
-|---|---|---|
-| `SECRET_KEY` | Long random text used to sign login tokens. Make one with `python -c "import secrets; print(secrets.token_hex(32))"` | `dev-secret-change-me` (change it!) |
-| `DATABASE_URL` | Which database to use | SQLite file `backend/complaints.db` |
-| `TOKEN_MINUTES` | How long a login stays valid | `480` (8 hours) |
-| `UPLOAD_DIR` | Where photos are saved | `backend/uploads` |
-| `MODEL_DIR` | Where the model files are | `ml/models` |
-| `CORS_ORIGINS` | Websites allowed to call the API | `http://localhost:5173,http://127.0.0.1:5173` |
+In Terminal 1 (with `.venv` activated), stop the backend with `Ctrl+C`, then:
 
-Example PostgreSQL line:
+```bash
+pip install -r requirements-ai.txt
+uvicorn backend.app.main:app --reload
 ```
-DATABASE_URL=postgresql+psycopg2://postgres:YOURPASSWORD@localhost:5432/complaints
+
+If the download is too big, install the smaller CPU-only build of PyTorch first:
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install transformers
 ```
-If the password has special characters, URL-encode them (`@` becomes `%40`, `#` becomes `%23`).
 
-Photo rules: JPG, PNG or WebP, maximum **5 MB**.
+### 7.6 Optional: switch on the MuRIL text model
 
----
+GitHub does not allow files over 100 MB, and the fine-tuned MuRIL weights are about **950 MB**
+(`ml/models/muril/model.safetensors`). That folder is therefore **not** in the repository. You have three choices:
 
-## 10. Database
+* **A. Do nothing (easiest).** The app automatically uses the lightweight **TF-IDF + Logistic Regression** model
+  (`ml/models/model.joblib`). Everything works; text accuracy is lower, especially for Marathi (about 73% against 88%).
+* **B. Get the trained folder from the project owners.** Download the `muril` folder from the link the owners share
+  (`<<< OWNERS: paste your Google Drive / Hugging Face link here >>>`) and place it at `ml/models/muril/`.
+  It must contain `config.json`, `model.safetensors`, `tokenizer.json`, `tokenizer_config.json`, `vocab.txt`,
+  `special_tokens_map.json` and `muril_meta.json`. Then install the AI packages (section 7.5) and restart the backend.
+* **C. Train it yourself** with `python ml/train_muril.py` (see [section 12](#12-retrain-the-models-optional)). This needs
+  the AI packages and is slow on a CPU, so a free GPU such as Google Colab or Kaggle is recommended.
 
-- **PostgreSQL (recommended).** Create an empty database called `complaints` (pgAdmin: right-click
-  *Databases → Create*), set `DATABASE_URL` in `.env`, and start the backend. All tables and the demo
-  accounts are **created automatically** on start-up.
-- **SQLite (zero setup).** If `DATABASE_URL` is not set, a single file `backend/complaints.db` is used.
-  The automatic tests **always** use a temporary SQLite file, never your real database.
-- **Docker option.** `docker compose up -d` starts a ready-made PostgreSQL (user, password and database
-  are all `complaints`).
-- **See your data.** Use pgAdmin (*Schemas → public → Tables*), or run
-  `python -m backend.export_data` to write every table to CSV files in an `exports/` folder
-  (password hashes are **not** exported).
-- **Seeding is safe to repeat.** `seed.py` checks every row individually, so restarting never creates
-  duplicates. New columns added in later versions are added automatically (`ensure_columns`).
-- **Times** are stored in UTC and shown in IST (Asia/Kolkata) in the browser.
-- **Photos** are stored as files in `backend/uploads/<random-name>.jpg`; the database stores only the file name.
+How to check which text model is running: log in and submit a Marathi complaint such as
+*"रस्त्यावर मोठा खड्डा आहे"*. With MuRIL it should be classified as Roads with high confidence. You can also force a model
+with `TEXT_MODEL=tfidf` or `TEXT_MODEL=muril` in `.env` (see section 9).
 
----
+### 7.7 Stop and start again
 
-## 11. Demo logins
+* Stop a program with `Ctrl+C` in its window.
+* Next time, you only need: activate `.venv`, then `uvicorn backend.app.main:app --reload` (Terminal 1) and
+  `npm run dev` inside `frontend` (Terminal 2).
+* To start with an empty database, stop the backend, delete `backend/complaints.db` and `backend/uploads/`,
+  and start it again.
 
-*(Demo only. Change these before any real use.)*
+### 7.8 Build the website for deployment (optional)
+
+```bash
+cd frontend
+npm run build        # checks the TypeScript code and creates frontend/dist
+npm run preview      # serves the built site locally
+```
+
+## 8. Demo accounts and a quick tour
+
+These accounts are created automatically for the **demo only**. Change or remove them before any real use.
 
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@example.com` | `Admin@123` |
 | Citizen | `citizen@example.com` | `Citizen@123` |
-| Officer | see below | `Officer@123` |
+| Officer (Roads, Public Works) | `public.officer1@example.com` | `Officer@123` |
+| Officer (Garbage) | `solid.officer1@example.com` | `Officer@123` |
+| Officer (Water Supply) | `water.officer1@example.com` | `Officer@123` |
+| Officer (Drainage) | `drainage.officer1@example.com` | `Officer@123` |
+| Officer (Streetlight) | `electrical.officer1@example.com` | `Officer@123` |
+| Officer (Public Health) | `health.officer1@example.com` | `Officer@123` |
+| Officer (Encroachment) | `building.officer1@example.com` | `Officer@123` |
 
-Officer emails: `public.officer1@example.com`, `solid.officer1@example.com`, `water.officer1@example.com`,
-`drainage.officer1@example.com`, `electrical.officer1@example.com`, `health.officer1@example.com`,
-`building.officer1@example.com`. Each department also has `officer2` (officer1 = Ward-1, officer2 = Ward-2).
+Each department also has `officer2` (for example `public.officer2@example.com`). Citizens can create their own account
+with **Sign up**. Officer and admin accounts cannot be created on the website; they are created by the administration.
 
-New citizens can sign up at `/register`. In the API docs (`/docs`) click **Authorize** and use the email as the username.
-Try `POST /predict` first; it needs no login.
+**A 3-minute tour**
 
----
+1. Choose a language (EN, हिन्दी or मराठी) at the top right.
+2. Log in as the **citizen**. Add a photo (any road, garbage or drain photo), tap the map, add a few words, and **Submit**.
+3. Log in as the **admin**. Open **Review queue** to see uncertain cases, and **Analytics** to see the numbers.
+4. Log in as the matching **officer**, open the complaint, press **Start work**, then **Mark resolved** with a note.
+5. Log in as the citizen again and **confirm** or **reopen** the complaint.
 
-## 12. The AI model in detail
+## 9. Settings (`.env`)
 
-**Job:** read the complaint text and say which of the **8 categories** it belongs to.
+All settings are optional. Put them in a file named `.env` in the project root (copy `.env.example`). This file is
+git-ignored and must **never** be committed.
 
-**Labels (targets):** `Roads`, `Garbage`, `Water Supply`, `Drainage`, `Streetlight`, `Public Health`,
-`Encroachment`, `Other`.
-
-**Category → department** (editable by the admin without retraining):
-
-| Category | Department |
-|---|---|
-| Roads | Public Works Department |
-| Garbage | Solid Waste Management |
-| Water Supply | Water Supply Department |
-| Drainage | Drainage and Sewerage |
-| Streetlight | Electrical Department |
-| Public Health | Health Department |
-| Encroachment | Building Permission and Encroachment |
-| Other | Admin Review (always a human) |
-
-**How the model works (3 steps):**
-
-1. **TF-IDF with character n-grams (2 to 5 letters).** Turns text into numbers by counting small pieces of
-   letters. Because it uses letter pieces, spelling mistakes, mixed Hindi-English words and different word
-   forms still match.
-2. **Logistic Regression.** The classifier that learns which letter pieces point to which category.
-   Fast, small, and easy to explain.
-3. **Calibration** (`CalibratedClassifierCV`, sigmoid, 5-fold). Makes the confidence number honest: if the
-   model says 80 %, it should be right about 80 % of the time.
-
-**Thresholds (when to trust the model)** – stored in `ml/models/routing_config.json`:
-
-| Setting | Value | Meaning | How it was set |
-|---|---|---|---|
-| `threshold` | **0.64** | Below this confidence a human decides | The **lowest** value that still gave **90 % accuracy** on the validation set (scanned 0.40 to 0.99) |
-| `margin` | **0.10** | The best category must beat the second best by this much | Set by hand |
-| `secondary_min` | **0.25** | A second category is mentioned only if above this | Set by hand |
-| Other / Critical | always human | Never auto-routed | Safety rule |
-
-**Data:**
-- **Template dataset** generated by `ml/generate_dataset.py`: 4800 training + 1200 test complaints, English and
-  Hindi, balanced across the 8 categories. Train and test use **different phrases** (phrase-disjoint split),
-  so the score is less inflated than a random split.
-- **External set** (written separately and cleaned of duplicates): a capped pool (40 per category) is added to
-  training, and a separate balanced external test set (1344 rows) is used only for final checking.
-
-**Two models were compared** (macro-F1: average score across classes, higher is better):
-
-| Model | Trained on | Template test | External test |
-|---|---|---|---|
-| A | Template data only | 0.776 | 0.802 |
-| **B (used)** | Template + capped external pool | **0.815** | **0.853** |
-
-- At the 0.64 threshold, model B handles **70.8 %** of external-test complaints automatically with
-  **92.2 %** accuracy; the other ~29 % go to a human (the safe choice).
-- **ECE** (calibration error) ≈ **0.03**, so the confidence numbers are reasonably honest.
-- Hindi scores are as good as English, or better.
-- Charts are in `ml/reports/`: confusion matrix, reliability diagram, coverage vs accuracy.
-
-Re-train and re-create the reports any time with `python ml/src/train_baseline.py`.
-
----
-
-## 13. Priority engine in detail
-
-Priority is **not** guessed by the AI. It is a **rule-based point system** (`backend/app/services/severity.py`),
-so the reason can always be shown to the citizen, officer and admin.
-
-**Points that are added**
-
-| Part | Points |
-|---|---|
-| Category base risk | Roads 55 · Streetlight 30 · Water Supply 30 · Other 30 · Drainage 15 · Public Health 15 · Garbage 8 · Encroachment 5 (a footpath problem counts as 5; a pure information request counts as 0) |
-| Danger words (English + Hindi), e.g. accident, injured, child, wire, flood, dengue | 5 each, maximum 25 |
-| Location context (school / hospital) | +20 within the text or on the form; from the map: **+20 within 150 m, +10 within 300 m** |
-| Location context (main road) | +10 (map: within 30 m) |
-| Days open (read from the text, e.g. "for 5 days") | 3+ days → +5 · 7+ days → +10 |
-| Repeat reports (similar open complaints within 300 m) | 3 each, maximum 15 |
-| Policy adjustment | Hygiene / public-health problems (Garbage, Public Health, Drainage, dirty/smelly water) are lifted to **at least High**; long-standing encroachment to **at least Medium**; short-term encroachment held at **Low** |
-
-**Levels**
-
-| Level | Rule |
-|---|---|
-| **High** | 55 points or more |
-| **Medium** | 30 – 54 points |
-| **Low** | below 30 points |
-| **Critical** | Only from an **emergency phrase** (exposed / live wire, open manhole, sewage in drinking water, major flooding, electric shock; also in Hindi) or a **road near-miss / injury**. Always goes to the urgent human queue. |
-
-The **map never creates a Critical** by itself, and a routine pothole near a school stays High, so the
-urgent queue is not flooded. The breakdown is shown on every complaint card.
-
----
-
-## 14. Location intelligence in detail
-
-When a citizen drops a pin, the **server** (never the browser) asks free OpenStreetMap services:
-
-- **Nominatim** (reverse geocoding): pin → address, shown as "Map says this place is…". The typed address is
-  geocoded the other way and compared with the pin; **more than 500 m apart → flag** for review.
-- **Overpass**: finds the nearest school/college, hospital/clinic and main road, which feed the priority points above.
-- **Photo EXIF GPS**: if the phone saved the location inside the photo, it is compared with the pin;
-  **more than 300 m apart → flag**.
-- **Supported-area check**: a pin outside the rough bounding box set in `services/geo.py` is rejected (HTTP 422).
-- **Fail-soft**: if OpenStreetMap is slow or down, the complaint is still accepted, just without the extra points.
-- **Cache**: answers are saved in the `geo_cache` table for 30 days and calls are spaced out
-  (about one per second for Nominatim) to respect the free usage policy.
-
-**When the officer cannot find the place**
-1. **Location is wrong** → the officer reports it; the complaint appears in the admin's *Location problems*
-   list; the admin moves the pin on a map and priority is recalculated.
-2. **I cannot find the place** → the officer sends a help request. The admin can reply and may **share the
-   citizen's phone with that one officer for that one complaint**. Each share is written to the audit log.
-3. **Reject / remove** → the admin can reject a fake, duplicate or unreachable complaint with a written
-   reason. It is a **soft delete**: status becomes `rejected`, the record and reason stay for the audit trail.
-
----
-
-## 15. Complaint status life-cycle
-
-| Status | Meaning |
-|---|---|
-| `in_review` | Waiting in the admin queue (AI unsure, "Other", or critical) |
-| `assigned` | Sent to an officer |
-| `in_progress` | Officer is working on it |
-| `resolved` | Officer finished (a note is required) |
-| `closed` | Citizen confirmed the fix |
-| `reopened` | Citizen says it is not fixed; goes back to an officer |
-| `rejected` | Admin rejected it, with a reason |
-
-Allowed officer moves: `assigned → in_progress`, `reopened → in_progress`, `in_progress → resolved`.
-Every change is saved in `status_history` with who did it and a note.
-
----
-
-## 16. Privacy and safety rules
-
-- Only the **citizen, the assigned officer and the admin** can see a complaint.
-- **Passwords** are stored as bcrypt hashes, never as text. Secrets live in `.env`, which is not uploaded to GitHub.
-- The citizen's **phone number is optional**. The admin always sees it. An officer sees it **only if** the
-  admin shared it, the complaint is still open, **and** that officer is the assigned one. Every share is audit-logged.
-- Nothing risky is auto-routed: **Other**, low confidence, close top-2 and **critical** complaints go to a human.
-- Login checks the **role**: using the wrong role tab returns a clear message instead of logging in.
-- Photos are served by random file names. This is fine for a demo; a real deployment should use signed URLs.
-
----
-
-## 17. API endpoints
-
-Interactive documentation with a "Try it out" button: **http://127.0.0.1:8000/docs**
-
-| Group | Method and path | Who | What it does |
-|---|---|---|---|
-| auth | `POST /auth/register` | public | Citizen sign-up (phone optional) |
-| auth | `POST /auth/login` | public | Login (optional `role` check) → token |
-| auth | `GET /auth/me`, `POST /auth/password`, `PUT /auth/phone` | logged in | Profile, change password, change phone |
-| complaints | `POST /predict` | public | Try the classifier + priority on a text |
-| complaints | `POST /complaints` | citizen | Create a complaint |
-| complaints | `GET /complaints/mine`, `GET /complaints/{id}` | citizen / allowed viewers | List and details |
-| complaints | `POST /complaints/{id}/image` | citizen | Upload a photo |
-| complaints | `POST /complaints/{id}/confirm`, `/reopen` | citizen | Confirm fix (with rating) or reopen |
-| officer | `GET /officer/complaints` | officer | Assigned complaints, most urgent first |
-| officer | `PATCH /officer/complaints/{id}/status` | officer | Update status |
-| officer | `POST /officer/complaints/{id}/wrong-location`, `/help` | officer | Report wrong location, ask admin for help |
-| admin | `GET /admin/review-queue`, `/location-problems` | admin | Work lists |
-| admin | `POST /admin/complaints/{id}/route`, `/location`, `/help-reply`, `/reject` | admin | Route, fix location, reply to help, reject |
-| admin | `GET /admin/departments`, `/categories`, `/officers`, `/analytics` | admin | Reference data and charts |
-| admin | `PATCH /admin/categories/{id}` | admin | Change category → department |
-| geo | `POST /geo/check`, `/geo/photo-gps` | citizen | Map check, read photo GPS |
-| public | `GET /public/stats` | public | Numbers for the front page |
-| system | `GET /health` | public | "ok" |
-
----
-
-## 18. Database tables
-
-| Table | Holds |
-|---|---|
-| `users` | name, email, password hash, role (citizen / officer / admin), department, ward, optional phone |
-| `departments` | the 7 departments plus "Admin Review" |
-| `categories` | the 8 categories and the department each belongs to |
-| `complaints` | text, language, predicted + final category, confidence, probabilities, priority level / score / breakdown, status, route mode and reason, assigned officer, pin (lat, lng), address, ward, photo name, map check results, location flag, help request, rating, feedback, times |
-| `status_history` | every status change: old → new, who, note, optional proof photo |
-| `corrections` | admin fixes of the AI category (future training data) |
-| `audit_log` | important actions (status updates, phone sharing, rejections…) |
-| `geo_cache` | saved OpenStreetMap answers (30 days) |
-
----
-
-## 19. Tests
-
-```powershell
-pytest backend/tests -q        # 41 tests
-```
-- `test_api.py` (15): registration, login, role rules, create, route, officer flow, reject, help and phone privacy.
-- `test_geo.py` (15): location points, flags, caching, fail-soft behaviour. Real OpenStreetMap is replaced by fake answers.
-- `test_severity.py` (11): priority rules, Hindi phrases, critical overrides.
-
-Tests use a temporary SQLite file and never touch your real database.
-
----
-
-## 20. Frontend pages
-
-| Page | Address | For |
+| Variable | Default | Meaning |
 |---|---|---|
-| Landing | `/` | Everyone: three role cards, photo gallery, how it works |
-| Login / Sign up | `/login`, `/register` | Role tabs (`/login?as=officer`); only citizens can sign up |
-| User guide | `/guide` | Everyone (`?for=officer`, `?for=admin`) |
-| New complaint | `/new` | Citizen: text, map pin, photo, phone |
-| My complaints | `/mine` | Citizen: list, status timeline, confirm / reopen |
-| Officer dashboard | `/officer` | Officer |
-| Admin queue | `/admin/queue` | Admin: review queue, location problems, help requests |
-| Analytics | `/admin/analytics` | Admin |
-| Settings | `/admin/settings` | Admin: category → department table |
-| Profile | `/profile` | Any logged-in user |
+| `SECRET_KEY` | `dev-secret-change-me` | Secret used to sign login tokens. **Set your own.** |
+| `DATABASE_URL` | SQLite file `backend/complaints.db` | Database address. For PostgreSQL see section 10. |
+| `TOKEN_MINUTES` | `480` | How long a login lasts. |
+| `UPLOAD_DIR` | `backend/uploads` | Where photos are stored. |
+| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Websites allowed to call the API. |
+| `TEXT_MODEL` | `auto` | `auto` (MuRIL if available, else TF-IDF), `muril` or `tfidf`. |
+| `MURIL_DIR` | `ml/models/muril` | Folder of the fine-tuned MuRIL model. |
+| `ROUTE_THRESHOLD` | from `muril_meta.json` (0.85) | Minimum confidence for automatic routing. |
+| `ROUTE_MARGIN` | from `muril_meta.json` (0.10) | Required gap between the top two categories. |
+| `IMAGE_MODEL` | `auto` | `auto` or `off` (do not analyse photos). |
+| `IMAGE_MIN_CONF` | `0.60` | Minimum photo confidence for the photo to count. |
+| `PUBLIC_PLACE_RADIUS_M` | `200` | Distance in metres for High priority. |
 
-Photos on the front page are in `frontend/public/images/`. If a photo is missing, a drawn illustration is
-shown instead. **The sample photos are AI-generated illustrations, not real complaint photos.**
+The frontend has its own optional `frontend/.env` with `VITE_API_URL` (default `http://127.0.0.1:8000`).
 
----
+## 10. Optional: PostgreSQL instead of SQLite
 
-## 21. Glossary – every term explained
+SQLite needs no setup and is perfect for a demo. For a "real" database:
 
-| Term | Simple meaning |
+```bash
+docker compose up -d
+```
+
+Then in `.env` add:
+
+```
+DATABASE_URL=postgresql+psycopg2://complaints:complaints@localhost:5432/complaints
+```
+
+and restart the backend. The tables and demo users are created automatically.
+
+## 11. Run the tests
+
+From the project root with `.venv` activated:
+
+```bash
+pytest backend/tests -q
+```
+
+All tests should pass. The tests do not need the real AI models: they use small stand-ins, so they also run on a laptop
+without PyTorch.
+
+## 12. Retrain the models (optional)
+
+You do **not** need this to run the app. Use it if you want to reproduce or improve the models.
+
+### 12.1 Text model (MuRIL)
+
+```bash
+pip install -r requirements-ai.txt
+cd ml
+python train_muril.py                 # trains TF-IDF baseline and MuRIL, compares them, saves ml/models/muril
+python train_muril.py --tfidf-only    # only the fast baseline (no GPU needed)
+python muril_gate_curve.py            # coverage vs accuracy curve, used to choose the 0.85 threshold
+```
+
+The first run downloads `google/muril-base-cased` from Hugging Face (needs internet). Training on a CPU can take hours;
+use Google Colab or Kaggle with a free GPU if you can. The training data is in `ml/data/`:
+
+| File | Content |
 |---|---|
-| **Triage** | Sorting problems by type and urgency, like a hospital emergency desk. |
-| **Classifier** | A program that puts text into one of a fixed set of groups. |
-| **Label / category** | One of the 8 groups (Roads, Garbage…). |
-| **TF-IDF** | A way to turn text into numbers by counting how often pieces of text appear and how special they are. |
-| **Character n-gram** | A small piece of 2–5 letters. Matching on pieces survives spelling mistakes. |
-| **Logistic Regression** | A simple, fast classifier that gives a probability for each category. |
-| **Probability / confidence** | How sure the model is (0 to 1). |
-| **Calibration** | Adjusting confidence so "80 %" really means right 80 % of the time. |
-| **ECE** | Expected Calibration Error: how far confidence is from reality (lower is better; ours ≈ 0.03). |
-| **Threshold** | A cut-off. Below it, a human decides. |
-| **Margin** | The gap between the best and the second-best category. Small gap = unsure. |
-| **Macro-F1** | A score from 0 to 1 averaging how well the model does on every class equally. |
-| **Accuracy** | Share of answers that are correct. |
-| **Coverage** | Share of complaints the system handles automatically. |
-| **Validation set / test set** | Data used to choose settings / to check the final result honestly. |
-| **Phrase-disjoint split** | Train and test use different sentences, so the test is harder and fairer. |
-| **Human in the loop** | A person makes the final call when the system is unsure or the case is risky. |
-| **Rule-based** | Decisions made by written rules, not learned. Easy to explain. |
-| **Priority breakdown** | The list of points that explains why a complaint is High, Medium or Low. |
-| **Critical** | An emergency (live wire, open manhole…). Always seen by a human first. |
-| **Geocoding** | Turning an address into a map point (forward) or a map point into an address (reverse). |
-| **Nominatim** | Free OpenStreetMap service for geocoding. |
-| **Overpass** | Free OpenStreetMap service to search nearby places (schools, hospitals, roads). |
-| **OpenStreetMap (OSM)** | The free, community-made map of the world. |
-| **EXIF** | Extra data a phone stores inside a photo, sometimes including GPS. |
-| **Haversine distance** | The formula for distance in metres between two map points. |
-| **Fail-soft** | If an outside service is down, the app keeps working with fewer features. |
-| **Cache** | A saved copy of an earlier answer so the same question is not asked twice. |
-| **JWT** | A signed login token the browser sends with each request. |
-| **bcrypt** | A method that scrambles passwords so they cannot be read back. |
-| **Role** | citizen, officer or admin: decides what a person can see and do. |
-| **CORS** | A browser rule; the API only accepts calls from the allowed website address. |
-| **API / endpoint** | The web address the website uses to ask the server for something. |
-| **FastAPI** | The Python tool that builds our API. |
-| **ORM / SQLAlchemy** | Lets Python classes stand for database tables. |
-| **Soft delete** | Marking a record as removed (`rejected`) instead of erasing it. |
-| **Audit log** | A permanent record of important actions and who did them. |
-| **Seed** | Starter data created automatically (departments, categories, demo users). |
-| **i18n** | "Internationalisation": supporting several languages. |
-| **Ward** | A small area of the city; officers are matched to a ward when possible. |
+| `nagarseva_complaints_v2_all.csv` | 1,200 complaints: 400 each in English, Hindi and Marathi (split 70/15/15 inside the script) |
+| `complaints_train.csv` | 4,800 English and Hindi complaints |
+| `complaints_external_pool.csv` | 761 extra complaints |
+| `complaints_test.csv`, `complaints_external_test.csv` | older test sets, never used for training |
+
+The script removes any training sentence that also appears in validation or test data.
+
+### 12.2 Photo model (MobileNetV3)
+
+The photo datasets are **not included** in the repository (size and licences). To rebuild them, download the public
+datasets and place them under `ml/data_images/` in the layout that `ml/build_image_dataset.py` expects:
+
+| Folder | Dataset |
+|---|---|
+| `ml/data_images/qr4change/` | "Urban Civic Issues Image Dataset: Potholes and Garbage" |
+| `ml/data_images/streetlight_chennai/` | Street-Light-Dataset (Chennai) |
+| `ml/data_images/drain_overflow/` | "drain overflow" (YOLOv8 export) |
+| `ml/data_images/flood10k/` | Flood10k flood classification dataset |
+
+Check each dataset's licence before reuse. Then:
+
+```bash
+cd ml
+python build_image_dataset.py      # picks, de-duplicates and splits the photos into data_images/final
+python train_image_model.py        # trains, calibrates and saves models/image_mobilenetv3.pth
+python train_image_model.py --predict some_photo.jpg    # try one photo
+```
+
+### 12.3 Learn from admin corrections
+
+Every time the admin corrects a category, that decision is stored. `backend/export_data.py` exports those corrections so
+they can be added to the training data later.
+
+## 13. API overview
+
+Start the backend and open **http://127.0.0.1:8000/docs** for the full interactive list. The main endpoints:
+
+| Area | Endpoint | Who |
+|---|---|---|
+| Login | `POST /register`, `POST /login`, `GET /me`, `POST /password`, `PUT /phone` | everyone |
+| Complaints | `POST /complaints/submit` (photo and/or text, multipart), `GET /complaints/mine`, `GET /complaints/{id}`, `POST /complaints/{id}/confirm`, `POST /complaints/{id}/reopen` | citizen |
+| Officer | `GET /officer/complaints`, `PATCH /officer/complaints/{id}/status`, `POST .../wrong-location`, `POST .../help` | officer |
+| Admin | `GET /admin/review-queue`, `POST /admin/complaints/{id}/route`, `POST .../location`, `POST .../help-reply`, `POST .../reject`, `GET /admin/analytics`, `GET/PATCH /admin/categories` | admin |
+| Location | `POST /geo/check`, `POST /geo/photo-gps` | citizen |
+| Public | `GET /public/stats`, `GET /health` | anyone |
+
+Responses for citizens never contain priority, urgency, confidence or the model's reasons.
+
+## 14. Privacy and safety
+
+* **Role-based access:** citizens see only their own complaints, officers only complaints assigned to them, the admin sees all.
+* **Passwords** are stored hashed (bcrypt). Login uses signed JWT tokens.
+* **Phone numbers** are optional. Only the admin sees them. An officer sees a number only if the admin shares it for
+  **one open complaint**, and that sharing is logged.
+* **Human in the loop:** uncertain, conflicting, "Other" and emergency complaints always go to a person.
+* **Rejected complaints are kept** in the database with the reason; nothing is silently deleted.
+* **Secrets** (`.env`) and uploaded photos are git-ignored. Demo passwords are for demonstration only.
+* Photos are served by random file names; for a real deployment use authenticated or signed URLs.
+
+## 15. Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| `python` or `pip` is not recognised | Reinstall Python and tick **Add Python to PATH**, or try `py` instead of `python` on Windows. |
+| PowerShell blocks `.venv\Scripts\activate` | Run `Set-ExecutionPolicy -Scope Process Bypass`, then activate again. |
+| `ModuleNotFoundError: backend` | You are not in the project root. `cd` to the folder that contains `backend`, `frontend` and `ml`, and run `uvicorn backend.app.main:app --reload` there. |
+| Website says "Cannot reach the server" | The backend is not running. Start it (section 7.3) and keep its window open. Open the site on **port 5173**. |
+| `Address already in use` (port 8000 or 5173) | Another copy is running. Close it, or use another port: `uvicorn backend.app.main:app --port 8001` and set `VITE_API_URL` accordingly. |
+| `npm install` fails | Check `node --version` (need 18+). Delete `frontend/node_modules` and run `npm install` again. |
+| Map is grey or has no tiles | You need an internet connection (OpenStreetMap tiles). |
+| Photos are saved but not analysed | PyTorch is not installed. Run `pip install -r requirements-ai.txt` (section 7.5). |
+| Everything is sent to the admin queue | Normal for vague text or unclear photos. Try a clear photo or a clearer sentence. |
+| Marathi/Hindi text is classified poorly | You are probably using the TF-IDF backup. Add the MuRIL folder (section 7.6). |
+| Backend crashes with a database error after a code update | Stop it, delete `backend/complaints.db`, start again (this removes demo complaints). |
+| Address or place lookup shows "not available" | Free map services (Nominatim, Overpass) are rate-limited or offline. The complaint is still accepted. |
+| Login says wrong role | Use the matching tab (Citizen / Officer / Admin) on the login page. |
+
+## 16. Honest limitations and future work
+
+**Limitations**
+
+* The photo model knows only four problems (Roads, Garbage, Drainage, Streetlight) plus "Unclear". Water Supply, Public
+  Health and Encroachment are decided from text only.
+* Photo accuracy (93.1%) was measured on images from the **same public sources** as the training photos. Real photos
+  taken by citizens (night, blur, odd angles) have not been tested yet and may often come out "Unclear".
+* The text training data is partly **generated**. MuRIL scored 88.3% on a small (180 row) English/Hindi/Marathi test set.
+* OpenStreetMap coverage can be thin in villages, so nearby school/hospital checks may miss places. Photo GPS works only
+  if the photo still has location data (many apps remove it).
+* The fine-tuned MuRIL weights are too large for GitHub and must be shared separately.
+
+**Future work**
+
+* Collect and test on real citizen photos; add photo classes for water leakage, health and encroachment.
+* Read the stamped address on geo-tag photos using OCR.
+* Hinglish support, SMS / WhatsApp notifications, a mobile app, staff management pages.
+
+## 17. Glossary
+
+| Term | Meaning |
+|---|---|
+| **Classification** | Choosing one label (category) for a complaint. |
+| **MuRIL** | Google's BERT-type language model for Indian languages. |
+| **BERT / Transformer** | A neural network that understands text by letting words look at each other (attention). |
+| **MobileNetV3 / CNN** | A small image-recognition neural network that learns filters for edges, textures and objects. |
+| **Fine-tuning** | Extra training of an already-trained model on our own data. |
+| **Pre-training / transfer learning** | Re-using what a model learned on huge general data (language, or ImageNet photos). |
+| **Epoch** | One full pass over the training data. |
+| **Softmax** | Turns raw scores into percentages that add up to 100. |
+| **Confidence** | The top percentage the model gives. |
+| **Calibration / temperature scaling** | Adjusting confidence so "90% sure" really is right about 90% of the time. |
+| **Threshold and margin** | The minimum confidence and the minimum gap to the runner-up needed for automatic routing. |
+| **Auto-routing** | Sending a complaint to a department with no human decision. |
+| **Admin review queue** | The list of complaints a person must decide. |
+| **TF-IDF + Logistic Regression** | A simple, fast text model used as our backup. |
+| **Train / validation / test** | Study material, practice exam, final exam. The test data is never used for training. |
+| **Accuracy, precision, recall, F1** | Ways to measure how often the model is right. |
+| **ECE** | How far the model's confidence is from its real accuracy (lower is better). |
+| **EXIF GPS** | Location stored inside a photo file by the phone camera. |
+| **Nominatim / Overpass** | Free OpenStreetMap services for addresses and for nearby places. |
+| **JWT** | A signed token that proves you are logged in. |
+| **Seed** | Starter data (departments, categories, demo users) created automatically. |
 | **Virtual environment (`.venv`)** | A private folder of Python packages for this project only. |
-| **`.env`** | A private settings file with secrets. Never uploaded to GitHub. |
 
----
+## 18. Team, credits and licence
 
-## 22. Troubleshooting
+**Team (Group 21):** Snehal A. Bhosale, Ritesh N. Deshmukh, Jayesh K. Girase, Ishant R. Jadhav
+**Guide:** Dr. S. N. Gunjal
+**Institute:** Sanjivani College of Engineering, Kopargaon (Department of Computer Engineering), B.Tech 2026-27.
 
-| Problem | Fix |
-|---|---|
-| "Cannot reach the server. Is the backend running on http://127.0.0.1:8000?" | Start the backend (`uvicorn backend.app.main:app --reload`) and keep that window open. Open the website on **port 5173**. |
-| Backend crashes on start with `UniqueViolation` | Pull the latest code; seeding is now safe to repeat. |
-| `password authentication failed` | The password in `DATABASE_URL` is wrong. Encode special characters (`@` → `%40`). |
-| `database "complaints" does not exist` | Create an empty database named `complaints` in pgAdmin. |
-| Model file error / scikit-learn version warning | Retrain: `python ml/src/train_baseline.py`. |
-| `Activate.ps1 cannot be loaded` | `Set-ExecutionPolicy -Scope Process Bypass`, then activate again. |
-| Map does not show places or addresses | OpenStreetMap may be slow or down; complaints still work. Try again later. |
-| Login says "This is a citizen / officer / admin account" | Use the matching role tab on the login page. |
-| Old SQLite complaints missing after moving to PostgreSQL | The two databases are separate; data is not copied automatically. |
-| Page looks old after an update | Hard refresh with `Ctrl + F5`. |
+**Credits**
 
----
+* MuRIL: S. Khanuja et al., *MuRIL: Multilingual Representations for Indian Languages*, arXiv:2103.10730, 2021.
+* MobileNetV3: A. Howard et al., *Searching for MobileNetV3*, ICCV 2019.
+* Map data © OpenStreetMap contributors. Public image datasets belong to their respective authors; check their licences.
 
-## 23. Honest limitations
-
-- **Data is mostly generated** (template script plus a separately written set). Scores show how well the model
-  handles unseen phrasings in our data, **not** real-world accuracy.
-- The `priority` column in the CSV files is a reference for testing only; the priority engine was **not** tuned to match it.
-- **English and Hindi only.** Marathi and mixed Hindi-English (Hinglish) are not covered.
-- OpenStreetMap coverage is **thin in villages**, so nearby school / hospital checks can miss places.
-- Many phones **remove GPS from photos**, so the photo check does not always work.
-- The supported-area bounding box is rough.
-- Sample photos on the front page are **AI-generated**.
-- Uploaded photos are served by random file name, not behind login (acceptable for a demo only).
-- Demo passwords are public; change them before any real use.
-
----
-
-## 24. Future work
-
-- Stronger language model for Indian languages (for example MuRIL), compared with the current baseline.
-- Marathi and Hinglish support.
-- Duplicate-complaint detection (for example with text embeddings).
-- Admin page to manage staff and see all users.
-- SMS / WhatsApp updates to citizens.
-- A mobile app.
-- A script to copy old SQLite data into PostgreSQL.
-- Retraining the model regularly from the `corrections` table.
-
----
-
-## 25. Working with GitHub
-
-First upload (already done for this project):
-```powershell
-cd D:\complaint-triage
-git init
-git add .
-git commit -m "message"
-git branch -M main
-git remote add origin https://github.com/IshantJadhavR/nagar-seva.git
-git push -u origin main
-```
-After any change:
-```powershell
-git add .
-git commit -m "what you changed"
-git push
-```
-Check `git status` before committing: `.env` must **not** appear in the list.
+**Licence:** this is an academic final-year project. No open-source licence has been chosen yet, so please ask the authors
+before reusing it commercially.

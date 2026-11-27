@@ -18,12 +18,14 @@ const STATUS: Record<string, [string, ReactNode]> = {
   rejected: ["bg-zinc-200 text-zinc-800", <XCircle key="x" size={13} />],
 };
 
-export function PriorityBadge({ level, score }: { level: string; score?: number }) {
+/** Staff only. "normal" shows nothing; only a location-based High priority gets a label. */
+export function PriorityBadge({ level }: { level?: string }) {
   const { t } = useTranslation();
+  if (!level || level === "normal") return null;
   return (
     <span className={`chip ${PRIO[level] ?? "bg-slate-100 text-slate-800"}`}>
       {level === "critical" ? <AlertTriangle size={13} /> : <CircleDot size={13} />}
-      {t(`prio.${level}`, level)}{score !== undefined ? ` · ${score}` : ""}
+      {level === "high" ? t("prio.highLoc") : t(`prio.${level}`, level)}
     </span>
   );
 }

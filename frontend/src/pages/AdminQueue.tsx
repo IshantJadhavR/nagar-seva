@@ -23,7 +23,7 @@ function RouteBox({ c, cats, onDone }: { c: Complaint; cats: Cat[]; onDone: () =
   }
   return (
     <div className="space-y-3">
-      <p className="text-sm text-ink-soft">{t("admin.model")}: <b className="text-ink">{t(`cat.${c.category_pred}`, c.category_pred)}</b> ({Math.round(c.confidence * 100)}%)</p>
+      <p className="text-sm text-ink-soft">{t("admin.model")}: <b className="text-ink">{t(`cat.${c.category_pred ?? c.category}`, c.category_pred ?? c.category)}</b> ({Math.round((c.confidence ?? 0) * 100)}%)</p>
       <div className="flex flex-wrap items-end gap-3">
         <div><label className="label" htmlFor={`cat${c.id}`}>{t("admin.chooseCategory")}</label>
           <select id={`cat${c.id}`} className="input !w-auto min-w-48" value={cat} onChange={(e) => setCat(e.target.value)}>

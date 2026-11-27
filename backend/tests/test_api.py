@@ -16,7 +16,7 @@ def test_auth_rules(client):
     assert client.post("/auth/register", json={"name": "A", "email": "bad", "password": "short"}).status_code == 422
 
 
-def test_confident_complaint_is_auto_routed(client, citizen):
+def test_confident_complaint_is_auto_routed(client, citizen, admin):
     r = client.post("/complaints", headers=citizen, json={
         "text": "Big pothole on the road near the school, children may fall. 3 days now.",
         "lat": 19.9, "lng": 74.4, "ward": "Ward-1", "near_school": True})
@@ -24,8 +24,16 @@ def test_confident_complaint_is_auto_routed(client, citizen):
     c = r.json()
     assert c["route_mode"] == "auto" and c["status"] == "assigned"
     assert c["department"] == "Public Works Department" and c["assigned_officer"]
-    assert c["priority_level"] in ("medium", "high") and c["priority_breakdown"]["location_context"] == 20
     assert c["history"][0]["new_status"] == "assigned"
+    # the citizen never sees priority; staff do. The map is offline here, so the ticked "near school" box is the fallback.
+    assert not {"priority_level", "priority_score", "priority_breakdown", "urgent"} & set(c)
+    staff = client.get(f"/complaints/{c['id']}", headers=admin).json()
+    assert staff["priority_level"] == "high" and staff["priority_breakdown"]["basis"] == "form"
+
+
+def test_marathi_complaint_language_detected(client, citizen):
+    r = client.post("/complaints", headers=citizen, json={"text": "आमच्या गल्लीत रस्त्यावर मोठा खड्डा आहे, कृपया दुरुस्त करा"})
+    assert r.status_code == 201 and r.json()["language"] == "Marathi"
 
 
 def test_hindi_complaint_language_detected(client, citizen):
@@ -53,7 +61,10 @@ def test_ambiguous_goes_to_review_then_admin_routes_and_correction_saved(client,
 def test_critical_goes_to_human_queue_even_when_confident(client, citizen, admin):
     r = client.post("/complaints", headers=citizen, json={"text": "There is an open manhole without a cover on the road"})
     c = r.json()
-    assert c["priority_level"] == "critical" and c["urgent"] and c["route_mode"] == "review"
+    assert c["route_mode"] == "review" and "urgent" not in c            # hidden from the citizen
+    staff = client.get(f"/complaints/{c['id']}", headers=admin).json()
+    assert staff["urgent"] is True and "CRITICAL" in staff["route_reason"]
+    assert staff["priority_level"] == "normal"                         # an emergency is not a priority level
     queue = client.get("/admin/review-queue", headers=admin).json()
     assert queue[0]["urgent"] is True          # urgent cases sorted first
 

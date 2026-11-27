@@ -99,7 +99,7 @@ export default function Officer() {
   const kpis = [[Hourglass, "kAssigned", n("assigned")], [Clock3, "kProgress", n("in_progress")], [CheckCircle2, "kResolved", n("resolved") + n("closed")], [RotateCcw, "kReopened", n("reopened")]] as const;
   const shown = all.filter((c) => filter === "all" || c.status === filter);
   const markers = shown.filter((c) => c.lat !== null && c.lng !== null)
-    .map((c) => ({ lat: c.lat as number, lng: c.lng as number, label: `#${c.id} ${c.category} (${c.priority_level})` }));
+    .map((c) => ({ lat: c.lat as number, lng: c.lng as number, label: `#${c.id} ${c.category}` }));
   return (
     <div className="section space-y-6 py-8 lg:py-10">
       <header><h1 className="text-3xl sm:text-4xl">{t("officer.title")}</h1><p className="mt-2 text-ink-soft">{t("officer.sub")}</p></header>

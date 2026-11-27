@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../auth";
-import { setLanguage } from "../i18n";
+import { LANGS, setLanguage } from "../i18n";
 
 type LinkDef = [string, string, ComponentType<LucideProps>];
 
@@ -18,7 +18,7 @@ export default function Layout() {
   links.push(["/guide", "guide.navShort", BookOpen]);
   const cls = ({ isActive }: { isActive: boolean }) =>
     `inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${isActive ? "bg-brand-700 text-white" : "text-ink hover:bg-brand-50"}`;
-  const lang = i18n.language === "hi" ? "hi" : "en";
+  const lang = i18n.language === "hi" || i18n.language === "mr" ? i18n.language : "en";
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
@@ -35,10 +35,10 @@ export default function Layout() {
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <div className="inline-flex rounded-xl border border-line bg-white p-0.5" role="group" aria-label={t("app.language")}>
-              {(["en", "hi"] as const).map((l) => (
+              {LANGS.map(({ code: l, label }) => (
                 <button key={l} onClick={() => setLanguage(l)} aria-pressed={lang === l}
                   className={`cursor-pointer rounded-[10px] px-2.5 py-1.5 text-sm font-bold transition ${lang === l ? "bg-ink text-white" : "text-ink hover:bg-slate-100"}`}>
-                  {l === "en" ? "EN" : "हिन्दी"}
+                  {label}
                 </button>
               ))}
             </div>

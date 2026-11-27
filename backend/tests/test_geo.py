@@ -94,17 +94,39 @@ def test_outside_maharashtra_rejected(client, citizen, fake_map):
     assert r.status_code == 422
 
 
-def test_map_adds_priority_without_text_or_checkbox(client, citizen, fake_map):
+def test_priority_comes_from_the_map_only(client, citizen, admin, fake_map):
     fake_map["school"] = 60
     lat, lng = _fresh(0.004)
     text = "Big pothole in our lane, please repair it soon"
     plain = client.post("/complaints", headers=citizen, json={"text": text}).json()
     mapped = client.post("/complaints", headers=citizen, json={"text": text, "lat": lat, "lng": lng}).json()
-    assert mapped["priority_breakdown"]["location_context"] == 20
-    assert plain["priority_breakdown"]["location_context"] == 0
-    assert mapped["priority_score"] > plain["priority_score"]
-    assert mapped["priority_breakdown"]["location_evidence"] and mapped["geo_address"]
-    assert mapped["priority_level"] != "critical"                # the map never creates a Critical
+    assert "priority_level" not in mapped and "priority_level" not in plain      # citizens never see it
+    p = client.get(f"/complaints/{plain['id']}", headers=admin).json()
+    m = client.get(f"/complaints/{mapped['id']}", headers=admin).json()
+    assert p["priority_level"] == "normal" and p["priority_breakdown"]["basis"] == "unknown"      # no pin: nothing to check
+    assert m["priority_level"] == "high" and m["priority_score"] == 1 and m["priority_breakdown"]["basis"] == "map"
+    assert m["priority_breakdown"]["places"][0]["kind"] == "school" and "based on location" in m["priority_breakdown"]["reason"]
+    assert m["geo_address"]
+
+
+def test_place_outside_radius_or_other_wording_gives_no_priority(client, citizen, admin, fake_map):
+    fake_map["school"] = 260                                        # real school, but beyond the 200 m rule
+    lat, lng = _fresh(0.0045)
+    text = "Big pothole right next to the school and the hospital, children may fall"      # words do not matter
+    c = client.post("/complaints", headers=citizen, json={"text": text, "lat": lat, "lng": lng}).json()
+    staff = client.get(f"/complaints/{c['id']}", headers=admin).json()
+    assert staff["priority_level"] == "normal" and staff["priority_breakdown"]["places"] == []
+
+
+def test_new_public_place_kinds_are_parsed():
+    els = {"elements": [
+        {"type": "node", "lat": 20.0005, "lon": 73.0, "tags": {"amenity": "bus_station", "name": "CBS"}},
+        {"type": "node", "lat": 20.0, "lon": 73.0008, "tags": {"railway": "station", "name": "Nashik Road"}},
+        {"type": "node", "lat": 20.0, "lon": 72.9992, "tags": {"amenity": "marketplace", "name": "Bhaji Mandai"}},
+        {"type": "node", "lat": 20.0, "lon": 73.0, "tags": {"amenity": "clinic"}}]}
+    got = geo.parse_overpass(els, 20.0, 73.0)
+    assert got["bus_station"]["name"] == "CBS" and got["railway_station"]["name"] == "Nashik Road"
+    assert got["marketplace"]["name"] == "Bhaji Mandai" and got["hospital"]["distance_m"] == 0 and got["school"] is None
 
 
 def test_officer_wrong_location_and_admin_fix(client, citizen, admin, fake_map):
@@ -112,7 +134,7 @@ def test_officer_wrong_location_and_admin_fix(client, citizen, admin, fake_map):
     lat, lng = _fresh(0.005)
     c = client.post("/complaints", headers=citizen, json={"text": "Garbage has not been collected here for days", "lat": lat, "lng": lng, "ward": "Ward-2"}).json()
     off = login(client, "solid.officer2@example.com", "Officer@123")
-    assert c["priority_breakdown"]["location_context"] == 0
+    assert client.get(f"/complaints/{c['id']}", headers=admin).json()["priority_level"] == "normal"
     r = client.post(f"/officer/complaints/{c['id']}/wrong-location", headers=off, json={"note": "Nothing here"})
     assert r.status_code == 200 and r.json()["location_flag"] == "wrong"
     assert client.post(f"/officer/complaints/{c['id']}/wrong-location", headers=citizen, json={}).status_code == 403
@@ -122,7 +144,8 @@ def test_officer_wrong_location_and_admin_fix(client, citizen, admin, fake_map):
     fixed = client.post(f"/admin/complaints/{c['id']}/location", headers=admin, json={"lat": new[0], "lng": new[1], "note": "moved"})
     assert fixed.status_code == 200, fixed.text
     f = fixed.json()
-    assert f["location_flag"] is None and f["lat"] == new[0] and f["priority_breakdown"]["location_context"] == 20
+    assert f["location_flag"] is None and f["lat"] == new[0] and f["priority_level"] == "high"
+    assert f["priority_breakdown"]["places"][0]["distance_m"] <= 60
     assert client.post(f"/admin/complaints/{c['id']}/location", headers=admin, json={"lat": 28.6, "lng": 77.2}).status_code == 422
     assert not any(x["id"] == c["id"] for x in client.get("/admin/location-problems", headers=admin).json())
 

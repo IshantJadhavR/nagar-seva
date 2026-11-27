@@ -15,18 +15,19 @@ export interface Complaint {
   id: number;
   text: string;
   language: string;
-  category_pred: string;
-  confidence: number;
+  category_pred?: string;                 // staff only
+  confidence?: number;                    // staff only
   category: string;
   secondary_category: string | null;
   department: string | null;
-  priority_level: "low" | "medium" | "high" | "critical";
-  priority_score: number;
-  priority_breakdown: Record<string, unknown>;
-  urgent: boolean;
+  // staff only: the server leaves these out for citizens
+  priority_level?: "normal" | "high" | "low" | "medium" | "critical";
+  priority_score?: number;
+  priority_breakdown?: Record<string, unknown>;
+  urgent?: boolean;
   status: string;
   route_mode: string;
-  route_reason: string;
+  route_reason?: string;                  // staff only
   assigned_officer: string | null;
   lat: number | null;
   lng: number | null;
@@ -34,7 +35,7 @@ export interface Complaint {
   ward: string | null;
   image_path: string | null;
   geo_address: string | null;
-  geo_check: GeoCheckSaved | null;
+  geo_check?: GeoCheckSaved | null;       // staff only
   location_flag: "wrong" | "check_address" | "photo_far" | "help" | null;
   help_request?: HelpRequest | null;      // staff only
   citizen_phone?: string | null;          // admin always, officer only when the admin shared it
@@ -46,10 +47,18 @@ export interface Complaint {
 }
 
 export interface NearPlace { name: string | null; distance_m: number }
-export interface Nearby { school: NearPlace | null; hospital: NearPlace | null; main_road: NearPlace | null }
+export interface Nearby {
+  school: NearPlace | null; hospital: NearPlace | null; main_road: NearPlace | null;
+  bus_station?: NearPlace | null; railway_station?: NearPlace | null; marketplace?: NearPlace | null;
+}
+export interface ImageAi {
+  status: "agrees" | "disagrees" | "hint" | "no_signal" | "not_checked";
+  text_category: string; photo_category: string | null; photo_confidence: number | null; note: string;
+}
 export interface GeoCheckSaved {
   nearby?: Nearby | null; address_distance_m?: number | null; address_mismatch?: boolean;
   photo_gps?: { lat: number; lng: number }; photo_distance_m?: number;
+  image_ai?: ImageAi;                       // what the photo model said (staff only)
 }
 export interface GeoResult {
   inside_area: boolean | null; geo_address: string | null; nearby: Nearby | null; nearby_checked: boolean;
@@ -66,10 +75,7 @@ export interface Prediction {
   would_auto_route: boolean;
   review_reasons: string[];
   secondary_category: string | null;
-  priority_level: string;
-  priority_score: number;
-  priority_breakdown: Record<string, unknown>;
-  critical_reason: string | null;
+  model?: string;
 }
 
 export interface Analytics {

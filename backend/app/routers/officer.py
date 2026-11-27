@@ -7,10 +7,10 @@ from ..models import Complaint, User
 from ..schemas import HelpRequestIn, StatusUpdateIn, WrongLocationIn
 from ..models import now
 from ..services.common import add_history, audit, complaint_out
+from ..services.priority import rank
 
 router = APIRouter(prefix="/officer", tags=["officer"])
 ALLOWED = {"assigned": {"in_progress"}, "reopened": {"in_progress"}, "in_progress": {"resolved"}}
-PRIORITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 
 
 @router.get("/complaints")
@@ -19,7 +19,7 @@ def my_assigned(status: str | None = None, user: User = Depends(require_roles("o
     if status:
         q = q.where(Complaint.status == status)
     rows = db.scalars(q).all()
-    rows.sort(key=lambda c: (PRIORITY_RANK[c.priority_level], c.created_at))
+    rows.sort(key=lambda c: (not c.urgent, rank(c.priority_level), c.created_at))
     return [complaint_out(c) for c in rows]
 
 

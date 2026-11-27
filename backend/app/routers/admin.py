@@ -10,18 +10,17 @@ from ..models import Category, Complaint, Correction, Department, User
 from ..schemas import AdminRouteIn, CategoryUpdateIn, FixLocationIn, HelpReplyIn, RejectIn
 from ..services import geo
 from ..services.common import add_history, audit, complaint_out
-from ..services.severity import priority_score
+from ..services.priority import location_priority, rank
 from ..services.routing import pick_officer
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_roles("admin"))])
 IST = ZoneInfo("Asia/Kolkata")
-PRIORITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 
 
 @router.get("/review-queue")
 def review_queue(db: Session = Depends(get_db)):
     rows = db.scalars(select(Complaint).where(Complaint.status == "in_review")).all()
-    rows.sort(key=lambda c: (not c.urgent, PRIORITY_RANK[c.priority_level], c.created_at))
+    rows.sort(key=lambda c: (not c.urgent, rank(c.priority_level), c.created_at))
     return [complaint_out(c) for c in rows]
 
 
@@ -30,7 +29,7 @@ def location_problems(db: Session = Depends(get_db)):
     """Complaints whose location is doubtful: officer said wrong, photo GPS far from the pin, or address vs pin mismatch."""
     rows = db.scalars(select(Complaint).where(Complaint.location_flag.is_not(None))
                       .where(Complaint.status.notin_(("closed", "rejected")))).all()
-    rows.sort(key=lambda c: (c.location_flag != "wrong", PRIORITY_RANK[c.priority_level], c.created_at))
+    rows.sort(key=lambda c: (c.location_flag != "wrong", rank(c.priority_level), c.created_at))
     return [complaint_out(c) for c in rows]
 
 
@@ -47,16 +46,14 @@ def fix_location(cid: int, body: FixLocationIn, admin: User = Depends(require_ro
     c.lat, c.lng = body.lat, body.lng
     c.address = body.address or c.address
     c.geo_address = place["geo_address"]
-    c.geo_check = {k: place[k] for k in ("nearby", "address_distance_m", "address_mismatch", "nearby_checked")}
+    kept = {k: v for k, v in (c.geo_check or {}).items() if k == "image_ai"}      # the photo result does not depend on the pin
+    c.geo_check = {**kept, **{k: place[k] for k in ("nearby", "address_distance_m", "address_mismatch", "nearby_checked")}}
     c.location_flag = None
     if c.help_request and c.help_request.get("status") == "open":
         c.help_request = {**c.help_request, "status": "answered", "reply": "The admin corrected the location on the map."}
-    sev = priority_score(c.text, c.category_final, map_places=place["nearby"])
-    bd = dict(c.priority_breakdown or {})
-    if not c.urgent:                                  # never lower an emergency; recompute the rest
-        c.priority_level, c.priority_score = sev["level"], sev["score"]
-        bd.update({**sev["breakdown"], "location_evidence": sev.get("location_evidence", [])})
-        c.priority_breakdown = bd
+    if place["nearby_checked"]:                       # only change the priority when the map really answered
+        pri = location_priority(place["nearby"])
+        c.priority_level, c.priority_score, c.priority_breakdown = pri["level"], pri["score"], pri
     add_history(db, c, c.status, c.status, admin.id,
                 f"Location corrected by admin (priority {old_level} to {c.priority_level}). {body.note.strip()}")
     audit(db, admin.id, "fix_location", "complaint", c.id)

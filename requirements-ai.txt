@@ -1,0 +1,6 @@
+# Optional: needed only to SERVE the fine-tuned MuRIL text model and the MobileNetV3 photo model.
+# Without these the app still runs (TF-IDF text model, photos stored but not analysed).
+#   pip install -r requirements-ai.txt
+torch
+torchvision
+transformers

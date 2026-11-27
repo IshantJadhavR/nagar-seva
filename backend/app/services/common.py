@@ -14,7 +14,7 @@ def add_history(db: Session, c: Complaint, old, new, user_id, note="", proof=Non
 OPEN_FOR_PHONE = ("assigned", "in_progress", "reopened", "in_review")
 
 
-def complaint_out(c: Complaint, with_history=False, viewer=None) -> dict:
+def complaint_out(c: Complaint, with_history=False, viewer=None, hide_priority=False) -> dict:
     """viewer = the logged-in user. Staff see the help request; the citizen's phone number is shown ONLY to the admin,
     or to the assigned officer after the admin chose to share it (and only while the complaint is still open)."""
     d = {
@@ -31,6 +31,16 @@ def complaint_out(c: Complaint, with_history=False, viewer=None) -> dict:
         "location_flag": c.location_flag, "rating": c.rating, "feedback": c.feedback,
         "created_at": c.created_at.isoformat(), "updated_at": c.updated_at.isoformat(),
     }
+    if hide_priority or (viewer is not None and viewer.role == "citizen"):
+        # priority and the urgent flag are for staff only; the citizen never sees them
+        # ... and so are the model's confidence, its reasons and the photo analysis: the citizen gets the outcome only
+        for k in ("priority_level", "priority_score", "priority_breakdown", "urgent", "confidence", "category_pred",
+                  "secondary_category", "route_reason", "geo_check"):
+            d.pop(k, None)
+    if viewer is not None and viewer.role == "officer":
+        # officers just fix the problem: the model's confidence and its routing notes are for the admin only
+        for k in ("confidence", "category_pred", "secondary_category", "route_reason"):
+            d.pop(k, None)
     if viewer is not None and viewer.role in ("admin", "officer"):
         hr = c.help_request
         d["help_request"] = hr

@@ -17,12 +17,19 @@ class RoutingConfig:
     secondary_min: float = 0.25
 
 
-def load_routing_config() -> RoutingConfig:
-    p = config.MODEL_DIR / "routing_config.json"
-    if p.exists():
-        d = json.loads(p.read_text())
-        return RoutingConfig(d.get("threshold", 0.64), d.get("margin", 0.10), d.get("secondary_min", 0.25))
-    return RoutingConfig()
+def load_routing_config(clf=None) -> RoutingConfig:
+    """Gate settings: the active model's own saved values (MuRIL and TF-IDF are calibrated differently),
+    else routing_config.json, else defaults. ROUTE_THRESHOLD / ROUTE_MARGIN in .env override everything."""
+    d = dict(getattr(clf, "routing", None) or {})
+    if not d:
+        p = config.MODEL_DIR / "routing_config.json"
+        if p.exists():
+            d = json.loads(p.read_text())
+    if config.ROUTE_THRESHOLD:
+        d["threshold"] = float(config.ROUTE_THRESHOLD)
+    if config.ROUTE_MARGIN:
+        d["margin"] = float(config.ROUTE_MARGIN)
+    return RoutingConfig(d.get("threshold", 0.64), d.get("margin", 0.10), d.get("secondary_min", 0.25))
 
 
 def route_decision(probs: dict, cfg: RoutingConfig) -> dict:

@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
-from backend.app.routers.complaints import classifier_dep
+from backend.app.routers.complaints import classifier_dep, image_clf_dep
 
 
 class StubClassifier:
@@ -31,9 +31,37 @@ class StubClassifier:
         return {k: v / s for k, v in p.items()}
 
 
+class StubImageClassifier:
+    """Photo model stand-in: the answer is set by the test through `answer`; None = unreadable image."""
+    name = "stub-image"
+    answer = {"label": "Unclear", "confidence": 0.99, "probs": {}}
+
+    def predict(self, data):
+        return StubImageClassifier.answer
+
+
+@pytest.fixture
+def photo_says():
+    def _set(label, confidence=0.95):
+        StubImageClassifier.answer = {"label": label, "confidence": confidence, "probs": {label: confidence}}
+    yield _set
+    StubImageClassifier.answer = {"label": "Unclear", "confidence": 0.99, "probs": {}}
+
+
+@pytest.fixture(autouse=True)
+def _map_offline_by_default(monkeypatch):
+    """No test may reach the real OpenStreetMap servers. test_geo.fake_map replaces this with a scripted fake."""
+    from backend.app.services import geo
+
+    def down(*a, **k):
+        raise OSError("offline in tests")
+    monkeypatch.setattr(geo, "_http_json", down)
+
+
 @pytest.fixture(scope="session")
 def client():
     app.dependency_overrides[classifier_dep] = lambda: StubClassifier()
+    app.dependency_overrides[image_clf_dep] = lambda: StubImageClassifier()
     with TestClient(app) as c:          # runs lifespan -> seeds demo data
         yield c
 

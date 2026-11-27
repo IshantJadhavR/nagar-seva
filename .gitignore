@@ -7,3 +7,10 @@ backend/complaints.db
 backend/uploads/
 *.pt
 *.bin
+
+# image datasets (large, licensed, never commit)
+ml/data_images/
+ml/sample_*.jpg
+
+# big fine-tuned language model (950 MB, over GitHub 100 MB limit)
+ml/models/muril/

@@ -60,7 +60,7 @@ class PredictIn(BaseModel):
 
 
 class ComplaintIn(BaseModel):
-    text: str = Field(min_length=10, max_length=2000)
+    text: Optional[str] = Field(default=None, max_length=2000)     # optional when a photo is sent
     lat: Optional[float] = Field(default=None, ge=-90, le=90)
     lng: Optional[float] = Field(default=None, ge=-180, le=180)
     address: Optional[str] = Field(default=None, max_length=300)

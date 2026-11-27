@@ -7,8 +7,6 @@ import { ErrorBox, Spinner } from "../components/Badges";
 import MapView from "../components/MapView";
 import { shortDayIST } from "../lib/time";
 
-const PRIO_COLOR: Record<string, string> = { critical: "bg-rose-700", high: "bg-orange-500", medium: "bg-amber-400", low: "bg-emerald-500" };
-
 function Bars({ title, data, label, colors }: { title: string; data: Record<string, number>; label: (k: string) => string; colors?: Record<string, string> }) {
   const { t } = useTranslation();
   const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);
@@ -89,7 +87,6 @@ export default function AdminAnalytics() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <Bars title={t("admin.byCategory")} data={a.by_category} label={(k) => t(`cat.${k}`, k)} />
-        <Bars title={t("admin.byPriority")} data={a.by_priority} label={(k) => t(`prio.${k}`, k)} colors={PRIO_COLOR} />
         <Bars title={t("admin.byStatus")} data={a.by_status} label={(k) => t(`status.${k}`, k)} />
         <Bars title={t("admin.byDepartment")} data={a.by_department} label={(k) => k} />
       </div>

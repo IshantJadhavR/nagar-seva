@@ -1,7 +1,7 @@
 """Location intelligence. Free OpenStreetMap services only (no API keys):
 
   * Nominatim  - reverse geocoding (pin -> address) and forward geocoding (typed address -> pin)
-  * Overpass   - "what is within N metres of this pin?" (schools, hospitals, main roads)
+  * Overpass   - "what is within N metres of this pin?" (schools, hospitals, bus and railway stations, markets)
   * EXIF       - GPS position stored inside a phone photo
 
 Everything here FAILS SOFT: if a service is slow, down or rate-limited we return None / empty and the complaint
@@ -18,6 +18,7 @@ from typing import Optional
 
 from sqlalchemy.orm import Session
 
+from .. import config
 from ..models import GeoCache
 
 # Rough bounding box of Maharashtra (south, north, west, east). A box, not the real border: it also covers
@@ -28,7 +29,7 @@ USER_AGENT = "NagarSeva-final-year-project/1.0 (student project)"     # OSM poli
 NOMINATIM = "https://nominatim.openstreetmap.org"
 OVERPASS = "https://overpass-api.de/api/interpreter"
 
-SCHOOL_NEAR_M, SCHOOL_FAR_M, MAIN_ROAD_M = 150, 300, 30         # thresholds used by the priority engine
+SCHOOL_NEAR_M, SCHOOL_FAR_M, MAIN_ROAD_M = 150, 300, 30         # legacy thresholds (severity.py and the study only)
 ADDRESS_MISMATCH_M = 500                                          # typed address vs pin
 PHOTO_MISMATCH_M = 300                                            # photo GPS vs pin
 CACHE_DAYS = 30
@@ -125,27 +126,37 @@ def forward_geocode(db: Session, text: str) -> Optional[tuple]:
 # ------------------------------------------------------------------ nearby important places
 _QUERY = """[out:json][timeout:10];
 (
-  nwr(around:{r},{lat},{lng})["amenity"~"^(school|college|kindergarten|university)$"];
-  nwr(around:{r},{lat},{lng})["amenity"~"^(hospital|clinic)$"];
-  way(around:{rd},{lat},{lng})["highway"~"^(trunk|primary|secondary)$"];
+  nwr(around:{r},{lat},{lng})["amenity"~"^(school|college|kindergarten|university|hospital|clinic|bus_station|marketplace)$"];
+  nwr(around:{r},{lat},{lng})["railway"="station"];
+  nwr(around:{r},{lat},{lng})["highway"="bus_station"];
 );
 out center tags 60;"""
 
+# every kind the priority rule can use, plus main_road which older code and tests still understand
+_KINDS = ("school", "hospital", "bus_station", "railway_station", "marketplace", "main_road")
+
 
 def _classify(tags: dict) -> Optional[str]:
-    a, h = tags.get("amenity"), tags.get("highway")
+    a, h, r = tags.get("amenity"), tags.get("highway"), tags.get("railway")
     if a in ("school", "college", "kindergarten", "university"):
         return "school"
     if a in ("hospital", "clinic"):
         return "hospital"
+    if a == "bus_station" or h == "bus_station":
+        return "bus_station"
+    if r == "station":
+        return "railway_station"
+    if a == "marketplace":
+        return "marketplace"
     if h in ("trunk", "primary", "secondary"):
         return "main_road"
     return None
 
 
 def parse_overpass(data: dict, lat: float, lng: float) -> dict:
-    """Overpass JSON -> the nearest school, hospital and main road, each {name, distance_m} or None."""
-    best = {"school": None, "hospital": None, "main_road": None}
+    """Overpass JSON -> the nearest place of each kind, each {name, distance_m} or None.
+    The distance is measured to the centre point OpenStreetMap stores for the place."""
+    best = {k: None for k in _KINDS}
     for el in data.get("elements", []):
         kind = _classify(el.get("tags", {}))
         if not kind:
@@ -162,12 +173,13 @@ def parse_overpass(data: dict, lat: float, lng: float) -> dict:
 
 def nearby_places(db: Session, lat: float, lng: float) -> Optional[dict]:
     """None means 'could not find out' (service down), which is different from 'nothing nearby'."""
-    key = _key("near", lat, lng)
+    radius = config.PUBLIC_PLACE_RADIUS_M
+    key = _key(f"near2-{radius}", lat, lng)          # radius in the key: changing it never serves stale answers
     hit = _cache_get(db, key)
     if hit:
         return hit["v"]
     try:
-        q = _QUERY.format(r=SCHOOL_FAR_M, rd=MAIN_ROAD_M + 20, lat=lat, lng=lng)
+        q = _QUERY.format(r=radius, lat=lat, lng=lng)
         data = _http_json(OVERPASS, data=urllib.parse.urlencode({"data": q}).encode(), service="overpass", timeout=12)
         found = parse_overpass(data, lat, lng)
     except Exception:

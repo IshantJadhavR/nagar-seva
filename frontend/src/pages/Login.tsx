@@ -5,8 +5,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ROLES, ROLE_ICON, ROLE_STYLE, isRole, type RoleKey } from "../lib/roles";
 import { useAuth } from "../auth";
 import { ErrorBox } from "../components/Badges";
-import { AuthIllustration } from "../components/Illustrations";
-import { PHOTOS, Photo } from "../components/Photo";
 
 const SHOW_DEMO = (import.meta.env.VITE_SHOW_DEMO as string | undefined) !== "false";
 const DEMO: Record<RoleKey, string[][]> = {
@@ -42,7 +40,7 @@ export default function Login({ mode }: { mode: "login" | "register" }) {
   }
 
   return (
-    <div className="section grid items-center gap-10 py-10 lg:grid-cols-2 lg:py-16">
+    <div className="section py-10 lg:py-14">
       <div className="mx-auto w-full max-w-md">
         {isLogin && (
           <div role="tablist" aria-label={t("auth.whoAreYou")} className="mb-6 grid grid-cols-3 gap-2">
@@ -108,12 +106,6 @@ export default function Login({ mode }: { mode: "login" | "register" }) {
             </ul>
           </details>
         )}
-      </div>
-      <div className="hidden lg:block">
-        <Photo src={PHOTOS.pothole} alt="" className="mx-auto aspect-[4/3] w-full max-w-md rounded-3xl object-cover shadow-xl"
-          fallback={<AuthIllustration className="mx-auto w-full max-w-md" />} />
-        <h2 className="mx-auto mt-6 max-w-md text-2xl">{t("auth.sideTitle")}</h2>
-        <p className="mx-auto mt-1 max-w-md text-ink-soft">{t("auth.sideSub")}</p>
       </div>
     </div>
   );
