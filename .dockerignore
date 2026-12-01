@@ -1,0 +1,13 @@
+.git
+.venv
+**/node_modules
+**/__pycache__
+frontend/dist
+backend/complaints.db
+backend/uploads
+.env
+docs
+*.docx
+*.pdf
+ml/data_images
+ml/models/muril

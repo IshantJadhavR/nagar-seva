@@ -2,10 +2,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from ..auth import create_token, get_current_user, hash_password, verify_password
+from ..auth import BLOCKED_TEXT, create_token, get_current_user, hash_password, verify_password
 from ..database import get_db
 from ..models import User
-from ..schemas import LoginIn, PasswordChangeIn, PhoneIn, RegisterIn, TokenOut
+from ..schemas import LoginIn, NotifyPrefsIn, PasswordChangeIn, PhoneIn, RegisterIn, TokenOut
 from ..services.common import audit
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -17,6 +17,8 @@ def _login(db: Session, email: str, password: str, role: str = None) -> TokenOut
         raise HTTPException(401, "Wrong email or password")
     if role and role != user.role:
         raise HTTPException(403, f"This is a {user.role} account. Please choose \"{user.role.capitalize()}\" on the login page.")
+    if user.role == "citizen" and user.account_status == "blocked":
+        raise HTTPException(403, BLOCKED_TEXT)
     return TokenOut(access_token=create_token(user), role=user.role, name=user.name)
 
 
@@ -46,7 +48,18 @@ def token(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get
 def me(user: User = Depends(get_current_user)):
     return {"id": user.id, "name": user.name, "email": user.email, "role": user.role,
             "department_id": user.department_id, "department": user.department.name if user.department else None,
-            "ward": user.ward, "phone": user.phone, "created_at": user.created_at.isoformat()}
+            "ward": user.ward, "phone": user.phone, "created_at": user.created_at.isoformat(),
+            "account_status": user.account_status or "active", "notify_email": user.notify_email is not False,
+            "notify_sms": user.notify_sms is not False}
+
+
+@router.put("/notifications")
+def set_notification_prefs(body: NotifyPrefsIn, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Choose whether status messages are also sent by email and by SMS. The in-app inbox is always on."""
+    user.notify_email, user.notify_sms = body.email, body.sms
+    audit(db, user.id, "set_notify_prefs", "user", user.id, email=body.email, sms=body.sms)
+    db.commit()
+    return {"notify_email": body.email, "notify_sms": body.sms}
 
 
 @router.post("/password")

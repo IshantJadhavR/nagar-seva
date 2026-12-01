@@ -58,7 +58,10 @@ Other highlights:
 * **Photo-first form.** A clear photo is often enough. The photo's own GPS location can place the map pin.
 * **Location-based priority.** Complaints near a school, hospital, bus/railway station or market are marked **High priority**.
 * **Safe by design.** Citizens never see priority or model confidence. The admin always has the last word.
-* **Free to run.** Only free tools and free map services (OpenStreetMap) are used.
+* **Deadlines and escalation.** A complaint nobody acts on within 3 days (1 day if urgent, 7 days for work in progress) is reported to every admin, and the officer gets a reminder. The admin sees an **Overdue** list.
+* **Messages when the status changes.** The citizen is told in the app (bell icon), by **email** and by **SMS** (if a phone number is saved), in the language of the complaint. Each person can switch email/SMS off.
+* **Fake-complaint control.** The admin can reject a complaint as **false**. Strike 1 is a warning, strike 2 puts the account **under verification** (every new complaint is checked by the admin first), strike 3 **blocks** the account. The admin can verify, block or unblock. Officers can only raise a "nothing found here" suspicion.
+* **Free to run and deploy.** Only free tools and free map services (OpenStreetMap) are used. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for a step-by-step free deployment guide.
 
 ## 3. How it works (simple explanation)
 
@@ -376,6 +379,8 @@ with `TEXT_MODEL=tfidf` or `TEXT_MODEL=muril` in `.env` (see section 9).
 
 ### 7.8 Build the website for deployment (optional)
 
+To put the project online for free, follow **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+
 ```bash
 cd frontend
 npm run build        # checks the TypeScript code and creates frontend/dist
@@ -428,6 +433,13 @@ git-ignored and must **never** be committed.
 | `IMAGE_MODEL` | `auto` | `auto` or `off` (do not analyse photos). |
 | `IMAGE_MIN_CONF` | `0.60` | Minimum photo confidence for the photo to count. |
 | `PUBLIC_PLACE_RADIUS_M` | `200` | Distance in metres for High priority. |
+| `ACT_DAYS` / `ACT_DAYS_HIGH` / `WORK_DAYS` | `3` / `1` / `7` | Deadlines (days) after which the admin is alerted. |
+| `ESCALATION_CHECK_MINUTES` | `60` | How often overdue complaints are checked (`0` = off). |
+| `FAKE_STRIKES_VERIFY` / `FAKE_STRIKES_BLOCK` | `2` / `3` | Strikes that trigger verification and blocking. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | empty | Email sending (a free Gmail app password works). Empty = messages are only logged. |
+| `SMS_PROVIDER` (`twilio` or `webhook`) and its keys | empty | Optional SMS gateway. Empty = SMS only logged. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `OFFICER_PASSWORD`, `SEED_DEMO_CITIZEN` | demo values | Accounts created on the **first** start. Change them for a public link. |
+| `SERVE_FRONTEND`, `BACKGROUND_JOBS`, `PUBLIC_URL` | `1`, `1`, empty | Serve `frontend/dist` from the API; run the hourly scan and email sender; link shown in emails. |
 
 The frontend has its own optional `frontend/.env` with `VITE_API_URL` (default `http://127.0.0.1:8000`).
 
@@ -519,7 +531,10 @@ Start the backend and open **http://127.0.0.1:8000/docs** for the full interacti
 | Login | `POST /register`, `POST /login`, `GET /me`, `POST /password`, `PUT /phone` | everyone |
 | Complaints | `POST /complaints/submit` (photo and/or text, multipart), `GET /complaints/mine`, `GET /complaints/{id}`, `POST /complaints/{id}/confirm`, `POST /complaints/{id}/reopen` | citizen |
 | Officer | `GET /officer/complaints`, `PATCH /officer/complaints/{id}/status`, `POST .../wrong-location`, `POST .../help` | officer |
-| Admin | `GET /admin/review-queue`, `POST /admin/complaints/{id}/route`, `POST .../location`, `POST .../help-reply`, `POST .../reject`, `GET /admin/analytics`, `GET/PATCH /admin/categories` | admin |
+| Admin | `GET /admin/review-queue`, `POST /admin/complaints/{id}/route`, `POST .../location`, `POST .../help-reply`, `POST .../reject` (`fake: true` gives a strike), `GET /admin/analytics`, `GET/PATCH /admin/categories` | admin |
+| Deadlines and accounts | `GET /admin/overdue`, `POST /admin/escalate-now`, `GET /admin/suspected-fake`, `GET /admin/users/flagged`, `POST /admin/users/{id}/verify`, `.../block`, `.../unblock`, `GET /admin/outbox` | admin |
+| Officer (extra) | `POST /officer/complaints/{id}/suspect-fake` | officer |
+| Messages | `GET /notifications`, `POST /notifications/read-all`, `POST /notifications/{id}/read`, `PUT /auth/notifications` | everyone |
 | Location | `POST /geo/check`, `POST /geo/photo-gps` | citizen |
 | Public | `GET /public/stats`, `GET /health` | anyone |
 

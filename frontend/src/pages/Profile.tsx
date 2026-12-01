@@ -4,7 +4,7 @@ import { api } from "../api";
 import { ErrorBox, Spinner } from "../components/Badges";
 import { formatIST } from "../lib/time";
 
-interface Me { phone?: string | null; name: string; email: string; role: string; department: string | null; ward: string | null; created_at: string }
+interface Me { notify_email?: boolean; notify_sms?: boolean; phone?: string | null; name: string; email: string; role: string; department: string | null; ward: string | null; created_at: string }
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -12,7 +12,8 @@ export default function Profile() {
   const [cur, setCur] = useState(""); const [nw, setNw] = useState("");
   const [phone, setPhone] = useState(""); const [phoneMsg, setPhoneMsg] = useState("");
   const [msg, setMsg] = useState(""); const [error, setError] = useState("");
-  useEffect(() => { api<Me>("/auth/me").then((m) => { setMe(m); setPhone(m.phone ?? ""); }).catch((e) => setError((e as Error).message)); }, []);
+  const [nEmail, setNEmail] = useState(true); const [nSms, setNSms] = useState(true); const [nMsg, setNMsg] = useState("");
+  useEffect(() => { api<Me>("/auth/me").then((m) => { setMe(m); setPhone(m.phone ?? ""); setNEmail(m.notify_email !== false); setNSms(m.notify_sms !== false); }).catch((e) => setError((e as Error).message)); }, []);
   async function submit(e: FormEvent) {
     e.preventDefault(); setError(""); setMsg("");
     try { await api("/auth/password", { json: { current_password: cur, new_password: nw } }); setMsg(t("profile.done")); setCur(""); setNw(""); }
@@ -21,6 +22,11 @@ export default function Profile() {
   async function savePhone(e: FormEvent) {
     e.preventDefault(); setError(""); setPhoneMsg("");
     try { await api("/auth/phone", { method: "PUT", json: { phone: phone.trim() || null } }); setPhoneMsg(t("profile.phoneSaved")); }
+    catch (err) { setError((err as Error).message); }
+  }
+  async function saveNotify(e: FormEvent) {
+    e.preventDefault(); setError(""); setNMsg("");
+    try { await api("/auth/notifications", { method: "PUT", json: { email: nEmail, sms: nSms } }); setNMsg(t("profile.notifSaved")); }
     catch (err) { setError((err as Error).message); }
   }
   if (!me) return <div className="section py-8">{error ? <ErrorBox message={error} /> : <Spinner label={t("common.loading")} />}</div>;
@@ -44,6 +50,14 @@ export default function Profile() {
           <button className="btn btn-primary">{t("profile.phoneSave")}</button>
         </form>
       )}
+      <form onSubmit={saveNotify} className="card space-y-4">
+        <h2 className="text-2xl">{t("profile.notifTitle")}</h2>
+        <p className="text-ink-soft">{t("profile.notifSub")}</p>
+        <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="h-4 w-4 accent-[#146461]" checked={nEmail} onChange={(e) => setNEmail(e.target.checked)} />{t("profile.notifEmail")}</label>
+        <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="h-4 w-4 accent-[#146461]" checked={nSms} onChange={(e) => setNSms(e.target.checked)} />{t("profile.notifSms")}</label>
+        {nMsg && <p role="status" className="rounded-xl bg-emerald-50 px-3.5 py-2.5 text-sm font-semibold text-emerald-900">{nMsg}</p>}
+        <button className="btn btn-primary">{t("profile.notifSave")}</button>
+      </form>
       <form onSubmit={submit} className="card space-y-4">
         <h2 className="text-2xl">{t("profile.pwTitle")}</h2>
         <div><label className="label" htmlFor="cur">{t("profile.current")}</label><input id="cur" type="password" className="input" value={cur} onChange={(e) => setCur(e.target.value)} required autoComplete="current-password" /></div>

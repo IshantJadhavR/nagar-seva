@@ -150,3 +150,17 @@ class HelpReplyIn(BaseModel):
 
 class RejectIn(BaseModel):
     reason: str = Field(min_length=5, max_length=500)
+    fake: bool = False                      # true = the complaint was false: the citizen gets a strike
+
+
+class UserActionIn(BaseModel):
+    note: str = Field(default="", max_length=280)
+
+
+class FakeSuspectIn(BaseModel):
+    note: str = Field(min_length=5, max_length=280)
+
+
+class NotifyPrefsIn(BaseModel):
+    email: bool = True
+    sms: bool = True

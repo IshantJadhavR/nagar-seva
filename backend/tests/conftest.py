@@ -5,6 +5,11 @@ from pathlib import Path
 # Must be set BEFORE the app is imported
 _tmp = tempfile.mkdtemp()
 os.environ["DATABASE_URL"] = f"sqlite:///{Path(_tmp) / 'test.db'}"
+# Tests must never use the real .env: no real email/SMS, and the demo accounts the tests log in with
+for _k, _v in {"SMTP_HOST": "", "SMS_PROVIDER": "", "PUBLIC_URL": "", "ADMIN_EMAIL": "admin@example.com",
+               "ADMIN_PASSWORD": "Admin@123", "OFFICER_PASSWORD": "Officer@123", "SEED_DEMO_CITIZEN": "1"}.items():
+    os.environ[_k] = _v
+os.environ["BACKGROUND_JOBS"] = "0"          # tests call the jobs themselves
 os.environ["UPLOAD_DIR"] = str(Path(_tmp) / "uploads")
 
 import pytest

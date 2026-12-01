@@ -31,3 +31,39 @@ IMAGE_MIN_CONF = float(os.getenv("IMAGE_MIN_CONF", "0.60"))          # below thi
 
 # ---- priority: ONLY "is the pin within this many metres of a public place?"
 PUBLIC_PLACE_RADIUS_M = int(os.getenv("PUBLIC_PLACE_RADIUS_M", "200"))
+
+
+# ---- first-run accounts. For a public deployment set these (and SEED_DEMO_CITIZEN=0) BEFORE the first start.
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@example.com").strip().lower()
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "Admin@123")
+OFFICER_PASSWORD = os.getenv("OFFICER_PASSWORD", "Officer@123")
+SEED_DEMO_CITIZEN = os.getenv("SEED_DEMO_CITIZEN", "1") == "1"
+
+# ---- deadlines / escalation: a complaint nobody has acted on for this long is reported to the admin
+ACT_DAYS = float(os.getenv("ACT_DAYS", "3"))                 # in_review / assigned / reopened: nobody has moved it
+ACT_DAYS_HIGH = float(os.getenv("ACT_DAYS_HIGH", "1"))       # same, but for urgent or high-priority complaints
+WORK_DAYS = float(os.getenv("WORK_DAYS", "7"))               # in_progress for longer than this is also overdue
+BACKGROUND_JOBS = os.getenv("BACKGROUND_JOBS", "1") == "1"   # hourly escalation scan + notification sender
+ESCALATION_CHECK_MINUTES = int(os.getenv("ESCALATION_CHECK_MINUTES", "60"))
+NOTIFY_POLL_SECONDS = int(os.getenv("NOTIFY_POLL_SECONDS", "30"))
+
+# ---- fake complaints: strike 1 = warning, strike VERIFY = account under verification, strike BLOCK = blocked
+FAKE_STRIKES_VERIFY = int(os.getenv("FAKE_STRIKES_VERIFY", "2"))
+FAKE_STRIKES_BLOCK = int(os.getenv("FAKE_STRIKES_BLOCK", "3"))
+
+# ---- notifications. Email is free through any SMTP server (for example a Gmail app password).
+# With nothing configured the message is only written to the server log and shown in the admin "outbox".
+SMTP_HOST = os.getenv("SMTP_HOST", "")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USER = os.getenv("SMTP_USER", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+SMTP_FROM = os.getenv("SMTP_FROM", "") or SMTP_USER
+# SMS: "" = log only | "twilio" | "webhook" (POST {"to","message"} to SMS_WEBHOOK_URL: works with most Indian SMS gateways)
+SMS_PROVIDER = os.getenv("SMS_PROVIDER", "").lower()
+TWILIO_SID = os.getenv("TWILIO_SID", "")
+TWILIO_TOKEN = os.getenv("TWILIO_TOKEN", "")
+TWILIO_FROM = os.getenv("TWILIO_FROM", "")
+SMS_WEBHOOK_URL = os.getenv("SMS_WEBHOOK_URL", "")
+SMS_WEBHOOK_TOKEN = os.getenv("SMS_WEBHOOK_TOKEN", "")
+PUBLIC_URL = os.getenv("PUBLIC_URL", "")                    # shown at the end of messages, e.g. https://nagar-seva.example
+SERVE_FRONTEND = os.getenv("SERVE_FRONTEND", "1") == "1"    # serve frontend/dist from the same server when it has been built

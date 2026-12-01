@@ -1,0 +1,16 @@
+# Lean list used by the Dockerfile and by free hosts with little memory (no pandas, no matplotlib, no torch).
+# The text model is the TF-IDF fallback (TEXT_MODEL=tfidf); photos are stored but not analysed (IMAGE_MODEL=off).
+# For the fine-tuned MuRIL + MobileNetV3 models also install requirements-ai.txt (needs about 3 GB of RAM).
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+bcrypt
+PyJWT
+python-multipart
+Pillow
+python-dotenv
+psycopg2-binary
+scikit-learn
+joblib
+numpy

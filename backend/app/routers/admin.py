@@ -7,7 +7,9 @@ from ..auth import require_roles
 from ..database import get_db
 from ..models import now
 from ..models import Category, Complaint, Correction, Department, User
-from ..schemas import AdminRouteIn, CategoryUpdateIn, FixLocationIn, HelpReplyIn, RejectIn
+from ..schemas import AdminRouteIn, CategoryUpdateIn, FixLocationIn, HelpReplyIn, RejectIn, UserActionIn
+from ..models import Notification
+from ..services import escalation, trust
 from ..services import geo
 from ..services.common import add_history, audit, complaint_out
 from ..services.priority import location_priority, rank
@@ -93,8 +95,13 @@ def reject(cid: int, body: RejectIn, admin: User = Depends(require_roles("admin"
     c.location_flag = None
     if c.help_request and c.help_request.get("status") == "open":
         c.help_request = {**c.help_request, "status": "answered", "reply": "Complaint rejected by the admin."}
-    add_history(db, c, old, "rejected", admin.id, "Rejected by the admin: " + body.reason.strip())
-    audit(db, admin.id, "reject", "complaint", c.id, reason=body.reason.strip())
+    strike = None
+    if body.fake and c.citizen and c.citizen.role == "citizen" and not c.marked_fake:
+        c.marked_fake = True
+        strike = trust.add_strike(db, c.citizen, c, admin)
+    add_history(db, c, old, "rejected", admin.id,
+                ("Rejected by the admin as a FALSE complaint: " if body.fake else "Rejected by the admin: ") + body.reason.strip())
+    audit(db, admin.id, "reject", "complaint", c.id, reason=body.reason.strip(), fake=body.fake, citizen_state=strike)
     db.commit(); db.refresh(c)
     return complaint_out(c, with_history=True, viewer=admin)
 
@@ -210,3 +217,85 @@ def analytics(db: Session = Depends(get_db)):
         "admin_decisions": len(corrections), "admin_changed_prediction": changed,
         "hotspots": [{"lat": k[0], "lng": k[1], "count": v} for k, v in sorted(hot.items(), key=lambda kv: -kv[1])[:50]],
     }
+
+
+# ---------------------------------------------------------------- deadlines / escalation
+@router.get("/overdue")
+def overdue(db: Session = Depends(get_db)):
+    """Complaints nobody has acted on within the deadline (see services/escalation.py). Oldest first."""
+    out = []
+    for o in escalation.overdue_list(db):
+        d = complaint_out(o["complaint"], viewer=None)
+        d["days_waiting"], d["limit_days"] = o["days_waiting"], round(o["limit"].total_seconds() / 86400, 1)
+        d["escalated_at"] = o["complaint"].escalated_at.isoformat() if o["complaint"].escalated_at else None
+        out.append(d)
+    return out
+
+
+@router.post("/escalate-now")
+def escalate_now(admin: User = Depends(require_roles("admin")), db: Session = Depends(get_db)):
+    """Run the overdue scan immediately (it also runs every hour by itself)."""
+    return {"escalated": escalation.run_escalation(db)}
+
+
+# ---------------------------------------------------------------- fake complaints / accounts
+@router.get("/suspected-fake")
+def suspected_fake(db: Session = Depends(get_db)):
+    rows = db.scalars(select(Complaint).where(Complaint.fake_suspected.is_not(None))
+                      .where(Complaint.status.notin_(("closed", "rejected")))).all()
+    return [complaint_out(c, viewer=None) | {"fake_suspected": c.fake_suspected} for c in rows]
+
+
+@router.get("/users/flagged")
+def flagged_users(db: Session = Depends(get_db)):
+    """Citizens with at least one strike, or whose account is under verification or blocked."""
+    rows = db.scalars(select(User).where(User.role == "citizen")).all()
+    return [trust.user_row(u) for u in sorted(rows, key=lambda u: -(u.fake_strikes or 0))
+            if (u.fake_strikes or 0) > 0 or trust.state(u) != "active"]
+
+
+def _citizen(db, uid):
+    u = db.get(User, uid)
+    if not u or u.role != "citizen":
+        raise HTTPException(404, "Citizen not found")
+    return u
+
+
+@router.post("/users/{uid}/verify")
+def verify_user(uid: int, body: UserActionIn, admin: User = Depends(require_roles("admin")), db: Session = Depends(get_db)):
+    u = _citizen(db, uid); trust.verify(db, u, admin, body.note); db.commit()
+    return trust.user_row(u)
+
+
+@router.post("/users/{uid}/block")
+def block_user(uid: int, body: UserActionIn, admin: User = Depends(require_roles("admin")), db: Session = Depends(get_db)):
+    u = _citizen(db, uid); trust.block(db, u, admin, body.note); db.commit()
+    return trust.user_row(u)
+
+
+@router.post("/users/{uid}/unblock")
+def unblock_user(uid: int, body: UserActionIn, admin: User = Depends(require_roles("admin")), db: Session = Depends(get_db)):
+    u = _citizen(db, uid); trust.unblock(db, u, admin, body.note); db.commit()
+    return trust.user_row(u)
+
+
+# ---------------------------------------------------------------- what was sent
+@router.get("/outbox")
+def outbox(db: Session = Depends(get_db)):
+    """Last 100 email/SMS messages and whether they were sent, only logged (not configured) or failed."""
+    rows = db.scalars(select(Notification).where(Notification.channel != "app").order_by(Notification.id.desc()).limit(100)).all()
+    return [{"id": n.id, "channel": n.channel, "to": n.to_addr, "subject": n.subject, "status": n.status,
+             "error": n.error, "created_at": n.created_at.isoformat()} for n in rows]
+
+
+@router.post("/complaints/{cid}/clear-suspicion")
+def clear_suspicion(cid: int, body: UserActionIn, admin: User = Depends(require_roles("admin")), db: Session = Depends(get_db)):
+    """The admin looked at the officer's 'nothing found here' report and decided the complaint is not false."""
+    c = db.get(Complaint, cid)
+    if not c or not c.fake_suspected:
+        raise HTTPException(404, "No officer doubt on this complaint")
+    c.fake_suspected = None
+    add_history(db, c, c.status, c.status, admin.id, "Admin checked the officer's doubt: the complaint stays open. " + body.note.strip())
+    audit(db, admin.id, "clear_suspicion", "complaint", c.id)
+    db.commit()
+    return {"ok": True}

@@ -1,4 +1,6 @@
-const BASE: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://127.0.0.1:8000";
+// Development: the API runs on port 8000. A production build (npm run build) is served by the API itself, so it
+// uses the same address. Set VITE_API_URL to override either default.
+const BASE: string = (import.meta.env.VITE_API_URL as string | undefined) ?? (import.meta.env.PROD ? "" : "http://127.0.0.1:8000");
 const KEY = "ct_session";
 
 export interface Session { token: string; role: string; name: string }

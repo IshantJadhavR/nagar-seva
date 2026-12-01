@@ -14,3 +14,6 @@ ml/sample_*.jpg
 
 # big fine-tuned language model (950 MB, over GitHub 100 MB limit)
 ml/models/muril/
+
+# scratch folder used while editing
+_to_delete/

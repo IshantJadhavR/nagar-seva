@@ -7,6 +7,7 @@ import { formatIST } from "../lib/time";
 import { PriorityBadge, StatusBadge } from "./Badges";
 import Breakdown from "./Breakdown";
 import CategoryIcon from "./CategoryIcon";
+import ProgressTracker from "./ProgressTracker";
 
 const BAR: Record<string, string> = { normal: "bg-slate-300", low: "bg-emerald-500", medium: "bg-amber-400", high: "bg-orange-500", critical: "bg-rose-700" };
 
@@ -44,6 +45,7 @@ export default function ComplaintCard({ c, children, defaultOpen = false }: { c:
           <time className="ml-auto text-sm text-ink-soft" dateTime={c.created_at}>{formatIST(c.created_at)}</time>
         </div>
         <p className="mb-4 whitespace-pre-wrap text-base leading-relaxed text-ink">{c.text || t("complaint.photoOnly")}</p>
+        {!staff && <ProgressTracker c={c} />}
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
           <span className="inline-flex items-center gap-1.5"><CategoryIcon name={c.category} size={16} className="text-brand-700" />
             <b className="font-semibold text-ink">{t(`cat.${c.category}`, c.category)}</b></span>

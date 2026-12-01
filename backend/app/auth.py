@@ -9,6 +9,8 @@ from .database import get_db
 from .models import User
 
 oauth2 = OAuth2PasswordBearer(tokenUrl="auth/token")
+BLOCKED_TEXT = ("This account has been blocked because of repeated false complaints. "
+                "Please contact the municipal office if you think this is a mistake.")
 
 
 def hash_password(password: str) -> str:
@@ -39,6 +41,8 @@ def get_current_user(token: str = Depends(oauth2), db: Session = Depends(get_db)
         raise err
     if user is None:
         raise err
+    if user.role == "citizen" and user.account_status == "blocked":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, BLOCKED_TEXT)
     return user
 
 

@@ -93,6 +93,9 @@ def _create(db: Session, user: User, clf, body: ComplaintIn, photo, image_name: 
     if urgent:                       # safety emergencies always go to a human, regardless of confidence
         mode = "review"
         reasons.append(f"CRITICAL: {emergency}")
+    if user.account_status == "verification" and mode == "auto":     # repeated false complaints: the admin checks first
+        mode = "review"
+        reasons.append("Account is under verification (earlier complaints were false): admin must check this one")
     dept_id = department_for(db, category)
     officer = None
     if mode == "auto":

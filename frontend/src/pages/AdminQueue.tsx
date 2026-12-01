@@ -1,4 +1,4 @@
-import { ArrowRight, HelpCircle, MapPinned, Phone, Send, Trash2 } from "lucide-react";
+import { ArrowRight, HelpCircle, MapPinned, Phone, Send } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../api";
@@ -7,6 +7,7 @@ import { ErrorBox, Spinner } from "../components/Badges";
 import ComplaintCard from "../components/ComplaintCard";
 import { EmptyIllustration } from "../components/Illustrations";
 import MapView from "../components/MapView";
+import RejectBox from "../components/RejectBox";
 
 interface Cat { id: number; name: string; department: string }
 
@@ -67,32 +68,6 @@ function HelpReply({ c, onDone }: { c: Complaint; onDone: () => void }) {
   );
 }
 
-/** "Delete" = reject with a reason. The record is kept for the audit trail and the citizen sees the reason. */
-function RejectBox({ c, onDone }: { c: Complaint; onDone: () => void }) {
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const [reason, setReason] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  async function reject() {
-    setError(""); setBusy(true);
-    try { await api(`/admin/complaints/${c.id}/reject`, { json: { reason: reason.trim() } }); onDone(); }
-    catch (e) { setError((e as Error).message); } finally { setBusy(false); }
-  }
-  if (!open) return <button type="button" className="btn btn-ghost !text-rose-800" onClick={() => setOpen(true)}><Trash2 size={16} />{t("admin.reject")}</button>;
-  return (
-    <div className="space-y-2 rounded-xl border border-rose-200 bg-rose-50/60 p-4">
-      <p className="text-sm font-semibold text-rose-900">{t("admin.rejectHint")}</p>
-      <textarea className="input" rows={2} maxLength={500} placeholder={t("admin.rejectReason")} value={reason} onChange={(e) => setReason(e.target.value)} />
-      <ErrorBox message={error} />
-      <div className="flex gap-2">
-        <button className="btn btn-primary !bg-rose-700" disabled={busy || reason.trim().length < 5} onClick={reject}><Trash2 size={16} />{t("admin.rejectConfirm")}</button>
-        <button className="btn btn-ghost" onClick={() => setOpen(false)}>{t("common.cancel", "Cancel")}</button>
-      </div>
-    </div>
-  );
-}
-
 function FixLocation({ c, onDone }: { c: Complaint; onDone: () => void }) {
   const { t } = useTranslation();
   const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null);
@@ -142,7 +117,7 @@ export default function AdminQueue() {
       <ErrorBox message={error} />
       {!rows && !error && <Spinner label={t("common.loading")} />}
       {rows?.length === 0 && <div className="card flex flex-col items-center py-10 text-center"><EmptyIllustration className="w-44" /><p className="mt-3 text-ink-soft">{t("admin.empty")}</p></div>}
-      <div className="space-y-4">{rows?.map((c) => <ComplaintCard key={c.id} c={c} defaultOpen={c.urgent}><RouteBox c={c} cats={cats} onDone={load} /></ComplaintCard>)}</div>
+      <div className="space-y-4">{rows?.map((c) => <ComplaintCard key={c.id} c={c} defaultOpen={c.urgent}><div className="space-y-4"><RouteBox c={c} cats={cats} onDone={load} /><RejectBox c={c} onDone={load} /></div></ComplaintCard>)}</div>
       {locRows.length > 0 && (
         <section className="space-y-4 pt-4">
           <header><h2 className="text-2xl">{t("admin.locTitle")}</h2><p className="mt-1 text-ink-soft">{t("admin.locSub")}</p></header>

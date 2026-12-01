@@ -4,9 +4,10 @@ from sqlalchemy.orm import Session
 from ..auth import require_roles
 from ..database import get_db
 from ..models import Complaint, User
-from ..schemas import HelpRequestIn, StatusUpdateIn, WrongLocationIn
+from ..schemas import FakeSuspectIn, HelpRequestIn, StatusUpdateIn, WrongLocationIn
 from ..models import now
 from ..services.common import add_history, audit, complaint_out
+from ..services.notify import notify_admins
 from ..services.priority import rank
 
 router = APIRouter(prefix="/officer", tags=["officer"])
@@ -71,5 +72,19 @@ def ask_for_help(cid: int, body: HelpRequestIn, user: User = Depends(require_rol
         c.location_flag = "help"
     add_history(db, c, c.status, c.status, user.id, "Officer asked the admin for help finding the location. " + body.reason.strip())
     audit(db, user.id, "ask_help", "complaint", c.id)
+    db.commit(); db.refresh(c)
+    return complaint_out(c, with_history=True, viewer=user)
+
+
+@router.post("/complaints/{cid}/suspect-fake")
+def suspect_fake(cid: int, body: FakeSuspectIn, user: User = Depends(require_roles("officer")), db: Session = Depends(get_db)):
+    """The officer went there and found nothing. This only raises a flag for the admin; it never punishes the citizen."""
+    c = db.get(Complaint, cid)
+    if not c or c.assigned_officer_id != user.id:
+        raise HTTPException(404, "Complaint not found")
+    c.fake_suspected = body.note.strip()
+    add_history(db, c, c.status, c.status, user.id, "Officer found nothing at the place (possible false complaint). " + c.fake_suspected)
+    audit(db, user.id, "suspect_fake", "complaint", c.id)
+    notify_admins(db, f"Possible false complaint #{c.id}", f"{user.name}: {c.fake_suspected}", c.id)
     db.commit(); db.refresh(c)
     return complaint_out(c, with_history=True, viewer=user)

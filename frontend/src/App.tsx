@@ -12,6 +12,8 @@ import Officer from "./pages/Officer";
 import AdminQueue from "./pages/AdminQueue";
 import AdminAnalytics from "./pages/AdminAnalytics";
 import AdminSettings from "./pages/AdminSettings";
+import AdminWatch from "./pages/AdminWatch";
+import Messages from "./pages/Messages";
 
 const HOME: Record<string, string> = { citizen: "/new", officer: "/officer", admin: "/admin/queue" };
 
@@ -33,10 +35,12 @@ export default function App() {
         <Route path="/register" element={toHome ?? <Login mode="register" />} />
         <Route path="/guide" element={<Guide />} />
         <Route path="/profile" element={session ? <Profile /> : <Navigate to="/login" replace />} />
+        <Route path="/messages" element={session ? <Messages /> : <Navigate to="/login" replace />} />
         <Route path="/new" element={<Guard role="citizen"><NewComplaint /></Guard>} />
         <Route path="/mine" element={<Guard role="citizen"><MyComplaints /></Guard>} />
         <Route path="/officer" element={<Guard role="officer"><Officer /></Guard>} />
         <Route path="/admin/queue" element={<Guard role="admin"><AdminQueue /></Guard>} />
+        <Route path="/admin/watch" element={<Guard role="admin"><AdminWatch /></Guard>} />
         <Route path="/admin/analytics" element={<Guard role="admin"><AdminAnalytics /></Guard>} />
         <Route path="/admin/settings" element={<Guard role="admin"><AdminSettings /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,0 +1,31 @@
+# Render "Blueprint": New + > Blueprint > pick your GitHub repo. Free plan = 512 MB RAM, sleeps after 15 min idle,
+# files written to disk are lost on restart, so the database MUST be an outside one (Neon) - see docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: nagar-seva
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL          # paste the Neon connection string (postgresql+psycopg2://...)
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: OFFICER_PASSWORD
+        sync: false
+      - key: SEED_DEMO_CITIZEN
+        value: "0"
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: PUBLIC_URL
+        sync: false

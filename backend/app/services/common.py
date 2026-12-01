@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 from ..models import AuditLog, Complaint, StatusHistory
+from .notify import notify_status_change
 
 
 def audit(db: Session, user_id, action: str, entity: str, entity_id=None, **details):
@@ -9,6 +10,8 @@ def audit(db: Session, user_id, action: str, entity: str, entity_id=None, **deta
 def add_history(db: Session, c: Complaint, old, new, user_id, note="", proof=None):
     db.add(StatusHistory(complaint_id=c.id, old_status=old, new_status=new, changed_by=user_id,
                          note=note, proof_image_path=proof))
+    if old != new:                                   # tell the citizen (and a newly assigned officer); see services/notify.py
+        notify_status_change(db, c, old, new, user_id, note)
 
 
 OPEN_FOR_PHONE = ("assigned", "in_progress", "reopened", "in_review")
@@ -44,6 +47,9 @@ def complaint_out(c: Complaint, with_history=False, viewer=None, hide_priority=F
     if viewer is not None and viewer.role in ("admin", "officer"):
         hr = c.help_request
         d["help_request"] = hr
+        d["escalated_at"] = c.escalated_at.isoformat() if c.escalated_at else None
+        d["fake_suspected"] = c.fake_suspected
+        d["marked_fake"] = bool(c.marked_fake)
         phone = c.citizen.phone if getattr(c, "citizen", None) else None
         if viewer.role == "admin" and hr:
             d["citizen_phone"] = phone

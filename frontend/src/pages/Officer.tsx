@@ -34,6 +34,27 @@ function Work({ c, onDone }: { c: Complaint; onDone: () => void }) {
     try { await api(`/officer/complaints/${c.id}/help`, { json: { reason: reason.trim() } }); setHelpOpen(false); setReason(""); onDone(); }
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
+  const [susOpen, setSusOpen] = useState(false);
+  const [susNote, setSusNote] = useState("");
+  async function suspectFake() {
+    setError(""); setBusy(true);
+    try { await api(`/officer/complaints/${c.id}/suspect-fake`, { json: { note: susNote.trim() } }); setSusOpen(false); setSusNote(""); onDone(); }
+    catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  }
+  const suspectBlock = (
+    <div className="space-y-2 text-sm">
+      {c.fake_suspected !== undefined && c.fake_suspected !== null && <p className="chip bg-violet-100 text-violet-900">{t("officer.suspectSent")}</p>}
+      {!susOpen && <button type="button" className="btn btn-ghost" onClick={() => setSusOpen(true)}>{t("officer.suspect")}</button>}
+      {susOpen && (
+        <div className="space-y-2">
+          <p className="text-ink-soft">{t("officer.suspectHint")}</p>
+          <textarea className="input" rows={2} maxLength={280} placeholder={t("officer.suspectNote")} value={susNote} onChange={(e) => setSusNote(e.target.value)} />
+          <div className="flex gap-2"><button type="button" className="btn btn-primary" disabled={busy || susNote.trim().length < 5} onClick={suspectFake}>{t("officer.sendHelp")}</button>
+            <button type="button" className="btn btn-ghost" onClick={() => setSusOpen(false)}>{t("common.cancel", "Cancel")}</button></div>
+        </div>
+      )}
+    </div>
+  );
   const hr = c.help_request;
   const helpBlock = (
     <div className="space-y-2 text-sm">
@@ -64,6 +85,7 @@ function Work({ c, onDone }: { c: Complaint; onDone: () => void }) {
         <textarea className="input" rows={1} placeholder={t("officer.wrongNote")} value={note} onChange={(e) => setNote(e.target.value)} />
         <div className="flex flex-wrap gap-3"><button className="btn btn-primary" disabled={busy} onClick={() => move("in_progress")}>{t("officer.start")}</button>{wrongBtn}</div>
         {helpBlock}
+        {suspectBlock}
       </div>
     );
   }
@@ -74,6 +96,7 @@ function Work({ c, onDone }: { c: Complaint; onDone: () => void }) {
         <ErrorBox message={error} />
         <div className="flex flex-wrap gap-3"><button className="btn btn-primary" disabled={busy || !note.trim()} onClick={() => move("resolved")}>{t("officer.resolve")}</button>{wrongBtn}</div>
         {helpBlock}
+        {suspectBlock}
       </div>
     );
   }

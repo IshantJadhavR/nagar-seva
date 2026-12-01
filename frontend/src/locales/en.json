@@ -16,7 +16,9 @@
     "analytics": "Analytics",
     "settings": "Departments",
     "login": "Log in",
-    "register": "Sign up"
+    "register": "Sign up",
+    "watch": "Deadlines & accounts",
+    "messages": "Messages"
   },
   "landing": {
     "h1": "Report a civic problem. We route it to the right team.",
@@ -161,7 +163,11 @@
     "sendHelp": "Send to admin",
     "helpWaiting": "Waiting for the admin's reply",
     "helpAnswered": "Admin replied",
-    "phoneHidden": "The phone number is shown only while the complaint is open."
+    "phoneHidden": "The phone number is shown only while the complaint is open.",
+    "suspect": "Nothing found here - possible false complaint",
+    "suspectHint": "This only informs the admin. The admin decides what happens to the complaint.",
+    "suspectNote": "What did you see at the place?",
+    "suspectSent": "Reported to the admin as possibly false"
   },
   "admin": {
     "queueTitle": "Review queue",
@@ -210,7 +216,8 @@
     "reject": "Reject / remove complaint",
     "rejectHint": "Use this for fake, duplicate or impossible-to-find complaints. The citizen will see your reason. The record is kept.",
     "rejectReason": "Reason (shown to the citizen)",
-    "rejectConfirm": "Reject complaint"
+    "rejectConfirm": "Reject complaint",
+    "fakeLabel": "This complaint is false. The citizen gets a strike: warning, then account verification, then block."
   },
   "profile": {
     "title": "My account",
@@ -225,7 +232,13 @@
     "done": "Password updated.",
     "phoneTitle": "Mobile number",
     "phoneSave": "Save number",
-    "phoneSaved": "Saved."
+    "phoneSaved": "Saved.",
+    "notifTitle": "Notifications",
+    "notifSub": "Messages always appear in the bell icon. You can also get them by email and SMS when a status changes.",
+    "notifEmail": "Send me email",
+    "notifSms": "Send me SMS (needs a phone number above)",
+    "notifSave": "Save",
+    "notifSaved": "Saved"
   },
   "status": {
     "in_review": "In review",
@@ -495,5 +508,64 @@
     "hint": "Photo suggests a category",
     "no_signal": "Photo not clear enough to use",
     "not_checked": "Photo not analysed"
+  },
+  "account": {
+    "verifyBanner": "Your account is under verification because earlier complaints were found false. New complaints are checked by the admin first."
+  },
+  "messages": {
+    "title": "Messages",
+    "empty": "No messages yet.",
+    "markAll": "Mark all as read"
+  },
+  "watch": {
+    "title": "Deadlines and accounts",
+    "sub": "A watch-list for the admin: complaints that are stuck, people who filed false complaints, and the emails the system sent.",
+    "overdueTitle": "Overdue complaints",
+    "overdueSub": "These complaints are still waiting. Nobody has changed their status for too long (3 days, 1 day if urgent, 7 days once work has started). The system emails the admin about each one by itself, once per deadline. \"Alert now\" only checks right away.",
+    "escalateNow": "Alert now",
+    "escalated": "{{n}} new alert(s) sent",
+    "noneOverdue": "Nothing is overdue.",
+    "noOfficer": "No officer yet",
+    "waiting": "{{d}} days waiting (limit {{l}})",
+    "none": "Nothing to show.",
+    "suspectTitle": "Officers report: nothing at the place",
+    "suspectSub": "The officer went to the place and found no problem. If you agree it is a false complaint, press Reject, keep the \"false\" box ticked and confirm: the citizen gets a strike. If the officer is wrong, press \"Not false\".",
+    "accountsTitle": "Citizens with false complaints",
+    "accountsSub": "Strike 1 = warning. Strike 2 = under verification (every complaint checked first). Strike 3 = blocked.",
+    "strikes": "{{n}} strike(s)",
+    "verify": "Verify",
+    "block": "Block",
+    "unblock": "Unblock",
+    "state": {
+      "active": "Active",
+      "verification": "Under verification",
+      "blocked": "Blocked"
+    },
+    "outboxTitle": "Sent messages",
+    "outboxSub": "Email and SMS. 'logged' means no mail or SMS service is set up yet, so the message was only written to the server log.",
+    "escalatedNone": "No new alert. Every overdue complaint was already reported. It is reported again after another full deadline.",
+    "alertedAt": "Admin alerted: {{when}}",
+    "notAlerted": "Admin not alerted yet",
+    "officerSays": "Officer says",
+    "dismiss": "Not false - dismiss"
+  },
+  "track": {
+    "title": "Complaint progress",
+    "submitted": "Sent",
+    "assigned": "With officer",
+    "in_progress": "Work started",
+    "resolved": "Fixed",
+    "closed": "Confirmed",
+    "review": "Admin checking",
+    "reopened": "Reopened",
+    "now": {
+      "in_review": "The admin is checking where to send it.",
+      "assigned": "Sent to an officer. Work will start soon.",
+      "in_progress": "The officer is working on it.",
+      "resolved": "The officer says it is fixed. Please confirm or reopen below.",
+      "closed": "Finished. Thank you!",
+      "reopened": "You said it is not fixed. It is back with the officer.",
+      "rejected": "This complaint could not be accepted. The reason is below."
+    }
   }
 }

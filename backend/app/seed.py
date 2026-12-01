@@ -2,6 +2,7 @@
 Idempotent. Run:  python -m backend.app.seed"""
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+from . import config
 from .auth import hash_password
 from .database import Base, SessionLocal, engine, ensure_columns
 from .models import Category, Department, User
@@ -12,7 +13,7 @@ CATEGORY_DEPARTMENT = {
     "Streetlight": "Electrical Department", "Public Health": "Health Department",
     "Encroachment": "Building Permission and Encroachment", "Other": "Admin Review",
 }
-DEMO_PASSWORDS = {"admin": "Admin@123", "officer": "Officer@123", "citizen": "Citizen@123"}
+DEMO_PASSWORDS = {"admin": config.ADMIN_PASSWORD, "officer": config.OFFICER_PASSWORD, "citizen": "Citizen@123"}
 
 
 def _get_or_create(db, model, key_col, key, **fields):
@@ -39,10 +40,11 @@ def seed(db=None):
             depts[name], c = _get_or_create(db, Department, "name", name); added |= c
         for cat, dep in CATEGORY_DEPARTMENT.items():
             _, c = _get_or_create(db, Category, "name", cat, department_id=depts[dep].id); added |= c
-        _, c = _get_or_create(db, User, "email", "admin@example.com", name="Admin", role="admin",
+        _, c = _get_or_create(db, User, "email", config.ADMIN_EMAIL, name="Admin", role="admin",
                               password_hash=hash_password(DEMO_PASSWORDS["admin"])); added |= c
-        _, c = _get_or_create(db, User, "email", "citizen@example.com", name="Demo Citizen", role="citizen",
-                              password_hash=hash_password(DEMO_PASSWORDS["citizen"])); added |= c
+        if config.SEED_DEMO_CITIZEN:
+            _, c = _get_or_create(db, User, "email", "citizen@example.com", name="Demo Citizen", role="citizen",
+                                  password_hash=hash_password(DEMO_PASSWORDS["citizen"])); added |= c
         for dep, d in depts.items():
             if dep == "Admin Review":
                 continue

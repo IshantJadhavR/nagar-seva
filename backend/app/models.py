@@ -35,6 +35,13 @@ class User(Base):
     ward: Mapped[Optional[str]] = mapped_column(String(40), nullable=True)
     phone: Mapped[Optional[str]] = mapped_column(String(15), nullable=True)   # citizens only, optional
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=now)
+    # fake-complaint control. All nullable on purpose (see database.ensure_columns): None means "active" / 0 / on.
+    fake_strikes: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    account_status: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)    # active | verification | blocked
+    status_reason: Mapped[Optional[str]] = mapped_column(String(300), nullable=True)
+    verified_at: Mapped[Optional[datetime]] = mapped_column(UTCDateTime(), nullable=True)
+    notify_email: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)
+    notify_sms: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)
     department: Mapped[Optional[Department]] = relationship()
 
 
@@ -71,6 +78,10 @@ class Complaint(Base):
     feedback: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=now)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=now, onupdate=now)
+    escalated_at: Mapped[Optional[datetime]] = mapped_column(UTCDateTime(), nullable=True)   # last time the admin was alerted
+    escalation_count: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    marked_fake: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)             # admin rejected it as fake (one strike)
+    fake_suspected: Mapped[Optional[str]] = mapped_column(String(300), nullable=True)       # officer: "nothing at this place"
     department: Mapped[Optional[Department]] = relationship()
     citizen: Mapped[Optional[User]] = relationship(foreign_keys=[citizen_id])
     officer: Mapped[Optional[User]] = relationship(foreign_keys=[assigned_officer_id])
@@ -120,3 +131,21 @@ class AuditLog(Base):
     entity_id: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     details: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=now)
+
+
+class Notification(Base):
+    """Outbox + in-app inbox. One row per message per channel. A background sender delivers the pending ones."""
+    __tablename__ = "notifications"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    complaint_id: Mapped[Optional[int]] = mapped_column(ForeignKey("complaints.id"), nullable=True, index=True)
+    channel: Mapped[str] = mapped_column(String(10))                  # app | email | sms
+    to_addr: Mapped[Optional[str]] = mapped_column(String(200), nullable=True)
+    subject: Mapped[str] = mapped_column(String(200))
+    body: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(10), default="pending", index=True)   # pending | sent | logged | failed | skipped
+    error: Mapped[Optional[str]] = mapped_column(String(300), nullable=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    read_at: Mapped[Optional[datetime]] = mapped_column(UTCDateTime(), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=now)
+    sent_at: Mapped[Optional[datetime]] = mapped_column(UTCDateTime(), nullable=True)

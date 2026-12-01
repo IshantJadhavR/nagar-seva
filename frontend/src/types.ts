@@ -44,6 +44,9 @@ export interface Complaint {
   created_at: string;
   updated_at: string;
   history?: HistoryItem[];
+  escalated_at?: string | null;           // staff only
+  marked_fake?: boolean;                  // staff only
+  fake_suspected?: string | null;         // admin only
 }
 
 export interface NearPlace { name: string | null; distance_m: number }

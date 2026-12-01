@@ -1,4 +1,4 @@
-import { Bot, CheckCheck, FolderOpen, Gauge, ListOrdered, Percent, Siren, Star, Target, Timer, type LucideProps } from "lucide-react";
+import { Bot, CheckCheck, FolderOpen, Gauge, ListOrdered, Percent, Siren, Star, Timer, type LucideProps } from "lucide-react";
 import { useEffect, useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../api";
@@ -92,8 +92,6 @@ export default function AdminAnalytics() {
       </div>
 
       <section className="card">
-        <h3 className="mb-1 text-lg">{t("admin.decisions")}: {a.admin_decisions} · {t("admin.changed")}: {a.admin_changed_prediction}</h3>
-        <p className="mb-5 flex items-center gap-2 text-sm text-ink-soft"><Target size={16} />{t("admin.changedHelp")}</p>
         <h3 className="mb-3 flex items-center gap-2 text-lg"><Percent size={0} className="hidden" />{t("admin.hotspots")}</h3>
         {a.hotspots.length === 0 ? <p className="text-sm text-ink-soft">{t("admin.noHotspots")}</p> :
           <MapView height={340} markers={a.hotspots.map((h) => ({ lat: h.lat, lng: h.lng, label: `${h.count}`, radius: 6 + Math.min(20, h.count * 3) }))} />}
