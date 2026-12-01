@@ -1,0 +1,11 @@
+{
+ "classes": [
+  "Drainage",
+  "Garbage",
+  "Roads",
+  "Streetlight",
+  "Unclear"
+ ],
+ "temperature": 0.5706945657730103,
+ "img_size": 224
+}

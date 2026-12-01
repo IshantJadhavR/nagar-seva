@@ -1,0 +1,1201 @@
+complaint_id,text,language,category,source
+1,"Huge pothole near bus stand, please fix",English,Roads,llm_generated
+2,"The road outside the government school has completely broken down after the rains. Children walking to school are slipping in the mud every morning.",English,Roads,llm_generated
+3,"potholes everywhere on market road",English,Roads,llm_generated
+4,"Speed breaker needed near the hospital gate, vehicles come too fast.",English,Roads,llm_generated
+5,"Respected Sir, I wish to bring to your notice that the main road connecting our ward to the highway has developed deep cracks over the past few months. Heavy trucks use this stretch daily and the condition is getting worse. Kindly arrange for resurfacing at the earliest.",English,Roads,llm_generated
+6,"Road caved in near the temple. Dangerous!!",English,Roads,llm_generated
+7,"why is nobody repairing the road in our society? its been 2 months and we have complained thrice already",English,Roads,llm_generated
+8,"A pipeline was dug up for a water connection last month and the road was never restored. Now there is a deep trench running down the middle of the lane.",English,Roads,llm_generated
+9,"Two-wheeler riders are falling daily at the turning near the vegetable market because of the broken road.",English,Roads,llm_generated
+10,"Pothole full of water, can't see it at night",English,Roads,llm_generated
+11,"Kindly repair the approach road to the village primary health centre. Ambulances are struggling to reach patients.",English,Roads,llm_generated
+12,"Road totally damaged near railway crossing",English,Roads,llm_generated
+13,"This is the fourth time I am raising this complaint. The service road along the highway has potholes so big that cars are getting their bumpers damaged. Every year you put some gravel and it washes away in one rain. Do proper work for once.",English,Roads,llm_generated
+14,"Speed breaker was removed during road work and never put back.",English,Roads,llm_generated
+15,"my scooter tyre burst because of pothole on link road. who will pay??",English,Roads,llm_generated
+16,"Newly laid road already broken in under one month. Very poor quality work by the contractor.",English,Roads,llm_generated
+17,"Road near the college gate is slowly sinking and a big crack has appeared across it.",English,Roads,llm_generated
+18,"Pls fix the road in front of the bank, very bad condition",English,Roads,llm_generated
+19,"Drain overflow has eaten away the edge of the road and now one side has collapsed. Vehicles cannot pass properly.",English,Roads,llm_generated
+20,"Loose gravel lying on the main road after half-done repair work, bikes are skidding.",English,Roads,llm_generated
+21,"Unmarked speed breaker on the bypass road with no white paint, accidents happening at night.",English,Roads,llm_generated
+22,"Senior citizens in our colony cannot walk on this road at all",English,Roads,llm_generated
+23,"Deep potholes on the flyover ramp",English,Roads,llm_generated
+24,"Please help us. Our lane has been dug up for three months for some cable work and nobody has closed it. My elderly mother fell yesterday and hurt her knee. We cannot even bring a rickshaw to the door.",English,Roads,llm_generated
+25,"Road to the cremation ground is just mud and stones now.",English,Roads,llm_generated
+26,"speed brekar needed near anganwadi, small kids cross road there",English,Roads,llm_generated
+27,"The tar road in our ward has completely washed away, only stones are left.",English,Roads,llm_generated
+28,"Big crater at the junction near petrol pump",English,Roads,llm_generated
+29,"Requesting road repair in the industrial area. Workers cycling to the factories are meeting with accidents daily.",English,Roads,llm_generated
+30,"Road was dug up for laying a drainage line and left like that. The whole street is uneven now.",English,Roads,llm_generated
+31,"Pothole outside hospital emergency gate. Urgent.",English,Roads,llm_generated
+32,"School bus got stuck in a pothole this morning and the children had to get down and walk.",English,Roads,llm_generated
+33,"the road in front of our society gate is broken from 6 months, we pay taxes for what",English,Roads,llm_generated
+34,"Speed breakers near the market are far too high, cars are scraping the bottom every time.",English,Roads,llm_generated
+35,"I would like to report that a portion of the road near the water tank has subsided by almost a foot. It could cause a serious accident if not attended to.",English,Roads,llm_generated
+36,"Road edges broken, no shoulder left on village road.",English,Roads,llm_generated
+37,"Kids are falling off their cycles every day near the school turn.",English,Roads,llm_generated
+38,"Patchwork done last week has already peeled off.",English,Roads,llm_generated
+39,"The stretch between the bus depot and the market yard has around fifteen potholes in less than half a kilometre. Autos are taking a longer route to avoid it, which is jamming the other lanes. Please do a full resurfacing rather than patch filling.",English,Roads,llm_generated
+40,"Hello sir road near the masjid is in very poor shape kindly look into it",English,Roads,llm_generated
+41,"Manhole cover has sunk below the road level and cars are hitting it hard.",English,Roads,llm_generated
+42,"Broken road at the bus stop, people falling while boarding",English,Roads,llm_generated
+43,"Why does the ring road get potholes every single monsoon? Fix it properly this time.",English,Roads,llm_generated
+44,"Rodd near temple ground compleetly broken pls repair",English,Roads,llm_generated
+45,"Road is caving in near the old well, the ground seems hollow underneath. Please inspect before someone gets hurt.",English,Roads,llm_generated
+46,"Paver blocks have come out all over the lane.",English,Roads,llm_generated
+47,"Need speed breaker outside the primary school urgently",English,Roads,llm_generated
+48,"potholes on highway exit near toll, truck almost overturned yesterday",English,Roads,llm_generated
+49,"Good evening. The internal roads of our housing society were handed over to the corporation two years ago, but no maintenance has been done since. Several parts have developed potholes and the concrete is cracking. We would be grateful if an engineer could visit and assess.",English,Roads,llm_generated
+50,"No one has come even after a month. Road is still broken.",English,Roads,llm_generated
+51,"बस स्टैंड के पास बहुत बड़ा गड्ढा है",Hindi,Roads,llm_generated
+52,"हमारी गली की सड़क पूरी तरह टूट चुकी है, बारिश के बाद तो पैदल चलना भी मुश्किल हो गया है।",Hindi,Roads,llm_generated
+53,"स्कूल के सामने स्पीड ब्रेकर लगवाइए, गाड़ियाँ बहुत तेज़ निकलती हैं।",Hindi,Roads,llm_generated
+54,"मंदिर के पास सड़क धंस गई है",Hindi,Roads,llm_generated
+55,"महोदय, निवेदन है कि वार्ड की मुख्य सड़क पिछले चार महीनों से जर्जर हालत में है। जगह-जगह गहरे गड्ढे हो गए हैं और रोज़ कोई न कोई दुर्घटना होती है। कृपया जल्द से जल्द मरम्मत करवाने की कृपा करें।",Hindi,Roads,llm_generated
+56,"भाई कोई तो सुनो, 3 महीने से सड़क खुदी पड़ी है",Hindi,Roads,llm_generated
+57,"अस्पताल जाने वाली सड़क इतनी खराब है कि एंबुलेंस को भी रेंगते हुए चलना पड़ता है।",Hindi,Roads,llm_generated
+58,"गड्ढों में पानी भरा है, पता ही नहीं चलता कहाँ गड्ढा है",Hindi,Roads,llm_generated
+59,"मार्केट वाली रोड बहुत खराब है",Hindi,Roads,llm_generated
+60,"पिछले हफ्ते जो पैचवर्क हुआ था वो एक बारिश में ही उखड़ गया।",Hindi,Roads,llm_generated
+61,"हर साल यही हाल होता है। बरसात से पहले थोड़ी गिट्टी डाल देते हैं और फिर पूरे साल गड्ढे झेलो। टैक्स हम पूरा भरते हैं, फिर सड़क क्यों नहीं बनती?",Hindi,Roads,llm_generated
+62,"पाइपलाइन डालने के लिए सड़क खोदी थी, अब तक भरी नहीं गई।",Hindi,Roads,llm_generated
+63,"बच्चे रोज़ साइकिल से गिर रहे हैं यहाँ",Hindi,Roads,llm_generated
+64,"हाईवे के सर्विस रोड पर बड़े-बड़े गड्ढे हैं, कल एक ट्रक पलटते-पलटते बचा।",Hindi,Roads,llm_generated
+65,"स्पीड ब्रेकर पर सफेद पट्टी नहीं है, रात में दिखता ही नहीं",Hindi,Roads,llm_generated
+66,"गाँव की कच्ची सड़क पर कीचड़ ही कीचड़ है, बारिश में तो निकलना नामुमकिन है।",Hindi,Roads,llm_generated
+67,"सड़क पे इतने गढ्ढे है की गाड़ी चलाना मुश्किल हो गया",Hindi,Roads,llm_generated
+68,"कृपया कॉलोनी की अंदरूनी सड़कों की मरम्मत करवाएं।",Hindi,Roads,llm_generated
+69,"नई सड़क बनी थी, एक महीने में ही टूट गई। ठेकेदार ने घटिया माल लगाया है।",Hindi,Roads,llm_generated
+70,"चौराहे पर सड़क में लंबी दरार आ गई है",Hindi,Roads,llm_generated
+71,"मेरे बुज़ुर्ग पिताजी कल इसी गड्ढे में गिर गए और उनके हाथ में फ्रैक्चर हो गया। हम कितनी बार शिकायत कर चुके हैं, कोई देखने तक नहीं आया। कृपया इसे गंभीरता से लें।",Hindi,Roads,llm_generated
+72,"स्कूल बस रोज़ गड्ढे में फँस जाती है",Hindi,Roads,llm_generated
+73,"नाले का पानी सड़क पर बहने से किनारा कट गया है और सड़क धंसने लगी है।",Hindi,Roads,llm_generated
+74,"रेलवे फाटक के पास रोड का बुरा हाल",Hindi,Roads,llm_generated
+75,"सब्ज़ी मंडी वाली सड़क पर गिट्टी बिखरी पड़ी है, बाइक फिसल जाती है।",Hindi,Roads,llm_generated
+76,"यहाँ स्पीड ब्रेकर इतना ऊँचा बना दिया है कि गाड़ी नीचे से टकराती है।",Hindi,Roads,llm_generated
+77,"रोड कब बनेगा?? 6 महिने हो गए",Hindi,Roads,llm_generated
+78,"पानी की टंकी के पास सड़क का एक हिस्सा लगभग एक फुट नीचे बैठ गया है। इससे किसी भी समय बड़ा हादसा हो सकता है।",Hindi,Roads,llm_generated
+79,"फ्लाईओवर पर चढ़ते ही बड़ा गड्ढा है",Hindi,Roads,llm_generated
+80,"हमारी सोसाइटी के गेट के सामने की सड़क टूटी हुई है, कई लोग स्कूटी से गिर चुके हैं।",Hindi,Roads,llm_generated
+81,"केबल वालों ने सड़क खोदी और ऐसे ही छोड़ गए",Hindi,Roads,llm_generated
+82,"बस डिपो से कृषि उपज मंडी तक करीब आधा किलोमीटर में दस से ज़्यादा गड्ढे हैं। ऑटो वाले लंबा रास्ता लेने लगे हैं जिससे दूसरी गलियों में जाम लगता है। सिर्फ गड्ढे भरने से काम नहीं चलेगा, पूरी सड़क दोबारा बनानी पड़ेगी।",Hindi,Roads,llm_generated
+83,"अस्पताल के इमरजेंसी गेट पर गड्ढा, तुरंत ठीक करें",Hindi,Roads,llm_generated
+84,"सड़क के बीच में सीवर का ढक्कन नीचे धंस गया है, गाड़ियाँ ज़ोर से टकराती हैं।",Hindi,Roads,llm_generated
+85,"गली में पेवर ब्लॉक सारे उखड़ गए हैं",Hindi,Roads,llm_generated
+86,"श्मशान घाट जाने वाला रास्ता बिल्कुल टूट चुका है, अर्थी लेकर जाना भी मुश्किल है।",Hindi,Roads,llm_generated
+87,"जी नमस्ते मस्जिद वाली गली की सड़क बहुत खराब है कृपया ध्यान दें",Hindi,Roads,llm_generated
+88,"प्राथमिक विद्यालय के बाहर स्पीड ब्रेकर की सख़्त ज़रूरत है।",Hindi,Roads,llm_generated
+89,"पुराने कुएँ के पास ज़मीन अंदर से खोखली लग रही है, सड़क धीरे-धीरे बैठ रही है।",Hindi,Roads,llm_generated
+90,"टोल नाके के पास हाइवे पे गड्डे ही गड्डे",Hindi,Roads,llm_generated
+91,"बैंक के सामने सड़क टूटी पड़ी है",Hindi,Roads,llm_generated
+92,"हर मानसून में रिंग रोड का यही हाल क्यों होता है? इस बार ढंग से काम कीजिए।",Hindi,Roads,llm_generated
+93,"नमस्कार। हमारी हाउसिंग सोसाइटी की सड़कें दो साल पहले नगर निगम को सौंप दी गई थीं, लेकिन तब से कोई रखरखाव नहीं हुआ। कई जगह सीमेंट में दरारें आ गई हैं और गड्ढे बन गए हैं। निवेदन है कि कोई इंजीनियर आकर एक बार निरीक्षण कर ले।",Hindi,Roads,llm_generated
+94,"आंगनवाड़ी के सामने पानी भरा गड्ढा, छोटे बच्चे गिर सकते हैं",Hindi,Roads,llm_generated
+95,"बस स्टॉप पर उतरते ही सड़क टूटी है, लोग गिर रहे हैं।",Hindi,Roads,llm_generated
+96,"इंडस्ट्रियल एरिया की सड़क पर मज़दूर साइकिल से रोज़ गिरते हैं, मरम्मत करवाइए।",Hindi,Roads,llm_generated
+97,"सड़क के किनारे पूरे टूट गए हैं, गाँव की बस को साइड देना मुश्किल हो गया है।",Hindi,Roads,llm_generated
+98,"शिकायत किए एक महीना हो गया, अभी तक कोई नहीं आया",Hindi,Roads,llm_generated
+99,"कॉलेज रोड पे बहुत बड़ा गड्ढा हो गया हे",Hindi,Roads,llm_generated
+100,"मोड़ पर सड़क टूटी है और रात में अंधेरा भी रहता है, कल दो बाइक वाले आपस में टकरा गए।",Hindi,Roads,llm_generated
+101,"आठवडे बाजाराच्या रस्त्यावर खड्डेच खड्डे",Marathi,Roads,llm_generated
+102,"उसाचे ट्रॅक्टर जाऊन जाऊन कारखान्याकडचा रस्ता पूर्ण उखडला आहे. रोज संध्याकाळी गाड्या अडकतात.",Marathi,Roads,llm_generated
+103,"पालखी मार्गावरचे खड्डे दिंडी येण्याआधी बुजवा",Marathi,Roads,llm_generated
+104,"शिवार रस्ता खचलाय, बैलगाडी जात नाही",Marathi,Roads,llm_generated
+105,"मा. आयुक्त साहेब, प्रभागातील मुख्य रस्त्यावर गेल्या चार महिन्यांपासून ठिकठिकाणी खोल खड्डे पडले आहेत. या रस्त्यावरून दररोज शाळेची मुलं, कामगार आणि रुग्णवाहिका जातात. कृपया तात्काळ डांबरीकरणाचे काम हाती घ्यावे ही नम्र विनंती.",Marathi,Roads,llm_generated
+106,"अहो किती दिवस झाले, कोणी बघणार आहे का नाही या रस्त्याकडे?",Marathi,Roads,llm_generated
+107,"घाट रस्त्यावर वळणाजवळ रस्ता खचला आहे आणि एका बाजूला दरी आहे. मोठा अपघात होण्याआधी काहीतरी करा.",Marathi,Roads,llm_generated
+108,"खड्ड्यात पाणी साचून डबकं झालंय, रस्ता आहे का तलाव कळत नाही",Marathi,Roads,llm_generated
+109,"दवाखान्यासमोर रस्ता लय खराब",Marathi,Roads,llm_generated
+110,"डांबर टाकलं पण रोलर फिरवलाच नाही, आठवडाभरात सगळं निघून गेलं.",Marathi,Roads,llm_generated
+111,"दर वर्षी निवडणुकीआधी रस्ता होतो आणि पहिल्याच पावसात वाहून जातो. एवढा पैसा जातो कुठे ते तरी सांगा. आम्हाला कायमस्वरूपी काँक्रीट रस्ता पाहिजे.",Marathi,Roads,llm_generated
+112,"पाइपलाइनसाठी खोदलेला चर अजून तसाच उघडा आहे, रात्री माणसं पडतायत.",Marathi,Roads,llm_generated
+113,"पोरं सायकलवरून पडतायत रोज, बघा जरा",Marathi,Roads,llm_generated
+114,"हायवेवरून गावात वळताना मोठा खड्डा आहे, एसटीचं चाक त्यात जोरात आपटतं.",Marathi,Roads,llm_generated
+115,"गतिरोधक नाही म्हणून शाळेसमोर रोज गाड्या भरधाव जातात.",Marathi,Roads,llm_generated
+116,"वाडीकडे जाणारा पाणंद रस्ता पावसाळ्यात पूर्ण चिखल होतो. पेशंटला खाटेवर उचलून न्यावं लागतं.",Marathi,Roads,llm_generated
+117,"रस्त्यावर एवढे खडे पडलेत की गाडी चालवन अवघड झालय",Marathi,Roads,llm_generated
+118,"कॉलनीतल्या अंतर्गत रस्त्यांची दुरुस्ती कधी होणार आहे ते कृपया कळवावे.",Marathi,Roads,llm_generated
+119,"नवीन सिमेंट रस्त्याला महिनाभरातच तडे गेलेत. कामाचा दर्जा तपासा.",Marathi,Roads,llm_generated
+120,"चौकात रस्त्याला मोठी भेग पडलीय",Marathi,Roads,llm_generated
+121,"काल रात्री माझे वडील गाडीवरून या खड्ड्यात पडले, डोक्याला टाके घालावे लागले. याच खड्ड्याबद्दल आम्ही तीनदा तक्रार केली होती. अजून कोणाचा जीव गेल्यावरच काम करणार का?",Marathi,Roads,llm_generated
+122,"शाळेची रिक्षा रोज खड्ड्यात आपटते, मुलांना लागतं",Marathi,Roads,llm_generated
+123,"गटाराचं पाणी वाहून रस्त्याची कड तुटली आणि आता एक बाजू खचायला लागलीय.",Marathi,Roads,llm_generated
+124,"रेल्वे गेटजवळचा रस्ता म्हणजे नुसती खडी",Marathi,Roads,llm_generated
+125,"भाजी मंडईच्या रस्त्यावर खडी पसरलीय, दुचाकी घसरतात.",Marathi,Roads,llm_generated
+126,"गतिरोधक एवढा उंच बांधलाय की गाडी खालून घासते, नियमानुसार बांधा.",Marathi,Roads,llm_generated
+127,"रस्ता कधी होणार?? सहा महीने झाले फक्त आश्वासन",Marathi,Roads,llm_generated
+128,"जलकुंभाजवळील रस्त्याचा काही भाग सुमारे एक फूट खाली बसला आहे. त्वरित पाहणी करून दुरुस्ती करावी.",Marathi,Roads,llm_generated
+129,"पुलाच्या सुरुवातीलाच मोठा खड्डा आहे",Marathi,Roads,llm_generated
+130,"आमच्या सोसायटीच्या गेटसमोरच्या रस्त्यावरून गाडी काढताना बायकांच्या स्कूटी घसरतात.",Marathi,Roads,llm_generated
+131,"मोबाईल टॉवरची केबल टाकायला रस्ता खोदला, बुजवला नाही",Marathi,Roads,llm_generated
+132,"एसटी डेपोपासून मार्केट यार्डपर्यंत अर्ध्या किलोमीटरमध्ये दहापेक्षा जास्त खड्डे आहेत. रिक्षावाले लांबच्या रस्त्याने जायला लागलेत, त्यामुळे दुसऱ्या गल्ल्यांमध्ये वाहतूक कोंडी होते. फक्त खड्डे बुजवून उपयोग नाही, पूर्ण रस्ता नव्याने करावा लागेल.",Marathi,Roads,llm_generated
+133,"ग्रामीण रुग्णालयाच्या गेटसमोर खड्डा, आधी तो बुजवा",Marathi,Roads,llm_generated
+134,"रस्त्याच्या मधोमध ड्रेनेजचं झाकण खाली गेलंय, गाड्या जोरात आदळतात.",Marathi,Roads,llm_generated
+135,"गल्लीतले पेव्हर ब्लॉक सगळे उखडलेत",Marathi,Roads,llm_generated
+136,"स्मशानभूमीकडे जाणारा रस्ता पूर्ण खराब झालाय, अंत्ययात्रा नेतानाही त्रास होतो.",Marathi,Roads,llm_generated
+137,"नमस्कार, बुद्ध विहाराजवळच्या गल्लीतला रस्ता फार खराब आहे कृपया लक्ष द्यावे",Marathi,Roads,llm_generated
+138,"जिल्हा परिषद शाळेबाहेर गतिरोधकाची तातडीने गरज आहे.",Marathi,Roads,llm_generated
+139,"जुन्या विहिरीजवळ जमीन आतून पोकळ वाटते, रस्ता हळूहळू बसतोय.",Marathi,Roads,llm_generated
+140,"टोलनाक्याजवळ हायवेवर खडडेच खडडे",Marathi,Roads,llm_generated
+141,"तहसील कार्यालयासमोरचा रस्ता तुटलाय",Marathi,Roads,llm_generated
+142,"दर पावसाळ्यात बायपासची हीच अवस्था का होते? यावेळी तरी नीट काम करा.",Marathi,Roads,llm_generated
+143,"नमस्कार. आमच्या गृहनिर्माण संस्थेचे अंतर्गत रस्ते दोन वर्षांपूर्वी महानगरपालिकेकडे हस्तांतरित झाले, पण तेव्हापासून कोणतीही देखभाल झालेली नाही. अनेक ठिकाणी काँक्रीटला तडे गेले आहेत आणि खड्डे पडले आहेत. एखाद्या अभियंत्याने येऊन एकदा पाहणी करावी ही विनंती.",Marathi,Roads,llm_generated
+144,"अंगणवाडीसमोर पाण्याने भरलेला खड्डा आहे, लहान मुलं पडू शकतात",Marathi,Roads,llm_generated
+145,"दूध डेअरीसमोरचा रस्ता इतका खराब आहे की सकाळी कॅन घेऊन येणारे शेतकरी घसरतात.",Marathi,Roads,llm_generated
+146,"एमआयडीसीतल्या रस्त्यावर रात्रपाळीचे कामगार रोज पडतात, दुरुस्ती करा.",Marathi,Roads,llm_generated
+147,"रस्त्याच्या कडा पूर्ण तुटल्यात, एसटीला साइड देताना दुचाकी खाली उतरवावी लागते.",Marathi,Roads,llm_generated
+148,"तक्रार करून महिना झाला, अजून कोणी फिरकलं नाही",Marathi,Roads,llm_generated
+149,"कॉलेज रोडवर खुप मोठा खड्डा पडलाय लवकर बघा",Marathi,Roads,llm_generated
+150,"वळणावर रस्ता फुटलाय आणि रात्री तिथं अंधार पण असतो, काल दोन मोटारसायकली धडकल्या.",Marathi,Roads,llm_generated
+151,"Garbage not picked up for 4 days",English,Garbage,llm_generated
+152,"The ghanta gadi has not come to our lane since last Monday. Bags are piling up at every gate and dogs are tearing them open.",English,Garbage,llm_generated
+153,"bin near bus stop overflowing again",English,Garbage,llm_generated
+154,"Respected Sir, the community dustbin outside the municipal school has not been cleared for over a week. The stench is unbearable and students are covering their noses in class. Kindly arrange immediate collection and regular clearance.",English,Garbage,llm_generated
+155,"People keep dumping waste on the empty plot behind our society.",English,Garbage,llm_generated
+156,"Someone is burning garbage every night near the ground, the whole colony fills with smoke.",English,Garbage,llm_generated
+157,"Kachra everywhere in the vegetable market after closing time, nobody sweeps.",English,Garbage,llm_generated
+158,"Garbage van comes at 11 am when everyone has left for work. Please change the timing to early morning.",English,Garbage,llm_generated
+159,"Plastic bags and waste are clogging the drain beside the main road.",English,Garbage,llm_generated
+160,"pls send someone to clean the garbage near the temple its stinking badly",English,Garbage,llm_generated
+161,"We segregate wet and dry waste every day like you asked, and then your collector throws both into the same compartment. What is the point? And now he has stopped coming at all for three days. Do something about this.",English,Garbage,llm_generated
+162,"Huge garbage pile at the highway entry to town",English,Garbage,llm_generated
+163,"Syringes, gloves and other clinic waste dumped in the open in the lane behind the dispensary.",English,Garbage,llm_generated
+164,"Our village has no dustbin at all, people throw everything by the road.",English,Garbage,llm_generated
+165,"Overflowing bins outside the railway station, flies everywhere.",English,Garbage,llm_generated
+166,"Construction debris dumped on the footpath and left there for weeks.",English,Garbage,llm_generated
+167,"garbge not colected from 1 week in ward",English,Garbage,llm_generated
+168,"Can you please place a bigger bin near the college canteen? The current one fills up by noon.",English,Garbage,llm_generated
+169,"Dogs and pigs scattering waste all over the lane",English,Garbage,llm_generated
+170,"Please, we are begging you now. The garbage heap at the corner of our lane has grown so big that it has reached our compound wall. My child has asthma and the smell and flies are making her sick. No one has come in two weeks.",English,Garbage,llm_generated
+171,"Sweeper has not come to our street since Diwali.",English,Garbage,llm_generated
+172,"Garbage thrown into the canal near the bridge",English,Garbage,llm_generated
+173,"The collection point near the bus depot is never cleared on Sundays, and by Monday the waste spills onto the road.",English,Garbage,llm_generated
+174,"why the dustbin is removed from our chowk?? now people throw everything on road",English,Garbage,llm_generated
+175,"Rotting food waste dumped behind the hotels on the market road.",English,Garbage,llm_generated
+176,"Waste collected from our society is being left at the corner instead of being taken away. The vehicle picks up only half of it.",English,Garbage,llm_generated
+177,"Dumping ground on fire again, smoke reaching homes",English,Garbage,llm_generated
+178,"Please clean the garbage near the anganwadi",English,Garbage,llm_generated
+179,"Mountains of waste after the weekly bazaar, still lying there two days later.",English,Garbage,llm_generated
+180,"I would like to report that waste is being dumped regularly on the vacant land adjacent to the water treatment plant. This may pose a risk of contamination.",English,Garbage,llm_generated
+181,"Garbage bags hanging from the electric pole near our gate",English,Garbage,llm_generated
+182,"No pickup in our society for 5 days, it is festival time and guests are coming.",English,Garbage,llm_generated
+183,"Wet waste lying in the sun, maggots in it",English,Garbage,llm_generated
+184,"Hello, the garbage collector is asking households for money to take the waste. Is this allowed?",English,Garbage,llm_generated
+185,"Coconut shells and flower waste piled outside the temple after the festival.",English,Garbage,llm_generated
+186,"Thrash all over the playground, kids cant play",English,Garbage,llm_generated
+187,"There are three community bins along the stretch between the market and the ward office. All three have been broken for months and waste is being thrown on the ground around them. Replacement bins and daily lifting are needed.",English,Garbage,llm_generated
+188,"Garbage on the road outside the hospital entrance",English,Garbage,llm_generated
+189,"Daily the collection vehicle skips our last lane because it is narrow",English,Garbage,llm_generated
+190,"E-waste and old mattresses dumped on the roadside near the flyover.",English,Garbage,llm_generated
+191,"Sir kindly do the needful, waste not lifted since a week near school gate",English,Garbage,llm_generated
+192,"Garbage being dumped right next to the village well.",English,Garbage,llm_generated
+193,"Bad smell from garbage heap, can't open windows.",English,Garbage,llm_generated
+194,"Shopkeepers throw their waste on the street after the sweeper leaves.",English,Garbage,llm_generated
+195,"When will the dustbin be emptied? Its been since saturday",English,Garbage,llm_generated
+196,"Fish market waste is left out overnight and the whole area stinks by morning.",English,Garbage,llm_generated
+197,"Hostel garbage dumped on the roadside near the medical college",English,Garbage,llm_generated
+198,"Good morning. Our housing society generates a lot of waste and the single bin provided is not enough. We have requested an additional bin twice through the portal. It would help greatly if one more could be placed and collection made daily.",English,Garbage,llm_generated
+199,"Garbage everywhere. Nobody cares.",English,Garbage,llm_generated
+200,"Bins near the bus stand haven't been emptied, waste is spilling onto the road where passengers stand.",English,Garbage,llm_generated
+201,"कूड़ा गाड़ी 5 दिन से नहीं आई",Hindi,Garbage,llm_generated
+202,"हमारे मोहल्ले के नुक्कड़ पर कचरे का ढेर लग गया है, आवारा गायें दिन भर उसमें मुँह मारती रहती हैं।",Hindi,Garbage,llm_generated
+203,"डस्टबिन भर के बाहर गिर रहा है",Hindi,Garbage,llm_generated
+204,"सेवा में, नगर निगम। निवेदन है कि हमारे वार्ड में पिछले दस दिनों से सफाई कर्मचारी नहीं आए हैं। गलियों में कचरा जमा है और बदबू से रहना मुश्किल हो गया है। कृपया तुरंत सफाई की व्यवस्था करें।",Hindi,Garbage,llm_generated
+205,"शादी हॉल वाले बचा हुआ खाना और पत्तलें रात में सड़क किनारे फेंक जाते हैं।",Hindi,Garbage,llm_generated
+206,"कचरा उठाने वाले सिर्फ बड़ी सड़क तक आते हैं, अंदर की गलियों में कभी नहीं।",Hindi,Garbage,llm_generated
+207,"यार कब उठाओगे ये कचरा, पूरी गली सड़ रही है",Hindi,Garbage,llm_generated
+208,"गणपति विसर्जन के बाद तालाब किनारे प्लास्टिक और फूलमालाओं का ढेर पड़ा है।",Hindi,Garbage,llm_generated
+209,"कचरा जलाने से रोज़ शाम धुआँ भर जाता है, बुज़ुर्गों को खाँसी हो रही है।",Hindi,Garbage,llm_generated
+210,"स्कूल की दीवार के पास कूड़ा फेंकना बंद करवाइए",Hindi,Garbage,llm_generated
+211,"हमारे घर के ठीक सामने लोगों ने कचरा फेंकने की जगह बना ली है। दिन भर मक्खियाँ और रात में चूहे घर में घुसते हैं। कई बार मना किया, निगम को भी लिखा, पर कोई सुनवाई नहीं। अब घर बेचने की नौबत आ गई है।",Hindi,Garbage,llm_generated
+212,"पिछले हफ्ते से कचरा गाडी नहि आई हमारी कॉलोनी में",Hindi,Garbage,llm_generated
+213,"बाज़ार में दुकानदार सुबह झाड़ू लगाकर सारा कचरा नाली में डाल देते हैं।",Hindi,Garbage,llm_generated
+214,"गीला और सूखा कचरा अलग रखने के लिए जो डिब्बे दिए थे वो कब के टूट गए, नए कब मिलेंगे?",Hindi,Garbage,llm_generated
+215,"मुर्गे की दुकान का कचरा खुले में पड़ा है, कुत्ते खींच-खींच कर फैला रहे हैं",Hindi,Garbage,llm_generated
+216,"कचरा पेटी हटा दी, अब लोग कहाँ डालें?",Hindi,Garbage,llm_generated
+217,"गाँव के बाहर तालाब के किनारे पूरा गाँव कचरा फेंकता है, अब पानी भी गंदा हो गया है।",Hindi,Garbage,llm_generated
+218,"रेलवे पटरी के किनारे प्लास्टिक का पहाड़",Hindi,Garbage,llm_generated
+219,"कृपया हमारी सोसाइटी के लिए कचरा उठाने का तय समय बताएं, गाड़ी कभी भी आ जाती है।",Hindi,Garbage,llm_generated
+220,"बस अड्डे पर कूड़ेदान है ही नहीं, यात्री सब ज़मीन पर फेंकते हैं।",Hindi,Garbage,llm_generated
+221,"मलबा और टूटी टाइलें खाली प्लॉट पर डाली जा रही हैं, रोकिए",Hindi,Garbage,llm_generated
+222,"सफाई कर्मचारी आते हैं पर कचरा झाड़कर वहीं ढेर लगा कर चले जाते हैं, उठाता कोई नहीं।",Hindi,Garbage,llm_generated
+223,"कचरा बहुत ज्यादा हो गया है गली में प्लीज जल्दी उठवाइये",Hindi,Garbage,llm_generated
+224,"अस्पताल के पीछे इस्तेमाल की हुई पट्टियाँ और दवाइयों के खाली डिब्बे खुले में फेंके जा रहे हैं।",Hindi,Garbage,llm_generated
+225,"सब्ज़ी मंडी में सड़ी सब्ज़ियों का ढेर, भयंकर बदबू",Hindi,Garbage,llm_generated
+226,"हमारी गली में तीन सौ से ज़्यादा घर हैं लेकिन कचरा गाड़ी हफ्ते में सिर्फ दो बार आती है। बाकी दिनों में लोग मजबूरी में कोने पर कचरा डाल देते हैं। रोज़ाना संग्रहण शुरू किया जाए तो ये समस्या खत्म हो सकती है।",Hindi,Garbage,llm_generated
+227,"पार्क की बेंचों के पास चिप्स के पैकेट और बोतलें बिखरी रहती हैं, कोई साफ नहीं करता।",Hindi,Garbage,llm_generated
+228,"ढाबे वाले हाईवे किनारे कचरा फेंक रहे हैं",Hindi,Garbage,llm_generated
+229,"कचरे के ढेर में अभी आग लगी है, जल्दी किसी को भेजो!!",Hindi,Garbage,llm_generated
+230,"मंदिर के पीछे कूड़े का बड़ा ढेर",Hindi,Garbage,llm_generated
+231,"जी, हमारी गली में एक डस्टबिन रखवा दीजिए, बहुत मेहरबानी होगी।",Hindi,Garbage,llm_generated
+232,"त्योहार के बाद से कचरा नही उठा, पटाखों का कचरा भी पड़ा है",Hindi,Garbage,llm_generated
+233,"कॉलेज के बाहर ठेले वाले सारा कचरा वहीं छोड़ जाते हैं।",Hindi,Garbage,llm_generated
+234,"कचरा गाड़ी का ड्राइवर गाड़ी रोकता ही नहीं, सीटी बजाकर निकल जाता है।",Hindi,Garbage,llm_generated
+235,"पानी की टंकी के पास कचरा डंप हो रहा है",Hindi,Garbage,llm_generated
+236,"वार्ड कार्यालय के सामने रखे दोनों कंटेनर पिछले एक सप्ताह से खाली नहीं किए गए हैं। आसपास का पूरा इलाका दुर्गंध से भर गया है।",Hindi,Garbage,llm_generated
+237,"रात को लोग गाड़ी से आकर कचरे की बोरियाँ हमारी सड़क पर फेंक जाते हैं।",Hindi,Garbage,llm_generated
+238,"कूड़ेदान टूटा हुआ है, सब कुछ बाहर बिखरा",Hindi,Garbage,llm_generated
+239,"हर रोज़ यही हाल, कोई सुनने वाला नहीं",Hindi,Garbage,llm_generated
+240,"मटन मार्केट के पीछे का कचरा हफ्तों से नहीं उठा, वहाँ से गुज़रना मुश्किल है।",Hindi,Garbage,llm_generated
+241,"कचरा डिपो की बदबू से शाम को छत पर बैठना भी नामुमकिन हो गया है।",Hindi,Garbage,llm_generated
+242,"गाँव की डंपिंग वाली जगह से प्लास्टिक की थैलियाँ उड़कर खेतों में जा रही हैं।",Hindi,Garbage,llm_generated
+243,"कचरा कब उठेगा भाई????",Hindi,Garbage,llm_generated
+244,"नमस्कार जी। हमारे अपार्टमेंट में बुज़ुर्ग लोग ज़्यादा हैं जो नीचे जाकर गाड़ी में कचरा नहीं डाल पाते। गाड़ी भी सिर्फ पाँच मिनट रुकती है। अगर गाड़ी थोड़ी देर रुके या कोई ऊपर से कचरा ले जाए तो बड़ी मदद होगी।",Hindi,Garbage,llm_generated
+245,"स्कूल के रास्ते में सड़क पर कचरा फैला हुआ है",Hindi,Garbage,llm_generated
+246,"डेयरी वालों ने गोबर और कचरा नाले के पास जमा कर दिया है",Hindi,Garbage,llm_generated
+247,"हॉस्पिटल गेट के पास कूड़ेदान से बदबू आ रही है, मरीज़ों को परेशानी है।",Hindi,Garbage,llm_generated
+248,"कचरे के ढेर पे आवारा कुत्ते बैठे रहते हैं, बच्चों को काटने दौड़ते हैं",Hindi,Garbage,llm_generated
+249,"रेलवे स्टेशन के बाहर प्लेटफॉर्म की ओर जाने वाले रास्ते पर कचरा सड़ रहा है।",Hindi,Garbage,llm_generated
+250,"दो हफ्ते हो गए शिकायत किए, कचरा वैसे ही पड़ा है।",Hindi,Garbage,llm_generated
+251,"घंटागाडी चार दिवसांपासून आली नाही",Marathi,Garbage,llm_generated
+252,"आमच्या चाळीच्या कोपऱ्यावर कचऱ्याचा ढीग साचला आहे, उंदीर घरात शिरायला लागलेत.",Marathi,Garbage,llm_generated
+253,"कचराकुंडी भरून ओसंडून वाहतेय",Marathi,Garbage,llm_generated
+254,"मा. मुख्याधिकारी साहेब, आमच्या प्रभागातील सफाई कामगार गेल्या आठ दिवसांपासून फिरकलेले नाहीत. रस्त्यांवर आणि गटारांच्या कडेला कचरा साचून दुर्गंधी पसरली आहे. कृपया तात्काळ स्वच्छतेची व्यवस्था करावी ही विनंती.",Marathi,Garbage,llm_generated
+255,"यात्रेनंतर मंदिराच्या परिसरात प्लास्टिक आणि नारळाच्या करवंट्यांचा खच पडला आहे.",Marathi,Garbage,llm_generated
+256,"घंटागाडीवाला गाणं वाजवत येतो आणि थांबायच्या आधीच निघून जातो, बायकांना कचरा घेऊन धावत जावं लागतं.",Marathi,Garbage,llm_generated
+257,"अरे हा कचरा उचलणार कधी? वास मारतोय सगळीकडं",Marathi,Garbage,llm_generated
+258,"नदीकाठावर निर्माल्य आणि कचरा टाकला जातोय, घाट पूर्ण घाण झालाय.",Marathi,Garbage,llm_generated
+259,"रात्री कोणीतरी कचरा पेटवून देतं, धुरामुळं श्वास घेता येत नाही.",Marathi,Garbage,llm_generated
+260,"शाळेच्या भिंतीलगत कचरा टाकू नका असा फलक तरी लावा",Marathi,Garbage,llm_generated
+261,"आमच्या दारासमोरच लोकांनी कचरा टाकायची जागा करून टाकली आहे. माझं बाळ अवघं सहा महिन्यांचं आहे आणि माश्या घरात घोंगावतात. ग्रामपंचायतीत तीनदा अर्ज दिला पण कोणी लक्ष देत नाही. आम्ही आता काय करायचं?",Marathi,Garbage,llm_generated
+262,"आठ दिवस झाले घंटागाडी आलि नाहि आमच्या कॉलनीत",Marathi,Garbage,llm_generated
+263,"हॉटेलवाले उरलेलं अन्न आणि खरकटं गटारात ओततात, गटार तुंबलंय.",Marathi,Garbage,llm_generated
+264,"ओला सुका कचरा वेगळा द्या म्हणता, पण घ्यायला कोणीच येत नाही.",Marathi,Garbage,llm_generated
+265,"चिकन सेंटरचा कचरा मोकळ्या जागेत टाकतात, कुत्री ओढून नेतात",Marathi,Garbage,llm_generated
+266,"कचराकुंडी काढून टाकली, आता लोक सरळ रस्त्यावर टाकतात",Marathi,Garbage,llm_generated
+267,"गावाबाहेरच्या ओढ्यात सगळा गाव कचरा टाकतो, पावसाळ्यात पाणी तुंबतं.",Marathi,Garbage,llm_generated
+268,"रेल्वे रुळांच्या कडेला प्लास्टिकचा डोंगर",Marathi,Garbage,llm_generated
+269,"कृपया आमच्या सोसायटीसाठी घंटागाडीची निश्चित वेळ ठरवून द्यावी.",Marathi,Garbage,llm_generated
+270,"एसटी स्टँडवरची कचरापेटी तुटून महिना झाला, आजूबाजूला नुसता कचरा पसरलाय.",Marathi,Garbage,llm_generated
+271,"बांधकामाचा राडारोडा मोकळ्या प्लॉटवर टाकला जातोय",Marathi,Garbage,llm_generated
+272,"झाडू मारून कचरा गटारात ढकलतात, उचलत मात्र नाहीत.",Marathi,Garbage,llm_generated
+273,"गल्लीत खूप कचरा झालाय प्लीज लवकर उचला",Marathi,Garbage,llm_generated
+274,"दवाखान्यामागे वापरलेली इंजेक्शनं आणि कापूस उघड्यावर टाकलेला आहे.",Marathi,Garbage,llm_generated
+275,"आठवडे बाजारानंतर मैदानात सडलेला भाजीपाला पडून आहे",Marathi,Garbage,llm_generated
+276,"आमच्या वाडीत जवळपास दोनशे घरं आहेत पण घंटागाडी आठवड्यातून एकदाच येते. उरलेले दिवस लोक नाइलाजाने नाल्याच्या कडेला कचरा टाकतात. रोज गाडी आली तर हा प्रश्न सुटेल.",Marathi,Garbage,llm_generated
+277,"बागेत लहान मुलांच्या घसरगुंडीजवळ कचरा पडलेला असतो, कुणी साफ करत नाही.",Marathi,Garbage,llm_generated
+278,"कारखान्याकडच्या रस्त्यावर ट्रॅक्टरवाले उसाचं पाचट आणि कचरा टाकून जातात.",Marathi,Garbage,llm_generated
+279,"कचरा डेपोला आग लागलीय, लवकर गाडी पाठवा!!",Marathi,Garbage,llm_generated
+280,"देवळाच्या मागे कचऱ्याचा मोठा ढीग",Marathi,Garbage,llm_generated
+281,"साहेब, आमच्या गल्लीत एक कचरापेटी ठेवा, फार उपकार होतील.",Marathi,Garbage,llm_generated
+282,"दिवाळी होऊन आठवडा झाला, फटाक्यांचा कचरा अजून तसाच पडलाय",Marathi,Garbage,llm_generated
+283,"कॉलेजसमोर वडापावच्या गाड्यांचा कचरा रोज संध्याकाळी तसाच पडलेला असतो.",Marathi,Garbage,llm_generated
+284,"घंटागाडीत जागा नसते म्हणून अर्धा कचरा परत ठेवून जातात.",Marathi,Garbage,llm_generated
+285,"जलकुंभाजवळ कचरा टाकला जातोय, थांबवा",Marathi,Garbage,llm_generated
+286,"बाजार समितीच्या आवारातील कचरा गेल्या आठवड्यापासून उचलण्यात आलेला नाही. परिसरात तीव्र दुर्गंधी पसरली असून व्यापाऱ्यांना त्रास होत आहे.",Marathi,Garbage,llm_generated
+287,"बाहेरच्या गावचे लोक मोटारसायकलवरून येऊन आमच्या पुलावरून कचरा नदीत फेकतात.",Marathi,Garbage,llm_generated
+288,"कचराकुंडीचं झाकण तुटलंय, सगळं बाहेर पसरतं",Marathi,Garbage,llm_generated
+289,"रोज रोज तेच, ऐकणारं कुणी नाही",Marathi,Garbage,llm_generated
+290,"खाटीक गल्लीतला कचरा उघड्यावर पडलाय, घाणेरडा वास येतोय",Marathi,Garbage,llm_generated
+291,"डेपोमधून उडणारं प्लास्टिक आमच्या अंगणात येऊन पडतंय.",Marathi,Garbage,llm_generated
+292,"गावच्या कचरा टाकायच्या जागेवरून पिशव्या उडून शेतात जातात आणि जनावरं त्या खातात.",Marathi,Garbage,llm_generated
+293,"कचरा कधी उचलणार????",Marathi,Garbage,llm_generated
+294,"नमस्कार. आमच्या कॉलनीत ओल्या कचऱ्याचं कंपोस्ट करायचं आहे, पण त्यासाठी कोणाशी संपर्क करायचा ते माहीत नाही. तोपर्यंत सुका कचरा तरी नियमित उचलला जावा. याबाबत मार्गदर्शन करावे ही विनंती.",Marathi,Garbage,llm_generated
+295,"शाळेच्या वाटेवर रस्त्याच्या कडेला कचरा पसरलाय",Marathi,Garbage,llm_generated
+296,"गोठ्यातलं शेण आणि कचरा रस्त्याच्या कडेला टाकतात, पावसात सगळं रस्त्यावर वाहून येतं.",Marathi,Garbage,llm_generated
+297,"ग्रामीण रुग्णालयाच्या गेटजवळ कचऱ्याचा वास येतोय, रुग्णांना त्रास होतो",Marathi,Garbage,llm_generated
+298,"कचऱ्याच्या ढिगावर डुकरं लोळतात आणि सगळा कचरा रस्त्यावर पसरवतात",Marathi,Garbage,llm_generated
+299,"स्टेशनसमोर रिक्षा स्टँडजवळ कचरा सडतोय",Marathi,Garbage,llm_generated
+300,"तक्रार देऊन पंधरा दिवस झाले, कचरा तिथंच आहे.",Marathi,Garbage,llm_generated
+301,"No water since morning in our lane",English,Water Supply,llm_generated
+302,"Tap water is coming yellow and smells of mud for the past three days. We are scared to give it to the children.",English,Water Supply,llm_generated
+303,"very low pressure, water not reaching first floor",English,Water Supply,llm_generated
+304,"Respected Sir, residents of our ward have been receiving water only once in four days for the past month, and even then the supply lasts barely thirty minutes. Many families cannot afford to buy cans every day. We request that the supply schedule be restored to alternate days at the earliest.",English,Water Supply,llm_generated
+305,"Pipeline burst near the bus stand, water has been gushing onto the road since last night.",English,Water Supply,llm_generated
+306,"Drain water is getting mixed into our tap supply, it smells like sewage.",English,Water Supply,llm_generated
+307,"Tanker was promised on Monday, today is Thursday. Still waiting.",English,Water Supply,llm_generated
+308,"Main valve near the school is leaking continuously, so much water wasted every day.",English,Water Supply,llm_generated
+309,"Water timing keeps changing without notice, sometimes 4 am, sometimes noon. How are working people supposed to fill water?",English,Water Supply,llm_generated
+310,"no water at all from 2 days what are we supposed to do",English,Water Supply,llm_generated
+311,"Every summer it is the same drama. The taps go dry in April and you send one tanker for three hundred houses. People are fighting in the lane over buckets. Plan properly instead of making excuses every year.",English,Water Supply,llm_generated
+312,"Worms found in tap water today",English,Water Supply,llm_generated
+313,"The hospital ward taps have no water, patients' relatives are carrying bottles from outside.",English,Water Supply,llm_generated
+314,"Our village handpump is broken and the nearest tap is two kilometres away.",English,Water Supply,llm_generated
+315,"Water meter was installed two months back but the connection has still not been started.",English,Water Supply,llm_generated
+316,"leakage in pipe outside our gate, the puddle has become a mosquito pond",English,Water Supply,llm_generated
+317,"Please increase the supply time, 20 minutes is not enough to fill even one drum.",English,Water Supply,llm_generated
+318,"The ward's overhead tank has not been cleaned in years, the water has a green tint.",English,Water Supply,llm_generated
+319,"Muddy water after the rains, still not clear after a week",English,Water Supply,llm_generated
+320,"We have an elderly bedridden patient at home and there has been no water for five days. We are buying cans at double the price. I called the ward office several times but nobody picks up. Please send a tanker at least.",English,Water Supply,llm_generated
+321,"Tanker comes but fills only the first few houses and leaves.",English,Water Supply,llm_generated
+322,"Broken pipe near the temple, clean water flowing straight into the drain.",English,Water Supply,llm_generated
+323,"Supply has been stopped for repairs but nobody told us how long it will take.",English,Water Supply,llm_generated
+324,"Water smells very strongly of bleach, hard to drink.",English,Water Supply,llm_generated
+325,"dirty water coming in tap, pls check",English,Water Supply,llm_generated
+326,"School children have no drinking water, the tank on campus is empty since last week.",English,Water Supply,llm_generated
+327,"Pressure is so low we have to use a motor, and then the neighbours get nothing.",English,Water Supply,llm_generated
+328,"Is there any water cut tomorrow? Please inform in advance.",English,Water Supply,llm_generated
+329,"The new pipeline was laid six months ago in our area but it has never been connected to the main line.",English,Water Supply,llm_generated
+330,"Illegal connections are drawing all the water before it reaches our lane.",English,Water Supply,llm_generated
+331,"The distribution line serving the market area has three visible leaks along the main road. Water is wasted for hours during every supply cycle, and the end of the line gets almost nothing. Repairing the joints should restore pressure for the lanes beyond.",English,Water Supply,llm_generated
+332,"Water stopped since Ganpati, still not restored",English,Water Supply,llm_generated
+333,"Kindly arrange a tanker for the hostel, students have no water to bathe.",English,Water Supply,llm_generated
+334,"Tap water is salty now, earlier it was fine",English,Water Supply,llm_generated
+335,"Sewer line work damaged our water pipe and now the water comes out black.",English,Water Supply,llm_generated
+336,"Why is the next colony getting water daily while we get it once a week?",English,Water Supply,llm_generated
+337,"No water at the bus stand drinking water point, the tap is broken.",English,Water Supply,llm_generated
+338,"I wish to report contamination in the municipal water supply in our ward. Several residents have complained of stomach upset since yesterday.",English,Water Supply,llm_generated
+339,"Water comming only drops from tap",English,Water Supply,llm_generated
+340,"The village well has dried up and the tanker visits only once in ten days.",English,Water Supply,llm_generated
+341,"Burst pipe on the highway service road, water flooding and the road is breaking up.",English,Water Supply,llm_generated
+342,"Water supply irregular from months",English,Water Supply,llm_generated
+343,"Please repair the valve chamber in front of the dispensary, it overflows every supply day.",English,Water Supply,llm_generated
+344,"Hello, we shifted into a new flat and want to know how to apply for a water connection.",English,Water Supply,llm_generated
+345,"Water coming with sand particles, filters getting choked in a day.",English,Water Supply,llm_generated
+346,"Taps dry again!!! third time this week",English,Water Supply,llm_generated
+347,"Water is released at night when people are sleeping. Please keep a morning timing.",English,Water Supply,llm_generated
+348,"Good afternoon. Our area is at a slightly higher level than the rest of the ward, so water reaches us with very little force. Other lanes fill their tanks, but our taps barely drip. We would appreciate it if an engineer could check whether a booster or separate valve can be arranged.",English,Water Supply,llm_generated
+349,"Leakage reported two weeks ago, still not fixed.",English,Water Supply,llm_generated
+350,"No water and no tanker. Nobody has come.",English,Water Supply,llm_generated
+351,"तीन दिन से नल में पानी नहीं आया",Hindi,Water Supply,llm_generated
+352,"नल से बदबूदार पानी आ रहा है, लगता है कहीं सीवर की लाइन से मिल गया है।",Hindi,Water Supply,llm_generated
+353,"प्रेशर इतना कम है कि एक बाल्टी भरने में आधा घंटा लगता है।",Hindi,Water Supply,llm_generated
+354,"सेवा में, जल आपूर्ति विभाग। हमारे मोहल्ले में पिछले दो सप्ताह से पानी की आपूर्ति पूरी तरह बंद है। कई बार शिकायत करने पर भी केवल आश्वासन मिला है। कृपया तत्काल टैंकर की व्यवस्था करें और पाइपलाइन की जाँच करवाएं।",Hindi,Water Supply,llm_generated
+355,"टैंकर वाले को फोन करो तो कहता है कल आएँगे, चार दिन से यही चल रहा है।",Hindi,Water Supply,llm_generated
+356,"गली के मोड़ पर पाइप फट गया है, सुबह से पानी बह रहा है।",Hindi,Water Supply,llm_generated
+357,"पानी में केंचुए निकल रहे हैं",Hindi,Water Supply,llm_generated
+358,"पानी आने का कोई टाइम ही नहीं है, रात 2 बजे आता है और सुबह तक खत्म।",Hindi,Water Supply,llm_generated
+359,"भाई पानी कब आएगा? बच्चे बिना नहाए स्कूल जा रहे हैं",Hindi,Water Supply,llm_generated
+360,"पूरे शहर में पानी आता है सिर्फ हमारी बस्ती को छोड़कर। क्या हम टैक्स नहीं भरते? वोट माँगने के वक्त बड़े-बड़े वादे होते हैं, अब कोई झाँकने भी नहीं आता।",Hindi,Water Supply,llm_generated
+361,"नल का पानी पीने से मोहल्ले में कई लोगों को उल्टी-दस्त हो गए हैं।",Hindi,Water Supply,llm_generated
+362,"सरकारी अस्पताल में पीने का पानी नहीं है",Hindi,Water Supply,llm_generated
+363,"गाँव का बोरवेल खराब पड़ा है, औरतें दूर कुएँ से पानी ढो रही हैं।",Hindi,Water Supply,llm_generated
+364,"पानी में इतनी मिट्टी आ रही है कि कपड़े धोने लायक भी नहीं",Hindi,Water Supply,llm_generated
+365,"किसी ने मेन लाइन के वाल्व पर अपना पाइप जोड़ लिया है, आगे के घरों तक पानी नहीं पहुँचता।",Hindi,Water Supply,llm_generated
+366,"पाइप लीक होकर सड़क पर पानी भरा रहता है, अब तो मच्छर भी हो गए हैं।",Hindi,Water Supply,llm_generated
+367,"हमारी गली में पानी सबसे आखिर में आता है और तब तक प्रेशर खत्म हो जाता है।",Hindi,Water Supply,llm_generated
+368,"पानी की टंकी की सफाई कब हुई थी किसी को पता नहीं, पानी में काई जैसी चीज़ आती है।",Hindi,Water Supply,llm_generated
+369,"बारिश के बाद से पानी गंदा आ रहा है",Hindi,Water Supply,llm_generated
+370,"घर में छोटा बच्चा है और पिछले चार दिन से एक बूँद पानी नहीं आया। पड़ोसियों से माँग-माँग कर काम चला रहे हैं। बाज़ार से रोज़ कैन खरीदने के पैसे भी नहीं होते। कृपया आज ही टैंकर भेज दीजिए।",Hindi,Water Supply,llm_generated
+371,"टैंकर आता है तो दबंग लोग पहले भर लेते हैं, बाकी को कुछ नहीं मिलता।",Hindi,Water Supply,llm_generated
+372,"स्कूल के सामने वाल्व खुला पड़ा है, बच्चे उससे खेलते हैं और पानी बर्बाद होता है।",Hindi,Water Supply,llm_generated
+373,"पानी का बिल बहुत ज़्यादा आया है जबकि पानी हफ्ते में दो बार ही आता है।",Hindi,Water Supply,llm_generated
+374,"नल में पानी गंदा आरहा है जल्दी देखो",Hindi,Water Supply,llm_generated
+375,"हॉस्टल में दो दिन से पानी नहीं",Hindi,Water Supply,llm_generated
+376,"मोटर लगाने वाले घरों की वजह से हमारे यहाँ पानी चढ़ता ही नहीं।",Hindi,Water Supply,llm_generated
+377,"कल पानी आएगा या नहीं, कृपया बताइए",Hindi,Water Supply,llm_generated
+378,"सड़क चौड़ी करने में पाइपलाइन तोड़ दी, तब से पूरा मोहल्ला प्यासा है।",Hindi,Water Supply,llm_generated
+379,"नल से पानी कम और हवा ज़्यादा आती है, मीटर तेज़ घूमता है पर बाल्टी नहीं भरती।",Hindi,Water Supply,llm_generated
+380,"बस स्टैंड का प्याऊ महीनों से सूखा पड़ा है, गर्मी में यात्री परेशान हैं।",Hindi,Water Supply,llm_generated
+381,"हमारे वार्ड में पहले रोज़ सुबह पानी आता था। पिछले महीने से एक दिन छोड़कर आने लगा और अब तीन दिन में एक बार आता है। इस बदलाव की कोई सूचना नहीं दी गई, कृपया कारण बताएं और पुराना समय बहाल करें।",Hindi,Water Supply,llm_generated
+382,"दिवाली से पानी बंद है अभी तक नहीं आया",Hindi,Water Supply,llm_generated
+383,"पानी खारा आ रहा है, दाल भी नहीं गलती।",Hindi,Water Supply,llm_generated
+384,"नाले के बीच से पानी की पाइप गुज़रती है और उसमें छेद है, नल में नाले का पानी आ रहा है।",Hindi,Water Supply,llm_generated
+385,"पानी नहीं आ रहा है कोई सुनता ही नहीं",Hindi,Water Supply,llm_generated
+386,"वार्ड की पानी की टंकी के आसपास कोई सुरक्षा नहीं है और उसका ढक्कन भी खुला रहता है। इससे पानी दूषित होने का खतरा है।",Hindi,Water Supply,llm_generated
+387,"पानी बहुत कम प्रैशर से आ रहा हे",Hindi,Water Supply,llm_generated
+388,"गाँव में टैंकर पंद्रह दिन में एक बार आता है, जानवरों के लिए भी पानी नहीं बचता।",Hindi,Water Supply,llm_generated
+389,"हाईवे किनारे पाइपलाइन लीक है, खेतों में पानी भर गया",Hindi,Water Supply,llm_generated
+390,"महीनों से पानी की दिक्कत है",Hindi,Water Supply,llm_generated
+391,"सरकारी दवाखाने के बाहर पानी का पाइप फूटा है, पूरा आँगन कीचड़ हो गया।",Hindi,Water Supply,llm_generated
+392,"नल का कनेक्शन अपने नाम पर ट्रांसफर करवाना है, इसकी क्या प्रक्रिया है?",Hindi,Water Supply,llm_generated
+393,"पानी के साथ जंग जैसा लाल रंग आ रहा है, पुरानी पाइप बदलिए।",Hindi,Water Supply,llm_generated
+394,"फिर से पानी गायब!!! ये कब तक चलेगा",Hindi,Water Supply,llm_generated
+395,"पानी दोपहर में आता है जब सब काम पर होते हैं, सुबह का टाइम करो।",Hindi,Water Supply,llm_generated
+396,"नमस्ते। हमारी गली के अंत तक जाने वाली पानी की पाइप बहुत पतली है, जबकि घर अब पहले से तीन गुना हो गए हैं। सुबह सबके मोटर एक साथ चलते हैं तो किसी को ठीक से पानी नहीं मिलता। निवेदन है कि बड़ी लाइन डालने पर विचार किया जाए।",Hindi,Water Supply,llm_generated
+397,"लीकेज की शिकायत दस दिन पहले की थी, अभी तक कोई नहीं आया।",Hindi,Water Supply,llm_generated
+398,"स्कूल में पीने का पानी नहीं है, बच्चे घर से बोतल लाते हैं वो भी दोपहर तक खत्म हो जाती है।",Hindi,Water Supply,llm_generated
+399,"मोहल्ले का हैंडपंप भी सूख गया",Hindi,Water Supply,llm_generated
+400,"आज भी पानी नहीं आया, ये लगातार पाँचवाँ दिन है।",Hindi,Water Supply,llm_generated
+401,"चार दिवस झाले नळाला पाणी आलं नाही",Marathi,Water Supply,llm_generated
+402,"नळाला गढूळ पाणी येतंय, गाळून ठेवलं तरी तळाशी माती साचते.",Marathi,Water Supply,llm_generated
+403,"व्हॉल्व्हमन ओळखीच्या गल्लीत व्हॉल्व्ह पूर्ण उघडतो आणि आमच्याकडे अर्धाच.",Marathi,Water Supply,llm_generated
+404,"मा. पाणीपुरवठा अभियंता साहेब, आमच्या प्रभागात गेल्या पंधरा दिवसांपासून नळाला पाणी आलेले नाही. धरणात पुरेसा साठा असूनही पाणीपुरवठा का बंद आहे याची कोणतीही माहिती दिली गेली नाही. कृपया तात्काळ पाणीपुरवठा सुरळीत करावा व तोपर्यंत टँकरची सोय करावी.",Marathi,Water Supply,llm_generated
+405,"टँकरसाठी ग्रामपंचायतीत नोंद केली, आठवडा झाला अजून आला नाही.",Marathi,Water Supply,llm_generated
+406,"चौकात मुख्य पाईपलाईन फुटली आहे, पाण्याचं कारंजं उडतंय.",Marathi,Water Supply,llm_generated
+407,"नळाच्या पाण्यात अळ्या दिसल्या",Marathi,Water Supply,llm_generated
+408,"पाणी सोडायची वेळ ठरलेली नाही, रोज कुणाला तरी जागं राहून वाट बघावी लागते.",Marathi,Water Supply,llm_generated
+409,"अहो पाणी कधी सोडणार? घरात प्यायला सुद्धा उरलं नाही",Marathi,Water Supply,llm_generated
+410,"धरण भरलेलं असताना आमच्या गावाला आठ दिवसांनी पाणी? हे काय चाललंय? शेजारच्या गावाला रोज पाणी मिळतं आणि आम्ही हंडे घेऊन फिरतोय. याचा जाब कोणी द्यायचा?",Marathi,Water Supply,llm_generated
+411,"नळाचं पाणी प्यायल्यावर गल्लीतल्या पोरांना जुलाब सुरू झालेत.",Marathi,Water Supply,llm_generated
+412,"ग्रामीण रुग्णालयात प्यायला पाणी नाही",Marathi,Water Supply,llm_generated
+413,"गावच्या सार्वजनिक विहिरीची मोटर जळालीय, महिना झाला अजून बदलली नाही.",Marathi,Water Supply,llm_generated
+414,"पाण्यात तुरटी फिरवली तरी गढूळपणा जात नाही",Marathi,Water Supply,llm_generated
+415,"नळ कनेक्शनसाठी अर्ज करून तीन महिने झाले, अजून मंजुरी नाही.",Marathi,Water Supply,llm_generated
+416,"पाईपमधून गळती होऊन रस्त्याच्या कडेला डबकं साचलंय, डास वाढलेत.",Marathi,Water Supply,llm_generated
+417,"पाणी फक्त वीस मिनिटं येतं, तेवढ्यात दोन हंडे पण भरत नाहीत.",Marathi,Water Supply,llm_generated
+418,"जलकुंभाची स्वच्छता करून वर्ष झालं, पाण्यात शेवाळं येतंय.",Marathi,Water Supply,llm_generated
+419,"पावसाळ्यापासून लाल पाणी येतंय",Marathi,Water Supply,llm_generated
+420,"घरात आजारी सासूबाई आहेत आणि सहा दिवसांपासून पाण्याचा थेंब नाही. विकतचं पाणी घेऊन घेऊन पैसे संपले. वॉर्ड ऑफिसला फोन केला तर कोणी उचलत नाही. निदान आज तरी टँकर पाठवा हो.",Marathi,Water Supply,llm_generated
+421,"टँकरवाला फक्त मेन रोडवर थांबतो, आतल्या वस्तीत गाडी आणतच नाही.",Marathi,Water Supply,llm_generated
+422,"शाळेजवळच्या व्हॉल्व्हमधून दिवसभर पाणी वाहतं, बंद करायला कोणी नाही.",Marathi,Water Supply,llm_generated
+423,"नळपट्टी वेळेवर भरतो तरी पाणी नियमित नाही, मग पट्टी कशासाठी?",Marathi,Water Supply,llm_generated
+424,"पाणी गढूळ येतय लवकर बघा",Marathi,Water Supply,llm_generated
+425,"वसतिगृहात दोन दिवस पाणी नाही, मुलींचे हाल चालू आहेत.",Marathi,Water Supply,llm_generated
+426,"विहिरीचं पाणी आटलंय आणि नळयोजना अजून सुरूच झाली नाही.",Marathi,Water Supply,llm_generated
+427,"उद्या पाणी येणार आहे का? सांगा",Marathi,Water Supply,llm_generated
+428,"रस्त्याचं काम करताना जेसीबीने पाईपलाईन फोडली, तेव्हापासून पाणी बंद.",Marathi,Water Supply,llm_generated
+429,"सार्वजनिक नळाची तोटी तुटलीय, दिवसभर पाणी टपकत राहतं. नवीन तोटी बसवा.",Marathi,Water Supply,llm_generated
+430,"आठवडे बाजारात पिण्याच्या पाण्याची सोयच नाही, उन्हात लोक हैराण होतात.",Marathi,Water Supply,llm_generated
+431,"आमच्या भागात पाणीपुरवठा योजनेचं काम दोन वर्षांपूर्वी पूर्ण झालं असं सांगितलं गेलं. पण अजूनपर्यंत एकाही घराच्या नळाला पाणी आलेलं नाही. पाईपलाईन मुख्य टाकीला जोडलीच नाही असं समजतं, याची चौकशी व्हावी.",Marathi,Water Supply,llm_generated
+432,"दसऱ्यापासून पाणी बंद आहे",Marathi,Water Supply,llm_generated
+433,"पाणी खारट लागतंय, स्वयंपाकाला वापरता येत नाही.",Marathi,Water Supply,llm_generated
+434,"नाल्यातून गेलेल्या पाईपला गळती आहे, नळाला गटाराचं पाणी येतंय.",Marathi,Water Supply,llm_generated
+435,"पाणी येत नाहीये, कोणीच दखल घेत नाही",Marathi,Water Supply,llm_generated
+436,"जलकुंभाच्या परिसराला कुंपण नसल्याने तेथे जनावरे आणि लोकांचा वावर असतो. त्यामुळे पाणी दूषित होण्याचा धोका आहे.",Marathi,Water Supply,llm_generated
+437,"पाण्याचा प्रेशर फार कमि आहे",Marathi,Water Supply,llm_generated
+438,"डोंगरावरच्या वस्तीपर्यंत पाईपलाईनच नाही, उन्हाळ्यात खाली उतरून पाणी आणावं लागतं.",Marathi,Water Supply,llm_generated
+439,"कालव्याजवळ पाईपलाईन लिक आहे, शेतात पाणी शिरतंय",Marathi,Water Supply,llm_generated
+440,"कितीतरी महिने पाण्याचा त्रास चालू आहे",Marathi,Water Supply,llm_generated
+441,"बस स्थानकासमोर रात्रभर पाणी वाया जात होतं, पाईपचा जॉइंट निघालाय.",Marathi,Water Supply,llm_generated
+442,"नवीन घर घेतलंय, नळ कनेक्शनसाठी कोणती कागदपत्रं लागतात?",Marathi,Water Supply,llm_generated
+443,"पाण्याबरोबर गंजाचे कण येतात, जुनी लाईन बदलून टाका.",Marathi,Water Supply,llm_generated
+444,"आजही नळ कोरडेच!!! किती दिवस असं चालणार",Marathi,Water Supply,llm_generated
+445,"पाणी सोडायच्या आधी एखादी सूचना किंवा भोंगा तरी वाजवा, कधी आलं ते कळतच नाही.",Marathi,Water Supply,llm_generated
+446,"नमस्कार. आमची कॉलनी नव्याने वसलेली आहे आणि अजून महानगरपालिकेची पाईपलाईन आलेली नाही. सध्या आम्ही खासगी टँकरवर अवलंबून आहोत, जे फार महाग पडतं. कृपया आमच्या भागाचा पाणीपुरवठा योजनेत समावेश करावा ही विनंती.",Marathi,Water Supply,llm_generated
+447,"गळतीबद्दल आठ दिवसांपूर्वी कळवलं, अजून दुरुस्ती नाही.",Marathi,Water Supply,llm_generated
+448,"अंगणवाडीत मुलांना प्यायला पाणी नाही, घरून बाटल्या आणाव्या लागतात.",Marathi,Water Supply,llm_generated
+449,"गल्लीतला सार्वजनिक नळ पण बंद झालाय",Marathi,Water Supply,llm_generated
+450,"आज सहावा दिवस, पाणी नाही.",Marathi,Water Supply,llm_generated
+451,"Gutter overflowing in our lane since yesterday",English,Drainage,llm_generated
+452,"Every time it rains even a little, the whole street goes knee-deep in water. Two-wheelers are stalling and shops are shutting early.",English,Drainage,llm_generated
+453,"open manhole near school gate!!",English,Drainage,llm_generated
+454,"Respected Sir, the underground drainage line in our ward has been choked for the past two weeks. Sewage is coming back up through the bathroom outlets of ground-floor houses and residents are unable to use their toilets. Kindly depute the jetting machine at the earliest.",English,Drainage,llm_generated
+455,"Sewage flowing openly on the road outside the vegetable market.",English,Drainage,llm_generated
+456,"drain cover broken, a cow's leg got stuck in it today",English,Drainage,llm_generated
+457,"Nala near the railway bridge is full of silt, the water is not moving at all.",English,Drainage,llm_generated
+458,"Please desilt the stormwater drain before the next rain.",English,Drainage,llm_generated
+459,"Sewage is seeping into the borewell, the water smells foul now.",English,Drainage,llm_generated
+460,"black water coming out of chamber in front of our house since 4 days",English,Drainage,llm_generated
+461,"You clean the nala once a year, dump the sludge right on its edge and it all slides back in with the first rain. This has happened three years in a row. Is anyone actually supervising this work?",English,Drainage,llm_generated
+462,"Hospital basement flooded with drain water",English,Drainage,llm_generated
+463,"The village has no proper drainage, all the wastewater collects in front of homes.",English,Drainage,llm_generated
+464,"Manhole lid missing on the main road, someone will fall in at night.",English,Drainage,llm_generated
+465,"Blocked gutter outside the temple, devotees are walking through dirty water.",English,Drainage,llm_generated
+466,"Drain water entering houses in the low-lying area every evening.",English,Drainage,llm_generated
+467,"Underpass completely waterlogged, buses taking a detour.",English,Drainage,llm_generated
+468,"septic tank of the public toilet overflowing into lane",English,Drainage,llm_generated
+469,"Can someone clear the drain behind the college hostel? It has been stinking for a week.",English,Drainage,llm_generated
+470,"Please send help today. Sewage has entered our ground floor home and is ankle-deep in the kitchen. We have small children and an old grandmother and nowhere else to stay. We have been calling since morning and no one has responded.",English,Drainage,llm_generated
+471,"Drain choked with plastic and thermocol from the market.",English,Drainage,llm_generated
+472,"Mosquitoes breeding in the open drain, kids falling sick",English,Drainage,llm_generated
+473,"The newly built drain has no slope, water just stands in it.",English,Drainage,llm_generated
+474,"Sewage line broken near the bus depot, the smell is unbearable.",English,Drainage,llm_generated
+475,"gutter water on road near anganwadi children walk thru it",English,Drainage,llm_generated
+476,"After the road was raised, our houses are lower and rainwater flows straight inside.",English,Drainage,llm_generated
+477,"Drain outlet into the river is blocked and the whole colony backs up.",English,Drainage,llm_generated
+478,"Manhole overflowing at the junction, cars splashing sewage on pedestrians.",English,Drainage,llm_generated
+479,"The drainage chamber outside the ward office overflows every morning during peak usage. It needs a bigger pipe or regular cleaning.",English,Drainage,llm_generated
+480,"Nobody has cleaned the gutters in our society since monsoon started",English,Drainage,llm_generated
+481,"Open drain along the highway, a bike rider fell into it last week.",English,Drainage,llm_generated
+482,"The chamber cover is cracked and loose, it tilts when anyone steps on it.",English,Drainage,llm_generated
+483,"Drainage pipe leaking right next to our underground water tank",English,Drainage,llm_generated
+484,"This is to bring to your notice that the stormwater drain running along the school compound wall has collapsed at two places. Rainwater now floods the playground and the ground floor classrooms. As the school reopens after the vacation, urgent repair is requested to avoid inconvenience to students.",English,Drainage,llm_generated
+485,"Sewer smell in the entire lane",English,Drainage,llm_generated
+486,"Water standing in front of shops for three days after the rain.",English,Drainage,llm_generated
+487,"why are drains in our ward open? cover them, dangerous for kids",English,Drainage,llm_generated
+488,"Hotels are pouring waste oil into the drains, it's jammed again.",English,Drainage,llm_generated
+489,"Bathroom water from the houses flows straight onto the road, there is no gutter here.",English,Drainage,llm_generated
+490,"Waterlogging on the hospital approach road, ambulances getting stuck.",English,Drainage,llm_generated
+491,"Jetting machine came, cleaned half the line and left saying the rest is not in their area.",English,Drainage,llm_generated
+492,"Overflowing drains near the mosque lane",English,Drainage,llm_generated
+493,"Is there a schedule for pre-monsoon nala cleaning in our ward? Please share.",English,Drainage,llm_generated
+494,"Sweage overflowing infront of bus stop, pls clean",English,Drainage,llm_generated
+495,"Manhole in the municipal garden playground is uncovered.",English,Drainage,llm_generated
+496,"The culvert under the village road is choked and the fields are getting flooded.",English,Drainage,llm_generated
+497,"Sewage line work left half done and the trench is now full of dirty water.",English,Drainage,llm_generated
+498,"Good evening. Our society's drainage connects to the main line at the end of the lane, but the main line seems to be undersized. During the rains, wastewater backs up into our chambers and overflows into the parking area. We request an inspection to see if the line can be upgraded.",English,Drainage,llm_generated
+499,"Complained about the blocked gutter twice, still the same.",English,Drainage,llm_generated
+500,"Drain is overflowing again. Third time this month.",English,Drainage,llm_generated
+501,"नाली जाम है, पानी आगे नहीं जा रहा",Hindi,Drainage,llm_generated
+502,"हल्की बारिश में ही पूरी कॉलोनी तालाब बन जाती है और घरों में पानी घुस जाता है।",Hindi,Drainage,llm_generated
+503,"सीवर का ढक्कन गायब है",Hindi,Drainage,llm_generated
+504,"सेवा में, नगर निगम सीवरेज विभाग। हमारी गली की मुख्य सीवर लाइन पिछले बीस दिनों से चोक है और गंदा पानी चैंबरों से बाहर बह रहा है। कई बार कर्मचारी आए पर ऊपर-ऊपर सफाई करके चले गए। कृपया मशीन भेजकर पूरी लाइन साफ करवाएं।",Hindi,Drainage,llm_generated
+505,"गटर का पानी घर के आँगन तक आ गया है",Hindi,Drainage,llm_generated
+506,"नाला इतना भर गया है कि उसमें घास उग आई है।",Hindi,Drainage,llm_generated
+507,"भाई कोई नाली साफ करने वाला भेजो, बदबू से सिर फट रहा है",Hindi,Drainage,llm_generated
+508,"बारिश के पानी की निकासी नहीं है, सड़क पर दो दिन से पानी खड़ा है।",Hindi,Drainage,llm_generated
+509,"नल में गटर का पानी आ रहा है, लगता है सीवर लाइन फूटी है।",Hindi,Drainage,llm_generated
+510,"हर साल मानसून से पहले नाला सफाई का ढिंढोरा पीटा जाता है। फोटो खिंचवाकर अफसर चले जाते हैं और पहली बारिश में ही पूरा इलाका डूब जाता है। इस बार पानी भरा तो हम सब मिलकर वार्ड ऑफिस का घेराव करेंगे।",Hindi,Drainage,llm_generated
+511,"खुली नाली में बच्चा गिरते-गिरते बचा",Hindi,Drainage,llm_generated
+512,"सरकारी अस्पताल के बाहर सीवर उफन रहा है, मरीज़ गंदे पानी से होकर अंदर जाते हैं।",Hindi,Drainage,llm_generated
+513,"गाँव की नाली अधूरी छोड़ दी, आखिर में पानी जाने की जगह ही नहीं है।",Hindi,Drainage,llm_generated
+514,"सड़क के बीच में मेनहोल का ढक्कन टूटा पड़ा है",Hindi,Drainage,llm_generated
+515,"मस्जिद के पास नाली उफन रही है, नमाज़ियों को आने-जाने में परेशानी होती है।",Hindi,Drainage,llm_generated
+516,"बरसात में अंडरपास में कमर तक पानी भर जाता है",Hindi,Drainage,llm_generated
+517,"नाली की दीवार टूट गई है और पानी बगल के खाली प्लॉट में भरता जा रहा है।",Hindi,Drainage,llm_generated
+518,"नाली मे कचरा भरा है पानी रुक गया है",Hindi,Drainage,llm_generated
+519,"कल रात की बारिश में हमारे घर में घुटनों तक नाली का पानी भर गया। सारा सामान, अनाज, बच्चों की किताबें सब खराब हो गईं। सुबह से फोन कर रहे हैं, कोई पंप लेकर नहीं आया। कृपया तुरंत मदद भेजिए।",Hindi,Drainage,llm_generated
+520,"रुके हुए नाले में मच्छरों की भरमार है, घर-घर में बुखार है।",Hindi,Drainage,llm_generated
+521,"नई नाली बनी पर उसका लेवल ही गलत है, पानी उल्टा बहता है।",Hindi,Drainage,llm_generated
+522,"बस डिपो के पीछे सीवर लाइन फटी है",Hindi,Drainage,llm_generated
+523,"प्राइमरी स्कूल के रास्ते पर गटर का पानी भरा है, बच्चों के जूते-मोज़े रोज़ खराब होते हैं।",Hindi,Drainage,llm_generated
+524,"पुलिया के नीचे का पाइप जाम है, बरसात में पूरा मोहल्ला कट जाता है।",Hindi,Drainage,llm_generated
+525,"चौक पर चैंबर से गंदा पानी फव्वारे जैसा निकल रहा है",Hindi,Drainage,llm_generated
+526,"डेढ़ महीने से नाली साफ नहीं हुई",Hindi,Drainage,llm_generated
+527,"हाईवे किनारे की नाली टूटी है, बहता पानी सड़क को काट रहा है।",Hindi,Drainage,llm_generated
+528,"चैंबर का ढक्कन हिलता है, दो स्कूटी वाले गिर चुके हैं",Hindi,Drainage,llm_generated
+529,"कुएँ के पास से सीवर लाइन गुज़रती है और लीक है, कुएँ का पानी बदबू मारने लगा है।",Hindi,Drainage,llm_generated
+530,"निवेदन है कि बाज़ार क्षेत्र की बरसाती नाली पर दुकानदारों ने स्लैब डालकर उसे ढक दिया है, जिससे उसकी सफाई संभव नहीं रही। नतीजतन हर बारिश में पूरा बाज़ार जलमग्न हो जाता है। कृपया स्लैब हटवाकर नाली की सफाई करवाई जाए।",Hindi,Drainage,llm_generated
+531,"पूरी गली में गटर की बदबू",Hindi,Drainage,llm_generated
+532,"बारिश रुके चार दिन हो गए, निचली बस्ती से पानी अब भी नहीं उतरा।",Hindi,Drainage,llm_generated
+533,"नाले की रेलिंग टूटी है, रात में कोई भी गिर सकता है",Hindi,Drainage,llm_generated
+534,"मिठाई की दुकान वाले तेल और चाशनी नाली में बहा देते हैं, नाली जम गई है।",Hindi,Drainage,llm_generated
+535,"सेप्टिक टैंक भर गया है, सक्शन गाड़ी कब आएगी?",Hindi,Drainage,llm_generated
+536,"रेलवे स्टेशन के बाहर नाली जाम है, यात्री गंदे पानी में खड़े होकर ऑटो का इंतज़ार करते हैं।",Hindi,Drainage,llm_generated
+537,"सीवर सफाई के लिए आदमी को बिना किसी सेफ्टी के अंदर उतारा जा रहा है, ये बिल्कुल गलत है।",Hindi,Drainage,llm_generated
+538,"मंदिर वाली गली में नाली ओवरफ्लो",Hindi,Drainage,llm_generated
+539,"हमारे इलाके में सीवर लाइन कब डाली जाएगी? सालों से सिर्फ खुली नालियाँ हैं।",Hindi,Drainage,llm_generated
+540,"गटर का पानी सब्जी मंडी के गेट पे फैला हुआ हे जल्दी साफ करवाओ",Hindi,Drainage,llm_generated
+541,"कब्रिस्तान के रास्ते में नाला उफन रहा है, जनाज़ा ले जाना मुश्किल हो गया।",Hindi,Drainage,llm_generated
+542,"खेतों का पानी निकालने वाला नाला पाट दिया गया है, अब बस्ती में पानी भरता है।",Hindi,Drainage,llm_generated
+543,"गटर का पानी पीछे की ओर लौटकर टॉयलेट से बाहर आ रहा है।",Hindi,Drainage,llm_generated
+544,"नमस्ते जी। हमारी सोसाइटी के सामने की नाली बहुत संकरी है और पिछले कुछ सालों में आसपास कई नई इमारतें बन गई हैं। अब थोड़ी सी बारिश में भी नाली भरकर पार्किंग में पानी आ जाता है। विनती है कि नाली को चौड़ा करने पर विचार किया जाए।",Hindi,Drainage,llm_generated
+545,"तीन हफ्ते पहले शिकायत की थी, पोर्टल पर शिकायत बंद दिखा रहे हैं पर नाली अब भी जाम है।",Hindi,Drainage,llm_generated
+546,"कॉलेज के गेट के सामने हमेशा कीचड़ और नाली का पानी रहता है",Hindi,Drainage,llm_generated
+547,"मेन रोड पर ड्रेनेज का पाइप फूटा",Hindi,Drainage,llm_generated
+548,"होटल का गंदा पानी खुले में छोड़ दिया जाता है, पीछे की गली में दलदल बन गया है।",Hindi,Drainage,llm_generated
+549,"गटर जाम हे 3 दिन से कोइ नही आया",Hindi,Drainage,llm_generated
+550,"नाली का पानी पूरी गली में फैल गया है, घर से निकलना मुश्किल है।",Hindi,Drainage,llm_generated
+551,"गटार तुंबलंय, पाणी पुढं जात नाही",Marathi,Drainage,llm_generated
+552,"थोडा जरी पाऊस पडला तरी आमच्या आळीत गुडघाभर पाणी साचतं आणि उंबऱ्यापर्यंत येतं.",Marathi,Drainage,llm_generated
+553,"चेंबरवरचा ढापा कोणीतरी चोरून नेलाय",Marathi,Drainage,llm_generated
+554,"मा. कार्यकारी अभियंता, मलनिःसारण विभाग, यांना विनंती की आमच्या कॉलनीतील ड्रेनेज लाईन महिनाभरापासून वारंवार तुंबत आहे. सांडपाणी रस्त्यावरून वाहत असून घराघरात दुर्गंधी पसरली आहे. तात्पुरती सफाई न करता कायमस्वरूपी उपाय करावा ही विनंती.",Marathi,Drainage,llm_generated
+555,"भाजी मंडईसमोर मैलापाणी उघड्यावर वाहतंय",Marathi,Drainage,llm_generated
+556,"नाल्यावरचा पूल अरुंद आहे, त्याखाली कचरा अडकून पाणी वर येतं.",Marathi,Drainage,llm_generated
+557,"अहो कोणीतरी गटार साफ करायला पाठवा, घाण वासाने जीव जातोय",Marathi,Drainage,llm_generated
+558,"पावसाचं पाणी बाहेर जायला वाटच नाही, मैदानात तळं झालंय.",Marathi,Drainage,llm_generated
+559,"विहिरीत गटाराचं पाणी झिरपतंय, आता ते पाणी वापरता येत नाही.",Marathi,Drainage,llm_generated
+560,"दरवर्षी पावसाळ्याआधी नालेसफाई झाली असं कागदावर दाखवता. प्रत्यक्षात नाल्यात अजून गेल्या वर्षीचा गाळ पडलेला आहे. पहिल्याच पावसात पूर्ण पेठ पाण्याखाली गेली, याला जबाबदार कोण?",Marathi,Drainage,llm_generated
+561,"उघड्या गटारात शेळी पडली",Marathi,Drainage,llm_generated
+562,"ग्रामीण रुग्णालयाच्या मागे सांडपाणी साचून दलदल झालीय.",Marathi,Drainage,llm_generated
+563,"गावात भुयारी गटार योजना मंजूर होऊन तीन वर्षं झाली, काम अजून सुरू नाही.",Marathi,Drainage,llm_generated
+564,"रस्त्याच्या मधोमध चेंबर उघडं आहे, रात्री दिसत नाही",Marathi,Drainage,llm_generated
+565,"गणपती मंदिराजवळ गटार ओसंडून वाहतंय",Marathi,Drainage,llm_generated
+566,"पावसात भुयारी मार्गात एवढं पाणी साचतं की गाड्या बुडतात",Marathi,Drainage,llm_generated
+567,"सार्वजनिक शौचालयाचा शोषखड्डा भरून वाहतोय",Marathi,Drainage,llm_generated
+568,"गटारित प्लास्टीक अडकलय पाणी थांबलय",Marathi,Drainage,llm_generated
+569,"आमच्या घरामागच्या नाल्याची भिंत पावसात कोसळली आणि आता घराचा पाया उघडा पडलाय. पुढच्या पावसात भिंत पडेल अशी भीती वाटते. रात्री झोप लागत नाही, पोरांना नातेवाईकांकडे पाठवलंय. कृपया लगेच पाहणी करा.",Marathi,Drainage,llm_generated
+570,"साचलेल्या गटारात डास वाढलेत, गल्लीत डेंग्यूचे पेशंट निघालेत",Marathi,Drainage,llm_generated
+571,"नवीन गटार बांधलं पण पुढच्या गटाराला जोडलंच नाही.",Marathi,Drainage,llm_generated
+572,"एसटी डेपोमागची ड्रेनेज लाईन फुटलीय",Marathi,Drainage,llm_generated
+573,"जिल्हा परिषद शाळेसमोर गटाराचं पाणी साचतं, पोरं त्यातूनच जातात",Marathi,Drainage,llm_generated
+574,"मोरीचा पाईप तुंबलाय, शेतातलं पाणी रस्त्यावर येतं",Marathi,Drainage,llm_generated
+575,"चौकातल्या चेंबरमधून सतत घाण पाणी बाहेर येतंय",Marathi,Drainage,llm_generated
+576,"दोन महिन्यांपासून गटारी साफ झाल्या नाहीत",Marathi,Drainage,llm_generated
+577,"महामार्गालगतचा नाला फुटून पाणी सर्व्हिस रोडवर येतं",Marathi,Drainage,llm_generated
+578,"चेंबरचं झाकण तुटकं आहे, गाडीचं चाक त्यात अडकतं",Marathi,Drainage,llm_generated
+579,"बोअरवेलजवळून ड्रेनेज लाईन गेलीय आणि ती गळतेय",Marathi,Drainage,llm_generated
+580,"प्रभागातील पावसाळी गटाराचा उतार चुकीचा असल्याने पाणी नदीकडे न जाता उलट वस्तीकडे वाहते. याबाबत अनेक वेळा तोंडी तक्रार केली असून अद्याप कार्यवाही झालेली नाही. कृपया अभियंत्यांमार्फत पाहणी करून गटाराची पुनर्बांधणी करावी.",Marathi,Drainage,llm_generated
+581,"आळीभर गटाराचा घाण वास सुटलाय",Marathi,Drainage,llm_generated
+582,"पाऊस थांबला तरी शाळेच्या मैदानातलं पाणी आठवडाभर हटत नाही.",Marathi,Drainage,llm_generated
+583,"गटारं उघडीच आहेत, त्यावर ढापे टाका, म्हातारी माणसं पाय घसरून पडतात",Marathi,Drainage,llm_generated
+584,"डेअरीवाले दुधाचं धुणं गटारात सोडतात, वास सहन होत नाही.",Marathi,Drainage,llm_generated
+585,"आमच्या चाळीचं सांडपाणी शेजारच्या मोकळ्या जागेत सोडलंय, तिथं डबकं झालंय.",Marathi,Drainage,llm_generated
+586,"तहसील कचेरीसमोर गटार तुंबलंय",Marathi,Drainage,llm_generated
+587,"गटार साफ करताना त्यांनी आमच्या घराची पायरी फोडली आणि तशीच सोडून गेले.",Marathi,Drainage,llm_generated
+588,"दर्ग्याच्या गल्लीत गटार वाहतंय",Marathi,Drainage,llm_generated
+589,"ड्रेनेज कनेक्शनसाठी अर्ज कुठं करायचा आणि किती खर्च येतो?",Marathi,Drainage,llm_generated
+590,"गटराचे पाणी अंगणवाडी समोर साचलय लवकर उपाय करा",Marathi,Drainage,llm_generated
+591,"स्मशानभूमीच्या वाटेवर नाला ओसंडतोय",Marathi,Drainage,llm_generated
+592,"पुलाखालचा नाला गाळाने भरलाय, पाणी पुलावरून वाहतंय.",Marathi,Drainage,llm_generated
+593,"बाथरूमच्या जाळीतून गटाराचं पाणी उलटं वर येतंय",Marathi,Drainage,llm_generated
+594,"नमस्कार. आमच्या गावातील मुख्य चौकात पावसाळ्यात दरवर्षी पाणी साचते. चौकाजवळ एक जुनी मोरी आहे जी बहुधा बुजलेली असावी. ती मोकळी केल्यास पाण्याचा निचरा होईल असे वाटते, कृपया संबंधित कर्मचाऱ्यांनी पाहणी करावी.",Marathi,Drainage,llm_generated
+595,"तीनदा तक्रार केली, प्रत्येक वेळी माणूस येतो, फोटो काढतो आणि निघून जातो.",Marathi,Drainage,llm_generated
+596,"कॉलेजच्या वसतिगृहामागे सांडपाणी तुंबलंय, दुर्गंधी पसरलीय",Marathi,Drainage,llm_generated
+597,"पेट्रोल पंपाजवळ ड्रेनेज लाईन फुटून घाण पाणी रस्त्यावर पसरतंय",Marathi,Drainage,llm_generated
+598,"धोबीघाटाचं साबणाचं पाणी गल्लीतून वाहतं, इथं गटारच नाही.",Marathi,Drainage,llm_generated
+599,"गटार तुंबल आहे ४ दिवसापासुन कोणी आल नाही",Marathi,Drainage,llm_generated
+600,"गटाराचं पाणी पूर्ण आळीत पसरलंय, घराबाहेर पाऊल टाकता येत नाही.",Marathi,Drainage,llm_generated
+601,"Streetlight not working in our lane",English,Streetlight,llm_generated
+602,"The entire stretch from the bus stop to our colony is pitch dark after 7 pm. Women coming back from work are scared to walk alone.",English,Streetlight,llm_generated
+603,"light flickering whole night near temple",English,Streetlight,llm_generated
+604,"Respected Sir, I wish to inform you that all six streetlights on the main road of our ward have been non-functional for the past three weeks. The area has become unsafe and two chain-snatching incidents have been reported. Kindly get the lights repaired on priority.",English,Streetlight,llm_generated
+605,"Pole is leaning badly after the storm, it might fall on the houses.",English,Streetlight,llm_generated
+606,"Streetlights burning all day near the market, total waste of electricity.",English,Streetlight,llm_generated
+607,"dark road near school, kids coming back from tuition in total darkness",English,Streetlight,llm_generated
+608,"The LED fitting has been stolen from the pole outside the garden.",English,Streetlight,llm_generated
+609,"Why is it that every time a bulb fuses here, it takes a month to replace?",English,Streetlight,llm_generated
+610,"No lights on the highway flyover, accidents happening at night.",English,Streetlight,llm_generated
+611,"We have registered this complaint four times. Each time the status shows resolved but the light is still dead. Either someone is closing complaints without visiting or the repair lasts one day. Send someone who will actually fix it.",English,Streetlight,llm_generated
+612,"Live wire hanging from the streetlight pole!!",English,Streetlight,llm_generated
+613,"Hospital road has no lighting, ambulances and relatives struggle at night.",English,Streetlight,llm_generated
+614,"Our village has only two working lights for the whole main road.",English,Streetlight,llm_generated
+615,"pothole and no light, my brother fell from bike at night",English,Streetlight,llm_generated
+616,"Please install a streetlight at the turning near the railway crossing.",English,Streetlight,llm_generated
+617,"Light near the bus stand switches on at midnight and goes off by 2.",English,Streetlight,llm_generated
+618,"Pole base has rusted completely, it shakes in the wind.",English,Streetlight,llm_generated
+619,"lights not working since diwali in the society road",English,Streetlight,llm_generated
+620,"My daughter has to come home from her hospital night shift through this lane and there is not a single working light. Last week a man followed her till the corner. I am really scared now. Please, at least fix the two lights near the culvert.",English,Streetlight,llm_generated
+621,"Timer seems broken, lights go off at 9 pm.",English,Streetlight,llm_generated
+622,"Streetlight pole hit by a truck, lying on the footpath.",English,Streetlight,llm_generated
+623,"Dark stretch near the cremation ground, people avoid that road.",English,Streetlight,llm_generated
+624,"Requesting streetlights in the newly developed colony, currently there are none.",English,Streetlight,llm_generated
+625,"Bulb fused outside the mosque",English,Streetlight,llm_generated
+626,"Sparking from the junction box of the streetlight whenever it rains.",English,Streetlight,llm_generated
+627,"streetlight in front of anganwadi broken since many weeks",English,Streetlight,llm_generated
+628,"Lights on the bridge are all off, two-wheelers cannot see the edge.",English,Streetlight,llm_generated
+629,"The street lamp outside our gate is so dim it's useless.",English,Streetlight,llm_generated
+630,"On the road between the market yard and the bus depot, roughly every third pole has a non-working light. The dark patches are long enough that pedestrians are not visible to drivers. A full survey of this stretch would be more effective than single repairs.",English,Streetlight,llm_generated
+631,"Light flickers on and off all night right outside our window, impossible to sleep.",English,Streetlight,llm_generated
+632,"Lights not working on the college campus road",English,Streetlight,llm_generated
+633,"The overhead wire between two streetlight poles has snapped and is touching the tree.",English,Streetlight,llm_generated
+634,"Thanks for fixing it last week but it has stopped working again.",English,Streetlight,llm_generated
+635,"Dark lane, stray dogs and no light. Children won't go out after sunset.",English,Streetlight,llm_generated
+636,"I am writing to request a streetlight near the newly built public toilet in our ward. Women using it after dark feel unsafe.",English,Streetlight,llm_generated
+637,"Pole tilted towards the transformer, very risky",English,Streetlight,llm_generated
+638,"Highway service road dark for 2 km",English,Streetlight,llm_generated
+639,"Who handles streetlight repairs in our area? Need a contact.",English,Streetlight,llm_generated
+640,"street lite not on from 10 days in gali",English,Streetlight,llm_generated
+641,"The high mast light at the chowk has been off for a month.",English,Streetlight,llm_generated
+642,"Lights are on during the day and off at night, the timing is reversed.",English,Streetlight,llm_generated
+643,"Vegetable vendors in the evening market are using torches because there is no light.",English,Streetlight,llm_generated
+644,"Light pole is standing in the middle of the newly widened road, it was never shifted.",English,Streetlight,llm_generated
+645,"Only one light working in our entire lane",English,Streetlight,llm_generated
+646,"Pole cover open, wires exposed at child height near the playground.",English,Streetlight,llm_generated
+647,"Dark near the school gate in winter mornings, children wait for the bus in darkness.",English,Streetlight,llm_generated
+648,"Good evening. The streetlights in our lane were replaced with LED fittings last year, which was appreciated. However, three of them have stopped working in the last two months. We would be grateful if the contractor could be asked to replace them under warranty.",English,Streetlight,llm_generated
+649,"Light repaired and fused again within two days.",English,Streetlight,llm_generated
+650,"Still dark. No one has come.",English,Streetlight,llm_generated
+651,"गली की स्ट्रीट लाइट खराब है",Hindi,Streetlight,llm_generated
+652,"शाम होते ही पूरी कॉलोनी में अंधेरा छा जाता है, एक भी बत्ती नहीं जलती।",Hindi,Streetlight,llm_generated
+653,"खंभे की लाइट बार-बार बंद चालू हो रही है",Hindi,Streetlight,llm_generated
+654,"सेवा में, विद्युत विभाग, नगर निगम। हमारे मोहल्ले की मुख्य सड़क पर लगी सभी स्ट्रीट लाइटें पिछले एक महीने से बंद हैं। अंधेरे के कारण चोरी की घटनाएँ बढ़ गई हैं और लोग शाम के बाद घर से निकलने में डरते हैं। कृपया शीघ्र मरम्मत करवाने का कष्ट करें।",Hindi,Streetlight,llm_generated
+655,"खंभे पर बेल चढ़ गई है और लाइट पूरी ढक गई है",Hindi,Streetlight,llm_generated
+656,"दोपहर 12 बजे भी चौक की लाइटें जल रही हैं, कोई बंद करने वाला नहीं",Hindi,Streetlight,llm_generated
+657,"भाई इतना अंधेरा है कि अपना हाथ नहीं दिखता, लाइट ठीक करो",Hindi,Streetlight,llm_generated
+658,"खंभे से तार चोरी हो गए हैं, तब से लाइट बंद है",Hindi,Streetlight,llm_generated
+659,"मंदिर से घाट तक जाने वाले रास्ते पर एक भी लाइट नहीं है, सुबह की आरती के लिए लोग अंधेरे में जाते हैं।",Hindi,Streetlight,llm_generated
+660,"पुलिया पर अंधेरा है, गड्ढा दिखता नहीं, रोज़ कोई न कोई गिरता है",Hindi,Streetlight,llm_generated
+661,"चुनाव से पहले नई लाइटें लगाईं, फोटो खिंचवाईं, और छह महीने में आधी बंद हो गईं। अब कोई पूछने वाला नहीं। पार्षद को फोन करते हैं तो उठाते नहीं। ये जनता के पैसों की बर्बादी है।",Hindi,Streetlight,llm_generated
+662,"खंभे से नंगा तार लटक रहा है, बच्चे पास में खेलते हैं!!",Hindi,Streetlight,llm_generated
+663,"सरकारी अस्पताल के गेट पर अंधेरा रहता है",Hindi,Streetlight,llm_generated
+664,"गाँव के खंभों पर बल्ब लगे ही नहीं, सिर्फ खंभे खड़े हैं।",Hindi,Streetlight,llm_generated
+665,"अंधेरे की वजह से गली में शराबियों का अड्डा बन गया है, औरतें निकल नहीं पातीं।",Hindi,Streetlight,llm_generated
+666,"नई बनी सड़क पर खंभे लगे हैं पर बिजली का कनेक्शन नहीं दिया गया।",Hindi,Streetlight,llm_generated
+667,"बस अड्डे पर सिर्फ एक बल्ब जलता है, बाकी पूरा अंधेरा",Hindi,Streetlight,llm_generated
+668,"लोहे का खंभा नीचे से टूटकर दीवार के सहारे टिका है",Hindi,Streetlight,llm_generated
+669,"होली के बाद से लाइट बंद पड़ी है हमारी गली मे",Hindi,Streetlight,llm_generated
+670,"मेरा बेटा रोज़ रात को कोचिंग से इसी अंधेरी गली से आता है। परसों दो लड़कों ने उसका मोबाइल छीन लिया और धक्का देकर भाग गए। अगर लाइट होती तो ऐसा नहीं होता। कृपया इस गली में जल्द से जल्द लाइट ठीक करवाइए।",Hindi,Streetlight,llm_generated
+671,"सुबह 9 बजे तक लाइट जलती रहती है और शाम को 8 बजे जाकर जलती है, टाइमर ठीक कीजिए।",Hindi,Streetlight,llm_generated
+672,"ट्रैक्टर की टक्कर से खंभा गिर गया है, सड़क किनारे पड़ा है",Hindi,Streetlight,llm_generated
+673,"नहर के किनारे वाली सड़क पर पूरा अंधेरा, कोई लाइट नहीं",Hindi,Streetlight,llm_generated
+674,"हमारे इलाके में अभी तक एक भी स्ट्रीट लाइट नहीं लगी है, कब लगेगी?",Hindi,Streetlight,llm_generated
+675,"गुरुद्वारे के सामने बल्ब फ्यूज़",Hindi,Streetlight,llm_generated
+676,"बारिश में खंभे को छूने पर करंट लगता है, कल एक गाय को झटका लगा।",Hindi,Streetlight,llm_generated
+677,"हॉस्टल के पीछे वाली लाइट हफ्तों से खराब है",Hindi,Streetlight,llm_generated
+678,"बाज़ार के बीच वाली हाई मास्ट लाइट गिरने जैसी झुकी हुई है",Hindi,Streetlight,llm_generated
+679,"पुरानी पीली लाइट लगी है जो कुछ दिखाती नहीं, बदलकर एलईडी लगवाइए।",Hindi,Streetlight,llm_generated
+680,"हमारे वार्ड में लगभग चालीस खंभे हैं, जिनमें से पंद्रह की लाइट खराब है। इसकी सूची हमने वार्ड कार्यालय में जमा कर दी है। एक-एक शिकायत करने के बजाय पूरे वार्ड का सर्वे करवाकर एक साथ मरम्मत की जाए तो बेहतर होगा।",Hindi,Streetlight,llm_generated
+681,"लाइट का कवर टूटकर लटक रहा है, किसी के सिर पर गिर सकता है",Hindi,Streetlight,llm_generated
+682,"स्टेडियम के बाहर लाइट नहीं है, शाम को वॉक करने वाले परेशान हैं",Hindi,Streetlight,llm_generated
+683,"खंभे की लाइट का मुँह उल्टा है, रोशनी सड़क की बजाय खेत की तरफ जाती है।",Hindi,Streetlight,llm_generated
+684,"स्ट्रीट लाइट का मीटर बॉक्स खुला पड़ा है, कोई भी हाथ डाल सकता है",Hindi,Streetlight,llm_generated
+685,"खेत के पास वाली गली में अंधेरे में साँप दिखने का डर रहता है, वहाँ लाइट लगवाओ",Hindi,Streetlight,llm_generated
+686,"निवेदन है कि बालिका विद्यालय से मुख्य सड़क तक जाने वाले रास्ते पर स्ट्रीट लाइट लगाई जाए। सर्दियों में शाम जल्दी होने के कारण छात्राओं को अंधेरे में घर लौटना पड़ता है।",Hindi,Streetlight,llm_generated
+687,"खंभे में जंग लगकर छेद हो गए हैं",Hindi,Streetlight,llm_generated
+688,"हाईवे पर टोल के बाद पूरा अंधेरा",Hindi,Streetlight,llm_generated
+689,"क्या स्ट्रीट लाइट की शिकायत इसी पोर्टल पर होती है या बिजली विभाग में?",Hindi,Streetlight,llm_generated
+690,"गली मे लाइट 15 दिन से बंद हे",Hindi,Streetlight,llm_generated
+691,"चौराहे की लाइट बंद है और रात में गाड़ियाँ आपस में टकरा जाती हैं",Hindi,Streetlight,llm_generated
+692,"एक खंभा छोड़कर एक लाइट जलती है, बीच-बीच में पूरा अंधेरा",Hindi,Streetlight,llm_generated
+693,"रात में सब्ज़ी मंडी में माल उतरता है, अंधेरे में मज़दूर गिर जाते हैं।",Hindi,Streetlight,llm_generated
+694,"नई नाली बनाने वालों ने खंभे की नींव खोद दी, अब खंभा हिल रहा है",Hindi,Streetlight,llm_generated
+695,"स्कूल के पास वाली लाइट किसी ने पत्थर मारकर तोड़ दी",Hindi,Streetlight,llm_generated
+696,"गाँव के मंदिर चौक पर सोलर लाइट लगी थी, उसकी बैटरी चोरी हो गई।",Hindi,Streetlight,llm_generated
+697,"सुबह 5 बजे दूध वाले और टहलने वाले अंधेरे में निकलते हैं, लाइट पहले ही बंद हो जाती है",Hindi,Streetlight,llm_generated
+698,"नमस्कार। हमारी सोसाइटी के बाहर वाली सड़क पर लाइटें तो हैं, लेकिन बहुत दूर-दूर लगी हैं। बीच के हिस्से में इतना अंधेरा रहता है कि सामने से आता आदमी नहीं दिखता। अगर बीच में दो और खंभे लगा दिए जाएँ तो बड़ी राहत होगी।",Hindi,Streetlight,llm_generated
+699,"शिकायत नंबर तो मिल गया पर कोई अपडेट नहीं, लाइट अब भी बंद है",Hindi,Streetlight,llm_generated
+700,"तीसरा हफ्ता चल रहा है, गली में अंधेरा ही अंधेरा।",Hindi,Streetlight,llm_generated
+701,"आमच्या गल्लीतले पथदिवे बंद आहेत",Marathi,Streetlight,llm_generated
+702,"संध्याकाळी सात वाजले की वस्तीत काळाकुट्ट अंधार असतो, शेतातून परत येणाऱ्या माणसांना रस्ता दिसत नाही.",Marathi,Streetlight,llm_generated
+703,"खांबावरचा दिवा सारखा लुकलुकतोय",Marathi,Streetlight,llm_generated
+704,"मा. विद्युत अभियंता साहेब, आमच्या प्रभागातील मुख्य रस्त्यावरील पथदिवे गेल्या पंधरा दिवसांपासून बंद आहेत. अंधारामुळे परिसरात दुचाकी चोरीच्या घटना घडल्या आहेत. कृपया तात्काळ दुरुस्ती करून नागरिकांना दिलासा द्यावा.",Marathi,Streetlight,llm_generated
+705,"खांबाला ट्रकचा धक्का बसलाय, तो एका बाजूला कलला आहे",Marathi,Streetlight,llm_generated
+706,"भरदुपारी चौकातले दिवे चालूच आहेत, वीज वाया जातेय.",Marathi,Streetlight,llm_generated
+707,"अरे कुणीतरी लाईट लावा रे, रात्री पोरं घाबरतात",Marathi,Streetlight,llm_generated
+708,"खांबापर्यंत येणारी वायर उंदरांनी कुरतडलीय म्हणे, आठवडा झाला लाईट बंद",Marathi,Streetlight,llm_generated
+709,"विठ्ठल मंदिरापासून नदीघाटापर्यंत एकही दिवा नाही, पहाटे काकड आरतीला जाताना त्रास होतो.",Marathi,Streetlight,llm_generated
+710,"पुलावर अंधार आणि कठडा पण तुटलाय, गाडी खाली जायची भीती वाटते",Marathi,Streetlight,llm_generated
+711,"तक्रार केली की दोन दिवसांनी कोणीतरी येतं, बल्ब बदलतो आणि जातो. चार दिवसांत पुन्हा अंधार. वायरिंगमध्येच दोष आहे हे सांगून आम्ही थकलो. एकदा नीट तपासणी करा ना.",Marathi,Streetlight,llm_generated
+712,"खांबावरून उघडी वायर लोंबकळतेय!!",Marathi,Streetlight,llm_generated
+713,"ग्रामीण रुग्णालयाच्या रस्त्यावर लाईट नाही",Marathi,Streetlight,llm_generated
+714,"वाडीवर एकच खांब आहे आणि तोही बंद",Marathi,Streetlight,llm_generated
+715,"अंधारामुळे ओट्यावर रात्री टवाळखोर पोरं बसतात, मुलींना त्रास होतो",Marathi,Streetlight,llm_generated
+716,"बाजारतळावर एकही दिवा नाही, आठवडे बाजार संध्याकाळी अंधारातच भरतो.",Marathi,Streetlight,llm_generated
+717,"एसटी स्टँडवरचा हायमास्ट बंद पडलाय",Marathi,Streetlight,llm_generated
+718,"खांबाला सिमेंटचा पाया नाही, नुसत्या मातीत उभा आहे, पावसात हलतो",Marathi,Streetlight,llm_generated
+719,"दिवाळीपासून आमच्या गल्लीतली लाईट बंद हाय",Marathi,Streetlight,llm_generated
+720,"माझी मुलगी रात्री दहाला क्लासवरून सायकलने घरी येते आणि वाटेत कालव्याजवळचा पूर्ण रस्ता अंधारात असतो. मागच्या आठवड्यात तिथं एक बाई पडली आणि रात्रभर कुणाला कळलं नाही. आई म्हणून मला रोज जीव मुठीत घेऊन बसावं लागतं. कृपया तिथे लवकर दिवे लावा.",Marathi,Streetlight,llm_generated
+721,"पहाटे चारलाच दिवे बंद होतात, मग सगळं काळोखात",Marathi,Streetlight,llm_generated
+722,"उसाच्या ट्रॉलीने धडक देऊन खांब पाडलाय, रस्त्यावर आडवा पडलाय",Marathi,Streetlight,llm_generated
+723,"बायपासवरून गावात येणारा फाटा पूर्ण अंधारात आहे",Marathi,Streetlight,llm_generated
+724,"आमच्या नवीन प्लॉटिंगमध्ये अजून एकही पथदिवा नाही, कधी बसवणार?",Marathi,Streetlight,llm_generated
+725,"दर्ग्यासमोरचा बल्ब गेलाय",Marathi,Streetlight,llm_generated
+726,"खांबावर केबलवाल्यांनी आणि इंटरनेटवाल्यांनी वायरींचं जाळं केलंय, दिवा दुरुस्त करायला कोणी वर चढत नाही.",Marathi,Streetlight,llm_generated
+727,"अंगणवाडीसमोरचा दिवा फुटलाय",Marathi,Streetlight,llm_generated
+728,"धरणाकडे जाणाऱ्या रस्त्यावरचे सगळे दिवे बंद",Marathi,Streetlight,llm_generated
+729,"पथदिव्यांच्या काचा धुळीने आणि किड्यांनी भरल्यात, उजेडच पडत नाही",Marathi,Streetlight,llm_generated
+730,"मार्केट यार्ड ते एमआयडीसी रस्त्यावर सुमारे तीस खांब आहेत. त्यापैकी जवळपास निम्मे दिवे बंद आहेत आणि रात्रपाळीचे कामगार याच रस्त्याने जातात. फक्त तक्रार आलेले दिवे दुरुस्त करण्याऐवजी संपूर्ण रस्त्याची एकदाच तपासणी करावी.",Marathi,Streetlight,llm_generated
+731,"खांबावरचा दिवा सैल झालाय, वाऱ्याने हलतो, खाली पडेल असं वाटतं",Marathi,Streetlight,llm_generated
+732,"कॉलेजच्या गेटवर अंधार",Marathi,Streetlight,llm_generated
+733,"खांबावर नंबरच नाही, तक्रार करताना कोणता खांब ते सांगता येत नाही.",Marathi,Streetlight,llm_generated
+734,"सोलर पथदिव्याची बॅटरी संपली की रात्री अकरानंतर अंधार होतो",Marathi,Streetlight,llm_generated
+735,"काळोखामुळं गल्लीत चोऱ्या वाढल्यात, या महिन्यात दोन घरं फोडली गेली.",Marathi,Streetlight,llm_generated
+736,"विनंती आहे की मुलींच्या वसतिगृहासमोरील रस्त्यावर पथदिवे बसवण्यात यावेत. सध्या तेथे पूर्ण अंधार असल्याने विद्यार्थिनींना असुरक्षित वाटते.",Marathi,Streetlight,llm_generated
+737,"डीपीजवळचा खांब तिरका झालाय, धोका आहे",Marathi,Streetlight,llm_generated
+738,"घाटातल्या वळणांवर एकही दिवा नाही",Marathi,Streetlight,llm_generated
+739,"पथदिव्याची तक्रार नगरपरिषदेत करायची की महावितरणकडे?",Marathi,Streetlight,llm_generated
+740,"गल्लित लाईट १२ दिवसांपासुन बंद आहे",Marathi,Streetlight,llm_generated
+741,"बस थांब्याच्या शेडमध्ये लाईट नाही, रात्री बसची वाट पाहताना भीती वाटते",Marathi,Streetlight,llm_generated
+742,"गल्लीतले चार दिवे लागतात आणि उरलेले सात बंद",Marathi,Streetlight,llm_generated
+743,"जत्रेच्या दिवसांत मैदानावर लाईट नसते, गर्दीत अंधारात चेंगराचेंगरीची भीती असते.",Marathi,Streetlight,llm_generated
+744,"गटाराचं काम करताना खांबाची केबल तोडली, तेव्हापासून दिवा बंद",Marathi,Streetlight,llm_generated
+745,"बालवाडीजवळचा दिवा पावसात भिजून बंद पडलाय",Marathi,Streetlight,llm_generated
+746,"वेशीवरचा सोलर दिवा बसवल्यापासून एकदाच लागला",Marathi,Streetlight,llm_generated
+747,"पहाटे डेअरीत दूध घालायला जाणाऱ्या शेतकऱ्यांना अंधारातून सायकल चालवावी लागते",Marathi,Streetlight,llm_generated
+748,"नमस्कार. आमच्या भागातील पथदिवे खूप उंचावर आणि झाडांच्या आड आहेत, त्यामुळे रस्त्यावर उजेड पोहोचत नाही. खांबांची उंची किंवा जागा बदलता येईल का याचा विचार व्हावा. यामुळे संध्याकाळी चालणाऱ्यांना मोठा दिलासा मिळेल.",Marathi,Streetlight,llm_generated
+749,"तक्रार करून दहा दिवस झाले, दिवा अजून बंदच",Marathi,Streetlight,llm_generated
+750,"अजून अंधारच आहे, कोणी फिरकलं नाही.",Marathi,Streetlight,llm_generated
+751,"Dead dog lying on the road since morning",English,Public Health,llm_generated
+752,"Water has been standing in the empty plot next to our building for two weeks. Mosquitoes are everywhere and three children in our wing have dengue.",English,Public Health,llm_generated
+753,"fogging needed urgently in our area",English,Public Health,llm_generated
+754,"Respected Sir, there has been a sharp rise in malaria and dengue cases in our ward over the past month. No fogging or spraying has been carried out this season. We request that anti-larval treatment and fogging be conducted at the earliest, especially around the school and the community hall.",English,Public Health,llm_generated
+755,"People are openly defecating near the railway track behind our colony.",English,Public Health,llm_generated
+756,"Dead cow near the village pond, smell spreading",English,Public Health,llm_generated
+757,"Rats everywhere in the vegetable market, they are running over the produce.",English,Public Health,llm_generated
+758,"The public toilet near the bus stand has not been cleaned in weeks, it is a health hazard.",English,Public Health,llm_generated
+759,"Old tyres lying on the ground are full of rainwater and larvae.",English,Public Health,llm_generated
+760,"pls do fogging, mosquitos are too much at night cant sleep",English,Public Health,llm_generated
+761,"Half the lane is down with fever and nobody from the health department has even visited. We see the fogging vehicle going to other areas but never ours. Do we have to wait for someone to die before you act?",English,Public Health,llm_generated
+762,"Carcass of a buffalo dumped by the nala",English,Public Health,llm_generated
+763,"Chicken shop throwing feathers and waste in the open, flies breeding.",English,Public Health,llm_generated
+764,"Stagnant water in the construction site pit, breeding mosquitoes",English,Public Health,llm_generated
+765,"Dead rat stuck in the drain outside the school, the smell is coming into classrooms.",English,Public Health,llm_generated
+766,"Open defecation along the highway near the dhabas",English,Public Health,llm_generated
+767,"The village pond has turned green and stinks, mosquitoes are multiplying.",English,Public Health,llm_generated
+768,"dengue cases in our society 5 people, pls send health team",English,Public Health,llm_generated
+769,"Please spray larvicide around the water drums in the slum area, there are many cases of fever.",English,Public Health,llm_generated
+770,"My son has been admitted to the hospital with dengue, and our neighbour's daughter too. There is stagnant water all around our block from the broken pipe and nobody is clearing it. We are scared for the other children in the building. Please send someone to spray and clear the water today.",English,Public Health,llm_generated
+771,"A monkey died on the school terrace and nobody is removing it",English,Public Health,llm_generated
+772,"Pigs roaming in the hospital compound",English,Public Health,llm_generated
+773,"Street food stalls near the college are washing plates in dirty water.",English,Public Health,llm_generated
+774,"The community toilet has no water and is overflowing, people have started going in the open.",English,Public Health,llm_generated
+775,"stray dog carcass on highway since 2 days",English,Public Health,llm_generated
+776,"Hundreds of flies around the slaughter waste behind the market.",English,Public Health,llm_generated
+777,"Old water coolers dumped on the terrace of the ward office are full of larvae.",English,Public Health,llm_generated
+778,"Fogging was done on the main road last week but not in the inner lanes, where most of the stagnant water is.",English,Public Health,llm_generated
+779,"Several dead birds found near the lake, please check for disease.",English,Public Health,llm_generated
+780,"I wish to bring to your notice that the anganwadi in our area has a pool of stagnant water right next to its entrance. The children are at risk of mosquito-borne diseases.",English,Public Health,llm_generated
+781,"Too many mosquitoes",English,Public Health,llm_generated
+782,"Bad smell and flies from the open meat shop on the footpath",English,Public Health,llm_generated
+783,"Dead snake lying in the lane, kids are poking it",English,Public Health,llm_generated
+784,"Rainwater in the potholes outside our society has become a mosquito breeding ground.",English,Public Health,llm_generated
+785,"Is there any rabies vaccination camp planned? Many dog bite cases in our area.",English,Public Health,llm_generated
+786,"Open defecation in the ground where children play cricket",English,Public Health,llm_generated
+787,"hospital waste thrown behind clinic, dogs eating it",English,Public Health,llm_generated
+788,"The low-lying area behind the bus depot holds water for weeks after every rain. Residents of the nearby chawl have reported repeated malaria cases this season. Either the area needs filling or regular anti-larval spraying should be scheduled.",English,Public Health,llm_generated
+789,"Rotting carcass of a goat in the gutter",English,Public Health,llm_generated
+790,"Toilet block at the weekly market is never cleaned, the stench is unbearable.",English,Public Health,llm_generated
+791,"Can you send someone to remove a dead cat from the road in front of the dispensary?",English,Public Health,llm_generated
+792,"Malaria in every house, nobody cares",English,Public Health,llm_generated
+793,"the old well in our area is full of stagnant water and mosquitos",English,Public Health,llm_generated
+794,"Cattle shed waste piling up in the residential lane, attracting flies.",English,Public Health,llm_generated
+795,"People spitting gutka everywhere at the bus stand, very unhygienic.",English,Public Health,llm_generated
+796,"Stagnant water in the abandoned swimming pool near the stadium.",English,Public Health,llm_generated
+797,"Carcass was removed after three days but the spot was not cleaned or disinfected.",English,Public Health,llm_generated
+798,"Good morning. The open ground behind our society has turned into a place for open defecation since the nearby public toilet broke down. The smell reaches our homes and children cannot use the area. We request that the toilet be repaired and the ground cleaned.",English,Public Health,llm_generated
+799,"Dead pig in the lane, please remove asap",English,Public Health,llm_generated
+800,"Mosquito problem still the same after complaint.",English,Public Health,llm_generated
+801,"गली में मरा हुआ कुत्ता पड़ा है",Hindi,Public Health,llm_generated
+802,"मोहल्ले में हर दूसरे घर में किसी को बुखार है, मच्छर इतने बढ़ गए हैं कि दिन में भी काटते हैं।",Hindi,Public Health,llm_generated
+803,"फॉगिंग मशीन कब आएगी हमारे वार्ड में?",Hindi,Public Health,llm_generated
+804,"सेवा में, स्वास्थ्य अधिकारी, नगर निगम। हमारे क्षेत्र में पिछले तीन हफ्तों में चिकनगुनिया के कई मामले सामने आए हैं। आसपास के खाली प्लॉटों में बारिश का पानी जमा है और लार्वा साफ दिखाई देते हैं। कृपया तत्काल दवा का छिड़काव और जल निकासी की व्यवस्था करें।",Hindi,Public Health,llm_generated
+805,"नहर किनारे लोग खुले में शौच करते हैं, सुबह वहाँ से गुज़रना मुश्किल है।",Hindi,Public Health,llm_generated
+806,"सड़क किनारे मरी हुई भैंस पड़ी है, तीन दिन से कोई उठाने नहीं आया।",Hindi,Public Health,llm_generated
+807,"होटल की रसोई के पीछे कॉकरोच और चूहों की भरमार है, वहीं खाना बनता है।",Hindi,Public Health,llm_generated
+808,"कबाड़ की दुकान पर पड़े पुराने बर्तनों और टायरों में पानी भरा है, मच्छर पनप रहे हैं",Hindi,Public Health,llm_generated
+809,"छत की पानी की टंकी के पास मरे हुए कबूतर पड़े हैं",Hindi,Public Health,llm_generated
+810,"भैया मच्छर मार दवाई डलवा दो, बच्चे बीमार पड़ रहे हैं",Hindi,Public Health,llm_generated
+811,"हमारी बस्ती में दो बच्चों की डेंगू से हालत गंभीर है। सर्वे वाले आए, नाम लिखे और चले गए, न दवा डाली न पानी हटाया। बड़े लोगों की कॉलोनी में हफ्ते में दो बार फॉगिंग होती है। गरीब की जान की कोई कीमत नहीं है क्या?",Hindi,Public Health,llm_generated
+812,"स्कूल के पास कुत्ते का शव सड़ रहा है",Hindi,Public Health,llm_generated
+813,"सार्वजनिक शौचालय में पानी नहीं है और गंदगी फैली है, महिलाएँ इस्तेमाल नहीं कर पातीं।",Hindi,Public Health,llm_generated
+814,"मंदिर के कुंड का पानी महीनों से नहीं बदला, उसमें कीड़े तैर रहे हैं।",Hindi,Public Health,llm_generated
+815,"नाली में मरी बिल्ली फँसी है, बदबू घर तक आ रही है",Hindi,Public Health,llm_generated
+816,"बस अड्डे के पीछे दीवार पर लोग पेशाब करते हैं, पूरा इलाका बदबू मारता है।",Hindi,Public Health,llm_generated
+817,"मलेरिया के केस बढ़ रहे हैं, दवा का छिड़काव करवाइए",Hindi,Public Health,llm_generated
+818,"डेंगु के 4 मरीज़ हमारी गली में, कोई जांच करने नही आया",Hindi,Public Health,llm_generated
+819,"घरों के बाहर रखे पानी के ड्रमों में लार्वा है, कोई जाँच क्यों नहीं होती?",Hindi,Public Health,llm_generated
+820,"मेरी पत्नी गर्भवती है और पिछले हफ्ते से उसे तेज़ बुखार है। डॉक्टर ने मलेरिया बताया है। हमारे घर के ठीक पीछे गड्ढे में महीनों से पानी जमा है जिसमें मच्छर पलते हैं। कृपया उसे भरवा दीजिए, हम बहुत डरे हुए हैं।",Hindi,Public Health,llm_generated
+821,"मैदान में मरा हुआ गधा पड़ा है, चील-कौवे मंडरा रहे हैं",Hindi,Public Health,llm_generated
+822,"स्वास्थ्य केंद्र के बाहर इस्तेमाल की हुई सुइयाँ बिखरी पड़ी हैं",Hindi,Public Health,llm_generated
+823,"पानीपुरी वाले गंदे हाथों से और खुले नाले के पास बेचते हैं",Hindi,Public Health,llm_generated
+824,"गाँव का सामुदायिक शौचालय बंद पड़ा है तो सब खेतों में जाते हैं",Hindi,Public Health,llm_generated
+825,"मंडी के पीछे मछलियों का कचरा सड़ रहा है, मक्खियाँ भिनभिना रही हैं",Hindi,Public Health,llm_generated
+826,"निर्माणाधीन इमारत के बेसमेंट में बारिश का पानी भरा है, मच्छरों का घर बन गया है।",Hindi,Public Health,llm_generated
+827,"सिर्फ मेन रोड पर धुआँ करके चले गए, गलियों में आए ही नहीं",Hindi,Public Health,llm_generated
+828,"पोल्ट्री फार्म वाले मरी हुई मुर्गियाँ खेत के किनारे फेंक जाते हैं, बीमारी फैल सकती है।",Hindi,Public Health,llm_generated
+829,"निवेदन है कि हमारे प्राथमिक विद्यालय के पीछे एक पुराना गड्ढा है जिसमें बरसात का पानी भरा रहता है। इससे बच्चों में मच्छरजनित बीमारियों का खतरा बढ़ गया है।",Hindi,Public Health,llm_generated
+830,"शाम होते ही मच्छरों का हमला",Hindi,Public Health,llm_generated
+831,"फुटपाथ पर खुले में मटन कटता है, मक्खियाँ बैठी रहती हैं",Hindi,Public Health,llm_generated
+832,"गली में दो दिन से मरा हुआ बछड़ा पड़ा है",Hindi,Public Health,llm_generated
+833,"सड़क के गड्ढों में भरे पानी में मच्छर पनप रहे हैं",Hindi,Public Health,llm_generated
+834,"कुत्ते के काटने का इंजेक्शन सरकारी अस्पताल में खत्म है, कहाँ लगवाएँ?",Hindi,Public Health,llm_generated
+835,"रेलवे पुल के नीचे लोग शौच करते हैं, नीचे से जाने वाले रास्ते पर गंदगी",Hindi,Public Health,llm_generated
+836,"मोहल्ले में पीलिया के कई मरीज़ हैं, पानी और साफ-सफाई की जाँच करवाइए",Hindi,Public Health,llm_generated
+837,"रेलवे स्टेशन के पास वाली झुग्गी बस्ती में सार्वजनिक शौचालय सिर्फ एक है और वो भी अक्सर बंद रहता है। इस वजह से लोग पटरियों के किनारे शौच के लिए जाते हैं। यहाँ पिछले महीने डायरिया के कई मामले हुए हैं। अतिरिक्त शौचालय और नियमित सफाई की ज़रूरत है।",Hindi,Public Health,llm_generated
+838,"नहर में किसी जानवर का शव बहकर अटका है",Hindi,Public Health,llm_generated
+839,"साप्ताहिक बाज़ार में शौचालय की कोई व्यवस्था नहीं, लोग कहीं भी चले जाते हैं",Hindi,Public Health,llm_generated
+840,"मंदिर के पीछे मरी हुई गाय पड़ी है, बदबू फैल रही है",Hindi,Public Health,llm_generated
+841,"हर घर में किसी न किसी को खाँसी-बुखार",Hindi,Public Health,llm_generated
+842,"बंद पड़े कुए मे पानी सड़ रहा है मच्छर बहुत है",Hindi,Public Health,llm_generated
+843,"तबेले का गोबर गली में डाल देते हैं, मक्खियाँ भरी रहती हैं",Hindi,Public Health,llm_generated
+844,"कॉलेज कैंटीन में बासी खाना परोसा जा रहा है, कई छात्र बीमार पड़ गए",Hindi,Public Health,llm_generated
+845,"खाली पड़े सरकारी क्वार्टरों में पानी जमा है और झाड़ियाँ उग आई हैं, मच्छर बहुत हैं।",Hindi,Public Health,llm_generated
+846,"ठंड आने वाली है फिर भी मच्छर कम नहीं हुए, दवा कब डालोगे?",Hindi,Public Health,llm_generated
+847,"नमस्ते जी। हमारी कॉलोनी के पास एक खाली प्लॉट है जिसके मालिक का कोई पता नहीं। उसमें झाड़ियाँ और बारिश का पानी जमा है, जिससे मच्छर और साँप दोनों हो गए हैं। निवेदन है कि नगर निगम उसकी सफाई करवाए और मालिक को नोटिस दे।",Hindi,Public Health,llm_generated
+848,"खेत वाली सड़क पर मरा हुआ सियार पड़ा है",Hindi,Public Health,llm_generated
+849,"सड़क किनारे गन्ने के रस वाले मक्खियों के बीच गंदे बर्तनों में रस बेचते हैं",Hindi,Public Health,llm_generated
+850,"दस दिन पहले कहा था, अब तक कोई दवा डालने नहीं आया।",Hindi,Public Health,llm_generated
+851,"रस्त्याच्या कडेला मेलेलं डुक्कर पडलंय",Marathi,Public Health,llm_generated
+852,"वस्तीत घरोघरी थंडीताप आहे, संध्याकाळी डासांचा नुसता थवा असतो.",Marathi,Public Health,llm_generated
+853,"औषध फवारणीची गाडी आमच्या आळीत कधीच येत नाही",Marathi,Public Health,llm_generated
+854,"मा. आरोग्य अधिकारी साहेब, आमच्या गावात गेल्या पंधरा दिवसांत डेंग्यूचे सात रुग्ण आढळले असून त्यातील दोघे जिल्हा रुग्णालयात दाखल आहेत. गावातील डबकी आणि उघडी गटारे यामुळे डासांचा प्रादुर्भाव वाढला आहे. कृपया तातडीने सर्वेक्षण, अळीनाशक फवारणी व धूरफवारणी करावी.",Marathi,Public Health,llm_generated
+855,"गावाच्या वेशीवर हगणदारी झालीय, सकाळी तिकडून जाता येत नाही.",Marathi,Public Health,llm_generated
+856,"ओढ्याकाठी मेलेली गाय टाकलीय, चार दिवस झाले वास सुटलाय",Marathi,Public Health,llm_generated
+857,"मटण मार्केटमधल्या टपऱ्यांवर उघड्यावर मांस ठेवतात, माश्या घोंगावतात",Marathi,Public Health,llm_generated
+858,"शेतात टाकलेल्या प्लास्टिकच्या ड्रममध्ये पाणी साचून अळ्या झाल्यात",Marathi,Public Health,llm_generated
+859,"पाण्याच्या टाकीजवळ मेलेले कावळे सापडलेत, तपासणी करा",Marathi,Public Health,llm_generated
+860,"अहो डासांनी जीव नकोसा केलाय, फवारणी करा लवकर",Marathi,Public Health,llm_generated
+861,"गेल्या वर्षी याच महिन्यात आमच्या गल्लीतला एक म्हातारा माणूस डेंग्यूने गेला. यंदा परत तीच परिस्थिती आहे, सगळीकडं डबकी आणि डास. तक्रार केली तर म्हणतात फवारणीचं औषध संपलंय. माणसं गेल्यावरच औषध येणार का?",Marathi,Public Health,llm_generated
+862,"शाळेच्या मागे मेलेली मांजर सडतेय",Marathi,Public Health,llm_generated
+863,"सार्वजनिक संडासात पाणीच नाही, घाण एवढी की कोणी आत पाय ठेवू शकत नाही",Marathi,Public Health,llm_generated
+864,"गावच्या तळ्यात जलपर्णी वाढलीय, पाणी कुजलंय आणि डास वाढलेत",Marathi,Public Health,llm_generated
+865,"गटारात मेलेला उंदीर अडकलाय, घरापर्यंत वास येतोय",Marathi,Public Health,llm_generated
+866,"बस स्थानकातली मुतारी तुंबलेली आहे, घाणीत उभं राहून बसची वाट बघावी लागते",Marathi,Public Health,llm_generated
+867,"गावात गॅस्ट्रोची साथ आलीय, कोणीतरी लक्ष द्या",Marathi,Public Health,llm_generated
+868,"डेंगुचे ५ पेशंट आमच्या गल्लित, कुणी तपासायला आलं नाहि",Marathi,Public Health,llm_generated
+869,"घरासमोरच्या पाण्याच्या हौदात अळ्या दिसतायत, औषध टाकायला कुणी येत नाही",Marathi,Public Health,llm_generated
+870,"माझी आई डायलिसिसवर आहे आणि तिला डेंग्यू झाला तर जीवाला धोका आहे असं डॉक्टर म्हणाले. घराशेजारच्या मोकळ्या प्लॉटमध्ये गुडघाभर पाणी साचलंय आणि रात्री डासांनी झोप लागत नाही. आम्ही कुठं कुठं फिरलो, कोणी ऐकत नाही. कृपया ते पाणी काढून फवारणी करा.",Marathi,Public Health,llm_generated
+871,"रस्त्यावर मेलेला बैल पडलाय, कुत्री लचके तोडतायत",Marathi,Public Health,llm_generated
+872,"प्राथमिक आरोग्य केंद्रासमोर वापरलेले सलाईनचे पाईप फेकलेत",Marathi,Public Health,llm_generated
+873,"चायनीजच्या गाड्यांवाले गटाराशेजारीच भांडी धुतात",Marathi,Public Health,llm_generated
+874,"गावात शौचालयं बांधली पण पाणी नाही, म्हणून लोक परत उघड्यावर जातात",Marathi,Public Health,llm_generated
+875,"मासळी बाजारातलं घाण पाणी रस्त्यावर, माश्यांचा उच्छाद",Marathi,Public Health,llm_generated
+876,"जुन्या बंद पडलेल्या पाणवठ्यात शेवाळलेलं पाणी आहे, त्यात अळ्या वळवळतायत",Marathi,Public Health,llm_generated
+877,"धूरफवारणी दुपारी करतात तेव्हा डास नसतातच, संध्याकाळी करा",Marathi,Public Health,llm_generated
+878,"कत्तलखान्याचं रक्त आणि घाण उघड्या नाल्यात सोडतात",Marathi,Public Health,llm_generated
+879,"अंगणवाडीच्या आवारात पावसाचे पाणी साचून डबके तयार झाले आहे. लहान मुलांना डासांमुळे आजार होण्याचा धोका असल्याने कृपया तात्काळ उपाययोजना करावी.",Marathi,Public Health,llm_generated
+880,"डास खूप वाढलेत",Marathi,Public Health,llm_generated
+881,"हातगाडीवर कापलेलं फळ उघडं ठेवून विकतात, त्यावर माश्या बसलेल्या असतात",Marathi,Public Health,llm_generated
+882,"विहिरीत मेलेलं माकड पडलंय आणि लोक त्याच विहिरीचं पाणी पितात",Marathi,Public Health,llm_generated
+883,"जिल्हा परिषद शाळेच्या छतावर पाणी साचतं, वर अळ्या आणि खाली वर्गात डास",Marathi,Public Health,llm_generated
+884,"मोकाट कुत्र्यांनी आठवड्यात चार पोरांना चावलंय, काहीतरी करा",Marathi,Public Health,llm_generated
+885,"नदीपात्रात लोक सकाळी शौचाला जातात, आणि तेच पाणी पुढचं गाव पितं",Marathi,Public Health,llm_generated
+886,"शाळेत मुलांना खोकला-ताप आहे, आजूबाजूला सगळी घाण आहे",Marathi,Public Health,llm_generated
+887,"बाजार समितीच्या आवारात रोज शेकडो शेतकरी आणि हमाल येतात. पण तिथं एकच मुतारी आहे आणि तीही नेहमी घाणीने भरलेली असते. त्यामुळे लोक आवाराच्या भिंतीलगतच उघड्यावर जातात. नवीन स्वच्छतागृह आणि रोजची साफसफाई गरजेची आहे.",Marathi,Public Health,llm_generated
+888,"कालव्याच्या दारात मेलेली म्हैस अडकलीय",Marathi,Public Health,llm_generated
+889,"यात्रेच्या काळात देवळाजवळ अस्वच्छता, सगळीकडं घाण आणि माश्या",Marathi,Public Health,llm_generated
+890,"दर्ग्याजवळ मेलेली शेळी पडलीय, उचला",Marathi,Public Health,llm_generated
+891,"सगळ्या वस्तीत ताप आहे, कुणी विचारत नाही",Marathi,Public Health,llm_generated
+892,"बंद विहिरीत पाणी कुजलय डास फार झालेत",Marathi,Public Health,llm_generated
+893,"दूध डेअरीचं आंबलेलं पाणी मागं सोडतात, घाण वास आणि माश्या",Marathi,Public Health,llm_generated
+894,"हॉटेलवाले तळलेलं तेल पुन्हा पुन्हा वापरतात, त्यांची तपासणी करा",Marathi,Public Health,llm_generated
+895,"रेल्वे रुळांच्या कडेला डबकी आहेत, आमच्या वस्तीत डास तिथूनच येतात",Marathi,Public Health,llm_generated
+896,"फवारणी झाली असं रजिस्टरमध्ये लिहिलंय पण प्रत्यक्षात कोणी आलंच नाही",Marathi,Public Health,llm_generated
+897,"नमस्कार. आमच्या गावातील ग्रामपंचायतीच्या जुन्या इमारतीमागे गेल्या पावसाळ्यापासून पाणी साचून आहे. आजूबाजूच्या घरांमध्ये हिवतापाचे रुग्ण आढळले आहेत. ते पाणी उपसून तिथं मुरुम टाकला तर हा त्रास कायमचा थांबेल असं वाटतं.",Marathi,Public Health,llm_generated
+898,"शेतरस्त्यावर मेलेलं रानडुक्कर पडलंय, कुत्री ओढतायत",Marathi,Public Health,llm_generated
+899,"भेळवाले गटाराच्या कडेलाच गाडी लावतात, वरून माश्या बसतात",Marathi,Public Health,llm_generated
+900,"तक्रार केली पण अजून कोणी औषध फवारायला आलं नाही.",Marathi,Public Health,llm_generated
+901,"Hawkers have taken over the entire footpath near the station",English,Encroachment,llm_generated
+902,"Shops on the market road have extended their counters onto the footpath, so pedestrians have to walk on the road with the traffic.",English,Encroachment,llm_generated
+903,"car parked on footpath everyday blocking school kids",English,Encroachment,llm_generated
+904,"Respected Sir, an illegal three-storey construction is coming up on the open space reserved for a garden in our layout. Work continues at night to avoid notice. The residents have no other open space for children. We request immediate inspection and stoppage of work.",English,Encroachment,llm_generated
+905,"Vegetable carts block the bus stand entrance every evening.",English,Encroachment,llm_generated
+906,"A house owner has built a ramp and steps right out onto the public road.",English,Encroachment,llm_generated
+907,"Garage owner repairing vehicles on the footpath, oil spilled everywhere.",English,Encroachment,llm_generated
+908,"Please remove the tea stall built on the drain cover near the hospital.",English,Encroachment,llm_generated
+909,"Why do shops keep goods outside till the middle of the road? Ambulances can't pass.",English,Encroachment,llm_generated
+910,"footpath fully occupied by hawkers cant walk",English,Encroachment,llm_generated
+911,"Your team comes once in two months, removes the carts for one day and by evening everyone is back. The same hawkers pay someone and sit there again. Either make a proper hawking zone or stop pretending to take action.",English,Encroachment,llm_generated
+912,"Illegal shed built on government land beside the canal",English,Encroachment,llm_generated
+913,"Two-wheelers parked all over the pavement outside the bank.",English,Encroachment,llm_generated
+914,"Someone has fenced off part of the village gaothan road for their own use.",English,Encroachment,llm_generated
+915,"Tempos and trucks parked permanently on the service road.",English,Encroachment,llm_generated
+916,"Wedding pandal put up blocking the entire lane for three days without permission.",English,Encroachment,llm_generated
+917,"Flex banners tied on the footpath railings, cannot see oncoming traffic.",English,Encroachment,llm_generated
+918,"Shopkeeper has covered the gutter with a slab and extended his shop over it.",English,Encroachment,llm_generated
+919,"cattle tied on the footpath, dung everywhere",English,Encroachment,llm_generated
+920,"My father uses a wheelchair and there is no way for him to go out anymore. The footpath outside our building is completely taken by a fruit seller, and the road is full of parked bikes. Last week he nearly got hit by an auto. Please clear at least this one stretch.",English,Encroachment,llm_generated
+921,"A scrap dealer has encroached on part of the school playground.",English,Encroachment,llm_generated
+922,"Illegal extra floor being added on the building next door, no permission board displayed.",English,Encroachment,llm_generated
+923,"Auto rickshaws parked on the footpath near the college gate.",English,Encroachment,llm_generated
+924,"The road near the temple has shrunk to half its width due to stalls on both sides.",English,Encroachment,llm_generated
+925,"Builder has dumped construction material on the road for months.",English,Encroachment,llm_generated
+926,"pan tapri on the corner extends on road, people stand there smoking",English,Encroachment,llm_generated
+927,"Please check the permission for the new shop being built on the pavement opposite the ward office.",English,Encroachment,llm_generated
+928,"Hawkers sitting right on the zebra crossing",English,Encroachment,llm_generated
+929,"The footpath on both sides of the main market road is roughly two metres wide. At present almost the entire width is occupied by hawkers, display stands and parked two-wheelers. Pedestrians, including school children, are forced onto the carriageway during peak hours.",English,Encroachment,llm_generated
+930,"Someone is building a compound wall that takes over part of the lane.",English,Encroachment,llm_generated
+931,"Encroached road near the bus depot, buses cannot turn",English,Encroachment,llm_generated
+932,"Food carts parked at the hospital gate, patients' vehicles can't enter.",English,Encroachment,llm_generated
+933,"illegal hoarding put up on the footpath",English,Encroachment,llm_generated
+934,"Bike showroom keeps new vehicles on the footpath every day.",English,Encroachment,llm_generated
+935,"I wish to report unauthorised construction of shops on land along the highway service road. The structures are blocking visibility at the junction.",English,Encroachment,llm_generated
+936,"Footpath gone, only stalls",English,Encroachment,llm_generated
+937,"Parking on both sides of the narrow lane, fire brigade won't be able to enter.",English,Encroachment,llm_generated
+938,"A kiosk has been installed in the middle of the footpath overnight.",English,Encroachment,llm_generated
+939,"Hawkers use the public garden entrance as their market",English,Encroachment,llm_generated
+940,"The furniture shop keeps sofas and beds on the footpath all day.",English,Encroachment,llm_generated
+941,"Is there any designated hawking zone in our ward? These vendors say they have permission.",English,Encroachment,llm_generated
+942,"Builders took over the nala bank and started construction",English,Encroachment,llm_generated
+943,"footpth blocked by tyre shop",English,Encroachment,llm_generated
+944,"Old abandoned vehicles parked on the road for a year, now it has become a dumping spot.",English,Encroachment,llm_generated
+945,"Shopkeepers have put iron grills on the footpath to reserve parking for customers.",English,Encroachment,llm_generated
+946,"New sheds coming up on the open ground behind the school without permission.",English,Encroachment,llm_generated
+947,"Hotel has put tables and chairs on the pavement",English,Encroachment,llm_generated
+948,"Good afternoon. The lane leading to our housing society is quite narrow, and over the past year several people have started parking cars on it permanently. Emergency vehicles would find it very difficult to enter. We request that no-parking boards be installed and the lane kept clear.",English,Encroachment,llm_generated
+949,"Encroachment removed last month, everyone is back again.",English,Encroachment,llm_generated
+950,"Complaint registered, still footpath not cleared.",English,Encroachment,llm_generated
+951,"फुटपाथ पर ठेले वालों का कब्ज़ा है",Hindi,Encroachment,llm_generated
+952,"दुकानदारों ने अपना सामान आधी सड़क तक फैला रखा है, बाज़ार में गाड़ी तो छोड़ो पैदल चलना भी मुश्किल है।",Hindi,Encroachment,llm_generated
+953,"फुटपाथ पे बाइकें खड़ी रहती हैं",Hindi,Encroachment,llm_generated
+954,"सेवा में, अतिक्रमण विभाग, नगर निगम। हमारे मोहल्ले में सार्वजनिक शौचालय के पास की सरकारी ज़मीन पर कुछ लोगों ने पक्की दुकानें बना ली हैं। इससे रास्ता संकरा हो गया है और शौचालय तक पहुँचना कठिन हो गया है। कृपया जाँच कर अवैध निर्माण हटवाने की कार्रवाई करें।",Hindi,Encroachment,llm_generated
+955,"स्कूल के गेट के सामने समोसे-चाट के ठेले खड़े रहते हैं, छुट्टी के वक्त बच्चे सड़क पर आ जाते हैं।",Hindi,Encroachment,llm_generated
+956,"एक मकान मालिक ने अपना चबूतरा गली में दो फुट आगे बढ़ा दिया है।",Hindi,Encroachment,llm_generated
+957,"भाई ये फुटपाथ चलने के लिए है या दुकान लगाने के लिए?",Hindi,Encroachment,llm_generated
+958,"नाले के ऊपर लोगों ने कब्ज़ा करके टीन शेड डाल दिए हैं",Hindi,Encroachment,llm_generated
+959,"अस्पताल के सामने फल वालों की वजह से एंबुलेंस अंदर नहीं जा पाती।",Hindi,Encroachment,llm_generated
+960,"ट्रांसपोर्ट वाले गली में ट्रक खड़े करके चले जाते हैं, हफ्तों नहीं हटाते",Hindi,Encroachment,llm_generated
+961,"हर बार अतिक्रमण हटाओ अभियान का शोर होता है। गाड़ी आती है, दो-चार गरीब ठेले वालों का सामान उठाती है और बड़े दुकानदारों का पक्का अतिक्रमण वैसे ही रहता है। ये भेदभाव बंद होना चाहिए, कार्रवाई सब पर बराबर हो।",Hindi,Encroachment,llm_generated
+962,"तालाब की ज़मीन पर अवैध प्लॉटिंग हो रही है",Hindi,Encroachment,llm_generated
+963,"मोबाइल दुकान वाले फुटपाथ पर छतरी लगाकर सामान बेचते हैं",Hindi,Encroachment,llm_generated
+964,"गाँव की चरागाह की ज़मीन पर कुछ लोगों ने खेती शुरू कर दी है।",Hindi,Encroachment,llm_generated
+965,"सर्विस रोड पर ढाबे वालों ने खाट और टेबल डाल रखी हैं",Hindi,Encroachment,llm_generated
+966,"रोज़ शाम गली के बीच में कैरम और ताश की टेबल लगा देते हैं, गाड़ी नहीं निकलती",Hindi,Encroachment,llm_generated
+967,"खंभों और पेड़ों पर बड़े-बड़े होर्डिंग लगे हैं, मोड़ पर सामने कुछ दिखता नहीं",Hindi,Encroachment,llm_generated
+968,"डेयरी वालों ने भैंसें सड़क पर ही बाँध रखी हैं",Hindi,Encroachment,llm_generated
+969,"हमारे घर के ठीक सामने एक आदमी ने कबाड़ का गोदाम बना लिया है और पूरा सामान सड़क पर फैला रखा है। रात को उसमें आग लगने का डर रहता है। घर से निकलना और गाड़ी निकालना दोनों बंद हो गए हैं। कई बार शिकायत कर चुके हैं, कृपया कुछ कीजिए।",Hindi,Encroachment,llm_generated
+970,"सरकारी स्कूल की बाउंड्री से सटाकर दुकानें बना दीं",Hindi,Encroachment,llm_generated
+971,"बगल में बिना नक्शा पास कराए चौथी मंज़िल बन रही है",Hindi,Encroachment,llm_generated
+972,"कॉलेज के बाहर ई-रिक्शा वालों ने फुटपाथ पर ही स्टैंड बना लिया है",Hindi,Encroachment,llm_generated
+973,"मंदिर के आसपास फूल-प्रसाद वालों ने पूरा रास्ता घेर लिया है",Hindi,Encroachment,llm_generated
+974,"मकान बनाने वाले ने सरिया और ईंटें आधी गली में रख दी हैं",Hindi,Encroachment,llm_generated
+975,"पान की गुमटी चौराहे के बीच रख दी है, ट्रैफिक फँसता है",Hindi,Encroachment,llm_generated
+976,"पुलिस चौकी के सामने ही अवैध खोखे बन गए हैं, कोई कुछ नहीं कहता",Hindi,Encroachment,llm_generated
+977,"बस स्टॉप के शेड के नीचे ही दुकानें लग गई हैं, यात्री धूप में खड़े रहते हैं",Hindi,Encroachment,llm_generated
+978,"स्टेशन रोड पर दोनों तरफ लगभग पचास ठेले स्थायी रूप से खड़े रहते हैं। शाम के समय सड़क की चौड़ाई आधी रह जाती है और बसें आगे नहीं बढ़ पातीं। अगर इनके लिए पास के खाली मैदान में हॉकर ज़ोन बना दिया जाए तो सबकी समस्या हल हो सकती है।",Hindi,Encroachment,llm_generated
+979,"किसी ने सार्वजनिक कुएँ के चारों तरफ दीवार बना ली है और अब उसे अपना बताता है",Hindi,Encroachment,llm_generated
+980,"मंडी के गेट पर ट्रैक्टर-ट्रॉली खड़े रहते हैं, अंदर कोई नहीं जा पाता",Hindi,Encroachment,llm_generated
+981,"दवाखाने के सामने चाय वाले ने बेंच डालकर पूरा रास्ता घेर लिया",Hindi,Encroachment,llm_generated
+982,"पुल पर अवैध होर्डिंग लगे हैं",Hindi,Encroachment,llm_generated
+983,"मिस्त्री की दुकान वाला फुटपाथ पर ही वेल्डिंग करता है, चिंगारियाँ उड़ती हैं",Hindi,Encroachment,llm_generated
+984,"निवेदन है कि हमारे वार्ड के सामुदायिक भवन की खाली जगह पर कुछ लोगों ने अपनी गाड़ियाँ और सामान रखकर कब्ज़ा कर लिया है। इससे भवन का उपयोग सार्वजनिक कार्यक्रमों के लिए नहीं हो पा रहा।",Hindi,Encroachment,llm_generated
+985,"फुटपाथ नाम की चीज़ ही नहीं बची",Hindi,Encroachment,llm_generated
+986,"गली में लोग अपनी कारें हमेशा के लिए खड़ी कर देते हैं, कचरा गाड़ी अंदर नहीं आ पाती",Hindi,Encroachment,llm_generated
+987,"पार्क के गेट पर गुब्बारे और खिलौने वालों का डेरा",Hindi,Encroachment,llm_generated
+988,"बर्तन की दुकान वाले फुटपाथ पर बड़े-बड़े ड्रम और टब रख देते हैं",Hindi,Encroachment,llm_generated
+989,"क्या इन ठेले वालों के पास लाइसेंस है? कृपया जाँच करें",Hindi,Encroachment,llm_generated
+990,"नदी के किनारे रात में मिट्टी डालकर ज़मीन भरी जा रही है और प्लॉट काटे जा रहे हैं",Hindi,Encroachment,llm_generated
+991,"टायर वाले ने फुटपाथ घेरा हुआ हे",Hindi,Encroachment,llm_generated
+992,"सालों से खड़ी कबाड़ गाड़ियाँ सड़क पर, हटवाइए",Hindi,Encroachment,llm_generated
+993,"दुकानदारों ने फुटपाथ पर पत्थर और ड्रम रखकर अपनी पार्किंग की जगह बना ली है",Hindi,Encroachment,llm_generated
+994,"मैरिज हॉल वाले मेहमानों की गाड़ियाँ हमारी गली में खड़ी करवाते हैं",Hindi,Encroachment,llm_generated
+995,"मोमो वाले ने फुटपाथ पर ही गैस सिलेंडर रखकर स्टॉल लगा लिया है, खतरा है",Hindi,Encroachment,llm_generated
+996,"नमस्कार जी। हमारी कॉलोनी के मुख्य द्वार के सामने पिछले कुछ महीनों से हर शाम सब्ज़ी बाज़ार लगने लगा है। बाज़ार से हमें कोई आपत्ति नहीं, लेकिन गेट पूरी तरह बंद हो जाता है और बुज़ुर्गों व बच्चों को आने-जाने में दिक्कत होती है। निवेदन है कि बाज़ार को थोड़ा आगे खाली जगह पर लगवाया जाए।",Hindi,Encroachment,llm_generated
+997,"अतिक्रमण हटाने वाली टीम आने से पहले ही इन लोगों को खबर लग जाती है",Hindi,Encroachment,llm_generated
+998,"दो महीने से शिकायत पेंडिंग है, फुटपाथ अब भी खाली नहीं हुआ",Hindi,Encroachment,llm_generated
+999,"बस स्टैंड के अंदर तक प्राइवेट गाड़ियाँ खड़ी रहती हैं",Hindi,Encroachment,llm_generated
+1000,"गाँव के रास्ते पर लोगों ने भूसे और लकड़ी के ढेर लगा दिए हैं, बैलगाड़ी भी नहीं निकलती",Hindi,Encroachment,llm_generated
+1001,"फुटपाथवर फेरीवाल्यांनी पूर्ण कब्जा केलाय",Marathi,Encroachment,llm_generated
+1002,"कापड दुकानदारांनी दुकानाबाहेर पत्र्याचे शेड वाढवून पुढे आणलेत, रस्ता अर्धा झालाय.",Marathi,Encroachment,llm_generated
+1003,"पदपथावर गाड्या लावल्या जातात",Marathi,Encroachment,llm_generated
+1004,"मा. अतिक्रमण विभाग प्रमुख यांना विनंती की गावठाणातील सार्वजनिक रस्त्यावर एका व्यक्तीने पक्के बांधकाम करून रस्ता बंद केला आहे. त्यामुळे पलीकडील वस्तीतील नागरिकांना मोठा वळसा घालून जावे लागते. कृपया मोजणी करून अतिक्रमण हटवावे ही विनंती.",Marathi,Encroachment,llm_generated
+1005,"एसटी स्टँडच्या दारातच वडापाववाले उभे असतात, प्रवाशांना आत जाता येत नाही",Marathi,Encroachment,llm_generated
+1006,"एका घरमालकाने गल्लीत पायऱ्या आणि ओटा पुढे काढलाय, आता टेम्पो आत येत नाही",Marathi,Encroachment,llm_generated
+1007,"अहो इथं चालायचं कुठून? पूर्ण फुटपाथ हातगाड्यांनी भरलाय",Marathi,Encroachment,llm_generated
+1008,"ओढ्याच्या काठावर लोकांनी भिंती बांधून ओढा अरुंद केलाय",Marathi,Encroachment,llm_generated
+1009,"ग्रामीण रुग्णालयासमोर रिक्षावाल्यांनी स्टँड केलाय, रुग्णवाहिका अडकते",Marathi,Encroachment,llm_generated
+1010,"गल्लीत ट्रॅक्टर-ट्रॉल्या कायम उभ्या असतात",Marathi,Encroachment,llm_generated
+1011,"अतिक्रमण हटाव मोहीम म्हणजे फक्त फोटोसाठी असते. पथक आलं की टपऱ्या मागे सरकतात आणि पथक गेलं की अर्ध्या तासात परत जागेवर. ओळखीपाळखी असलेल्यांना कोणी हात लावत नाही. असं किती दिवस चालणार?",Marathi,Encroachment,llm_generated
+1012,"गायरानावर अनधिकृत बांधकाम सुरू आहे",Marathi,Encroachment,llm_generated
+1013,"पतसंस्थेसमोर फुटपाथवर टू व्हीलरची रांग, लोकांना रस्त्यावरून चालावं लागतं",Marathi,Encroachment,llm_generated
+1014,"गावच्या पाणंद रस्त्यावर एका शेतकऱ्याने कुंपण घालून रस्ता शेतात घेतलाय",Marathi,Encroachment,llm_generated
+1015,"हायवेलगत गॅरेजवाल्यांनी जुन्या गाड्या सर्व्हिस रोडवरच उभ्या केल्यात",Marathi,Encroachment,llm_generated
+1016,"लग्नासाठी रस्त्यावर मांडव घातलाय, तीन दिवस रस्ता बंद",Marathi,Encroachment,llm_generated
+1017,"चौकात मोठमोठे फ्लेक्स लावलेत, वळणावर समोरचं काही दिसत नाही",Marathi,Encroachment,llm_generated
+1018,"रस्त्यावरच बकऱ्या बांधून ठेवतात, लेंड्या आणि घाण पसरते",Marathi,Encroachment,llm_generated
+1019,"माझी आई अंध आहे आणि रोज सकाळी आम्ही तिला मंदिरात घेऊन जातो. पण वाटेतला फुटपाथ भाजीवाल्यांनी आणि पार्क केलेल्या गाड्यांनी पूर्ण भरलेला असतो. गेल्या आठवड्यात ती रस्त्यावर उतरल्यावर एका दुचाकीने तिला धक्का दिला. कृपया हा फुटपाथ मोकळा करा.",Marathi,Encroachment,llm_generated
+1020,"जिल्हा परिषद शाळेच्या मैदानात भंगारवाल्यानं माल टाकलाय",Marathi,Encroachment,llm_generated
+1021,"शेजारच्या इमारतीत परवानगी नसताना पाचवा मजला चढवतायत",Marathi,Encroachment,llm_generated
+1022,"कॉलेजसमोर पदपथावर चहाच्या टपऱ्या",Marathi,Encroachment,llm_generated
+1023,"यात्रा संपली तरी खेळणीवाल्यांचे स्टॉल रस्त्यावरून हटलेले नाहीत",Marathi,Encroachment,llm_generated
+1024,"बिल्डरनं वाळू आणि खडी रस्त्यावरच ओतून ठेवलीय",Marathi,Encroachment,llm_generated
+1025,"पानटपरीवाल्याने टपरीपुढं बाकडं टाकलंय, पोरं तिथं बसून रस्ता अडवतात",Marathi,Encroachment,llm_generated
+1026,"ग्रामपंचायतीच्या जागेवर कुणीतरी पत्र्याची खोली बांधलीय",Marathi,Encroachment,llm_generated
+1027,"रेल्वे स्टेशनबाहेर खासगी जीपवाल्यांनी रस्त्यालाच वाहनतळ केलाय",Marathi,Encroachment,llm_generated
+1028,"आठवडे बाजाराच्या दिवशी गावातील मुख्य रस्त्यावर दोन्ही बाजूंनी विक्रेते बसतात. त्यामुळे एसटी बस गावात येऊ शकत नाही आणि प्रवाशांना वेशीबाहेर उतरावं लागतं. बाजारासाठी शेजारच्या मोकळ्या मैदानात जागा ठरवून दिली तर रस्ता मोकळा राहील.",Marathi,Encroachment,llm_generated
+1029,"स्मशानभूमीच्या जागेवर अतिक्रमण झालंय, शेजाऱ्यानं कुंपणाची भिंत पुढे सरकवली",Marathi,Encroachment,llm_generated
+1030,"कारखान्याच्या रस्त्यावर ऊस ट्रॅक्टरांची रांग दिवसरात्र उभी, गावाचा रस्ता बंद",Marathi,Encroachment,llm_generated
+1031,"मेडिकलवाल्यांनी दवाखान्याच्या पायऱ्यांपर्यंत शेड आणलंय",Marathi,Encroachment,llm_generated
+1032,"पुलाच्या कठड्यावर अनधिकृत बॅनर",Marathi,Encroachment,llm_generated
+1033,"वेल्डिंगवाला रस्त्यावरच लोखंडी ग्रील ठेवून काम करतो",Marathi,Encroachment,llm_generated
+1034,"विनंती की नगरपरिषदेच्या उद्यानालगतच्या पदपथावर एका हॉटेलचालकाने कायमस्वरूपी शेड उभारले आहे. त्यामुळे उद्यानात येणाऱ्या ज्येष्ठ नागरिकांना रस्त्यावरून चालावे लागते.",Marathi,Encroachment,llm_generated
+1035,"फुटपाथ उरलाच नाही",Marathi,Encroachment,llm_generated
+1036,"रात्री गल्लीत ट्रकवाले गाड्या लावून झोपतात, सकाळी कोणाला गाडी काढता येत नाही",Marathi,Encroachment,llm_generated
+1037,"उद्यानात आत येऊन फेरीवाले बसतात",Marathi,Encroachment,llm_generated
+1038,"सिमेंटच्या दुकानदाराने फुटपाथवर पोती रचून ठेवलीत",Marathi,Encroachment,llm_generated
+1039,"अतिक्रमणाची तक्रार कुठं करायची, हेच पोर्टल बरोबर आहे का?",Marathi,Encroachment,llm_generated
+1040,"कालव्याच्या भरावावर लोकांनी घरं बांधायला सुरुवात केलीय",Marathi,Encroachment,llm_generated
+1041,"टायरवाल्यानं पूर्ण फुटपाथ अडवलय",Marathi,Encroachment,llm_generated
+1042,"पोलीस जप्तीच्या जुन्या गाड्या रस्त्याच्या कडेला वर्षानुवर्षे पडून आहेत",Marathi,Encroachment,llm_generated
+1043,"दुकानदारांनी फुटपाथवर लोखंडी पायऱ्या लावल्यात, चालताना पाय अडकतो",Marathi,Encroachment,llm_generated
+1044,"हॉस्पिटलवाले रुग्णांच्या नातेवाईकांना आमच्या गल्लीत गाड्या लावायला सांगतात",Marathi,Encroachment,llm_generated
+1045,"रस्त्याच्या कडेला कायमस्वरूपी फटाक्यांचं दुकान थाटलंय, आग लागली तर?",Marathi,Encroachment,llm_generated
+1046,"नमस्कार. आमच्या भागातील मुख्य रस्ता नुकताच रुंद केला, याबद्दल धन्यवाद. पण रुंद केलेल्या जागेवर आता दुकानदारांनी आपली वाहनं आणि माल ठेवायला सुरुवात केली आहे. त्यामुळे रुंदीकरणाचा काहीच फायदा होत नाही. कृपया इथं नो पार्किंगचे फलक लावून नियमित तपासणी करावी.",Marathi,Encroachment,llm_generated
+1047,"मागच्या महिन्यात टपऱ्या काढल्या, आता परत तिथंच उभ्या",Marathi,Encroachment,llm_generated
+1048,"तक्रार करून महिना झाला, अजून अतिक्रमण तसंच आहे",Marathi,Encroachment,llm_generated
+1049,"एकाने सार्वजनिक रस्त्यावर लोखंडी गेट लावून रस्ता बंद केलाय",Marathi,Encroachment,llm_generated
+1050,"चावडीसमोरच्या मोकळ्या जागेत एकानं दुकान बांधायला सुरुवात केलीय, कोणी अडवत नाही",Marathi,Encroachment,llm_generated
+1051,"City bus to the industrial area never comes on time",English,Other,llm_generated
+1052,"The traffic signal at the main chowk has been blinking yellow for a week. There are near-misses every evening during rush hour.",English,Other,llm_generated
+1053,"loudspeaker from function hall till 1 am daily",English,Other,llm_generated
+1054,"Respected Sir, I applied for my child's birth certificate at the ward office over six weeks ago. Each time I visit, I am told the file is pending signature. There is no online status update either. Kindly look into the delay and advise on the expected date of issue.",English,Other,llm_generated
+1055,"Big tree branch hanging dangerously over the school gate.",English,Other,llm_generated
+1056,"Stray cattle sitting in the middle of the highway at night, accidents happening.",English,Other,llm_generated
+1057,"Swings and slides in the municipal park are broken, kids are getting hurt.",English,Other,llm_generated
+1058,"How do I pay property tax online? The website keeps giving an error.",English,Other,llm_generated
+1059,"Construction work next door goes on with drilling noise till late night.",English,Other,llm_generated
+1060,"bus stop shelter roof broken, people standing in rain",English,Other,llm_generated
+1061,"The last bus to our village has been cancelled without any notice. Students and factory workers are now stuck in town after 7 pm and have to pay double for shared jeeps. Who decided this and why were we not informed? Restore the service immediately.",English,Other,llm_generated
+1062,"Public library has been closed for renovation for a year now.",English,Other,llm_generated
+1063,"Stray dogs chasing two-wheelers near the college, very dangerous.",English,Other,llm_generated
+1064,"Signal timer is too short for pedestrians to cross at the hospital junction.",English,Other,llm_generated
+1065,"Property tax bill shows dues that we already paid last year.",English,Other,llm_generated
+1066,"When will community hall booking open for next month?",English,Other,llm_generated
+1067,"The garden near the bus depot stays locked during morning walk hours.",English,Other,llm_generated
+1068,"Firecracker shop operating inside a residential building, fire risk.",English,Other,llm_generated
+1069,"Tree fell across the road during the storm and nobody has cleared it.",English,Other,llm_generated
+1070,"We are trying to get a death certificate for my father so that my mother can claim his pension. It has been two months and we have visited the office eight times. She is old and cannot keep travelling. Please help us get this done.",English,Other,llm_generated
+1071,"DJ in the procession blasted music outside the hospital at night",English,Other,llm_generated
+1072,"No ramp at the ward office for wheelchair users.",English,Other,llm_generated
+1073,"Traffic signal not working near the railway crossing",English,Other,llm_generated
+1074,"Please arrange more buses on the market route during the festival season.",English,Other,llm_generated
+1075,"Monkeys entering houses in our colony and snatching food from children.",English,Other,llm_generated
+1076,"Is there a helpline to report a fallen electric wire? Not sure if it is the electricity board or the corporation.",English,Other,llm_generated
+1077,"Mobile tower being installed on a residential building, residents not informed.",English,Other,llm_generated
+1078,"public toilet charge 10 rs is too much for poor people",English,Other,llm_generated
+1079,"Cremation ground has no shed, people stand in the rain during last rites.",English,Other,llm_generated
+1080,"Speeding bikers racing on the bypass every Sunday night.",English,Other,llm_generated
+1081,"The bus stop near the district hospital has no seating and no timetable displayed. Elderly patients often wait for over an hour without knowing when the next bus will come. A shelter and a printed schedule would help a lot.",English,Other,llm_generated
+1082,"Factory siren goes off at 5 am, the whole area wakes up",English,Other,llm_generated
+1083,"Our names are missing from the voter list, where do we apply?",English,Other,llm_generated
+1084,"Open gym equipment in the garden is rusted and loose.",English,Other,llm_generated
+1085,"Kindly install a traffic signal at the school junction, crossing is very risky.",English,Other,llm_generated
+1086,"Horn honking all day outside our building because of the auto stand.",English,Other,llm_generated
+1087,"Stray bulls fighting in the market, two people got injured",English,Other,llm_generated
+1088,"Who do I contact for tree trimming permission? Branches are touching my roof.",English,Other,llm_generated
+1089,"Municipal school has no compound wall, outsiders roam inside.",English,Other,llm_generated
+1090,"I wish to request that the timings of the municipal swimming pool be extended in the evening. Many working people are unable to use it at the current timings.",English,Other,llm_generated
+1091,"Bus pass counter always closed",English,Other,llm_generated
+1092,"Loudspeakers at the ground for private events every weekend, no permission taken.",English,Other,llm_generated
+1093,"No traffic police at the junction, total chaos during school hours.",English,Other,llm_generated
+1094,"When will the new bridge be opened? It has been ready for months.",English,Other,llm_generated
+1095,"Abandoned well in the open ground with no cover, children play near it.",English,Other,llm_generated
+1096,"Beehive on the school building, children got stung.",English,Other,llm_generated
+1097,"sports ground used for parking during weddings, boys cant practice",English,Other,llm_generated
+1098,"Good morning. Our society would like to plant trees along the road outside our compound. We would like to know whether permission is needed from the garden department and whether the corporation can provide saplings. Kindly guide us on the procedure.",English,Other,llm_generated
+1099,"Application for trade licence pending for 3 months.",English,Other,llm_generated
+1100,"No reply from any department, just tell us whom to contact.",English,Other,llm_generated
+1101,"सिटी बस का कोई टाइम टेबल नहीं है",Hindi,Other,llm_generated
+1102,"चौराहे की ट्रैफिक लाइट तीन दिन से बंद है, ट्रैफिक पुलिस भी नहीं रहती, रोज़ जाम लगता है।",Hindi,Other,llm_generated
+1103,"मोहल्ले में रात 12 बजे तक डीजे बजता है",Hindi,Other,llm_generated
+1104,"सेवा में, कर विभाग, नगर निगम। मैंने अपने मकान के संपत्ति कर में नाम परिवर्तन हेतु तीन महीने पहले सभी दस्तावेज़ों सहित आवेदन जमा किया था। अब तक न कोई सूचना मिली है और न ही कार्यालय में संतोषजनक जवाब। कृपया मेरे आवेदन की स्थिति बताने की कृपा करें।",Hindi,Other,llm_generated
+1105,"आवारा सांड गली में घूमते हैं, बच्चों को मारने दौड़ते हैं",Hindi,Other,llm_generated
+1106,"पार्क में घास की जगह झाड़ियाँ उग आई हैं, माली महीनों से नहीं आया",Hindi,Other,llm_generated
+1107,"हमारे गाँव से तहसील जाने वाली सुबह की बस बंद कर दी गई है, बच्चे कॉलेज कैसे जाएँ?",Hindi,Other,llm_generated
+1108,"नगर निगम की वेबसाइट पर शिकायत का स्टेटस दिखता ही नहीं",Hindi,Other,llm_generated
+1109,"आटा चक्की वाला सुबह 5 बजे से मशीन चलाता है, बहुत शोर होता है",Hindi,Other,llm_generated
+1110,"भाई इस सिग्नल पर हरी बत्ती सिर्फ 10 सेकंड की है, आधी गाड़ियाँ निकल ही नहीं पातीं",Hindi,Other,llm_generated
+1111,"जन्म प्रमाणपत्र के लिए छह बार दफ्तर जा चुका हूँ। हर बार कोई नया कागज़ माँग लेते हैं और कहते हैं कल आना। इशारों में पैसे की बात भी करते हैं। सरकारी काम में आम आदमी कब तक धक्के खाएगा?",Hindi,Other,llm_generated
+1112,"सार्वजनिक वाचनालय की कुर्सियाँ टूटी पड़ी हैं",Hindi,Other,llm_generated
+1113,"आवारा कुत्तों ने मेरे बेटे को काट लिया, इनकी नसबंदी कब होगी?",Hindi,Other,llm_generated
+1114,"अस्पताल वाले चौराहे पर ज़ेब्रा क्रॉसिंग पूरी मिट गई है",Hindi,Other,llm_generated
+1115,"दुकान का लाइसेंस रिन्यू करवाना है, क्या प्रक्रिया है?",Hindi,Other,llm_generated
+1116,"शादी के लिए सामुदायिक भवन बुक करना है, किराया कितना है?",Hindi,Other,llm_generated
+1117,"पार्क सुबह 7 बजे खुलता है, थोड़ा जल्दी खोलिए",Hindi,Other,llm_generated
+1118,"एक घर के नीचे गैस सिलेंडरों का अवैध भंडार रखा है, कभी भी हादसा हो सकता है",Hindi,Other,llm_generated
+1119,"आँधी में पेड़ गिरकर बिजली के तारों पर अटक गया है",Hindi,Other,llm_generated
+1120,"हमारी बस्ती से अस्पताल तक कोई बस नहीं जाती और ऑटो वाले रात में दुगना किराया माँगते हैं। मेरी माँ को हफ्ते में दो बार डायलिसिस के लिए जाना पड़ता है। हम गरीब लोग हैं, हर बार इतना पैसा कहाँ से लाएँ। कृपया इस रूट पर कोई बस शुरू करवाइए।",Hindi,Other,llm_generated
+1121,"बारात में आधी रात को पटाखे, बुज़ुर्ग और बच्चे परेशान",Hindi,Other,llm_generated
+1122,"नगर निगम दफ्तर में बुज़ुर्गों के लिए बैठने की जगह नहीं",Hindi,Other,llm_generated
+1123,"बस डिपो की पूछताछ खिड़की पर कोई नहीं बैठता, फोन भी नहीं उठता",Hindi,Other,llm_generated
+1124,"ऑटो वाले मीटर से नहीं चलते, मनमाना किराया लेते हैं",Hindi,Other,llm_generated
+1125,"बंदरों ने छत की टंकी का ढक्कन तोड़ दिया है और घर में घुस आते हैं",Hindi,Other,llm_generated
+1126,"मोहल्ले में साँप निकला है, पकड़ने वाले को कैसे बुलाएँ?",Hindi,Other,llm_generated
+1127,"रात को पास की फैक्ट्री से तेज़ गंध और धुआँ आता है, साँस लेना मुश्किल",Hindi,Other,llm_generated
+1128,"सुलभ शौचालय में 5 रुपये की जगह 10 रुपये ले रहे हैं",Hindi,Other,llm_generated
+1129,"श्मशान घाट में लकड़ी की व्यवस्था नहीं, लोगों को बाहर से खरीदनी पड़ती है",Hindi,Other,llm_generated
+1130,"स्कूल छूटने के समय मेन रोड पर भारी ट्रक घुस आते हैं, बच्चों के लिए खतरा है",Hindi,Other,llm_generated
+1131,"शहर के बस स्टैंड से औद्योगिक क्षेत्र के लिए पहली बस सात बजे निकलती है, जबकि ज़्यादातर फैक्ट्रियों की शिफ्ट सात बजे ही शुरू होती है। इस वजह से मज़दूर रोज़ देर से पहुँचते हैं या निजी वाहन लेते हैं। पहली बस छह बजे कर दी जाए तो काफी लोगों को फायदा होगा।",Hindi,Other,llm_generated
+1132,"मैरिज गार्डन का साउंड रात 11 बजे के बाद भी चलता रहता है",Hindi,Other,llm_generated
+1133,"राशन कार्ड में नाम जुड़वाना है कहां जाएं",Hindi,Other,llm_generated
+1134,"स्टेडियम का गेट हमेशा बंद रहता है, बच्चे खेलने कहाँ जाएँ?",Hindi,Other,llm_generated
+1135,"चौराहे पर ट्रैफिक सिग्नल लगाने की ज़रूरत है, रोज़ टक्कर होती है",Hindi,Other,llm_generated
+1136,"गली में रोज़ रात को लड़के बाइक का साइलेंसर निकालकर घूमते हैं, बहुत शोर",Hindi,Other,llm_generated
+1137,"आवारा घोड़े रात भर गली में घूमते हैं",Hindi,Other,llm_generated
+1138,"हमारी गली का नाम बोर्ड पर गलत लिखा है, सही करवाइए",Hindi,Other,llm_generated
+1139,"नगर निगम स्कूल में शिक्षक कम हैं, एक टीचर तीन कक्षाएँ पढ़ाते हैं",Hindi,Other,llm_generated
+1140,"निवेदन है कि वरिष्ठ नागरिकों के लिए वार्ड में एक विश्राम केंद्र या बैठने की जगह बनाई जाए। अभी उनके पास सुबह-शाम बैठने के लिए कोई सार्वजनिक स्थान नहीं है।",Hindi,Other,llm_generated
+1141,"सिटी बस के कंडक्टर टिकट नहीं देते, पैसे रख लेते हैं",Hindi,Other,llm_generated
+1142,"पास के कारखाने से रात भर धड़-धड़ की आवाज़ आती है",Hindi,Other,llm_generated
+1143,"वन-वे में भी लोग उल्टी दिशा से आते हैं, कोई रोकता नहीं",Hindi,Other,llm_generated
+1144,"फुट ओवरब्रिज की सीढ़ियाँ बहुत ऊँची हैं, बुज़ुर्ग चढ़ नहीं पाते, लिफ्ट लगवाइए",Hindi,Other,llm_generated
+1145,"मैदान में पुराना बोरवेल खुला छोड़ दिया है, कोई बच्चा गिर सकता है",Hindi,Other,llm_generated
+1146,"आंगनवाड़ी की दीवार में दरारें हैं, बारिश में छत टपकती है",Hindi,Other,llm_generated
+1147,"मैदान में रोज़ ड्राइविंग सिखाने वाले गाड़ियाँ घुमाते हैं, बच्चे खेल नहीं पाते",Hindi,Other,llm_generated
+1148,"नमस्ते। हमारे मोहल्ले के युवाओं ने मिलकर एक छोटी लाइब्रेरी शुरू करने का विचार किया है। क्या नगर निगम के खाली कम्युनिटी रूम का उपयोग इसके लिए किया जा सकता है? इसके लिए किस विभाग से अनुमति लेनी होगी, कृपया मार्गदर्शन करें।",Hindi,Other,llm_generated
+1149,"विवाह पंजीकरण का आवेदन दो महीने से लंबित है",Hindi,Other,llm_generated
+1150,"हेल्पलाइन नंबर लगता ही नहीं, हमेशा बिज़ी आता है",Hindi,Other,llm_generated
+1151,"सकाळची एसटी रोज अर्धा तास उशिरा येते",Marathi,Other,llm_generated
+1152,"चौकातला सिग्नल आठवडाभर बंद आहे, संध्याकाळी गाड्या एकमेकांवर येतात.",Marathi,Other,llm_generated
+1153,"मिरवणुकीत डीजेचा आवाज इतका की सहन होत नाही",Marathi,Other,llm_generated
+1154,"मा. मुख्याधिकारी साहेब, आमच्या घराची घरपट्टी गेल्या वर्षीपेक्षा अचानक तिप्पट आकारण्यात आली आहे. घराच्या बांधकामात कोणताही बदल झालेला नाही. कृपया फेरमूल्यांकन करून योग्य कर आकारणी करावी ही विनंती.",Marathi,Other,llm_generated
+1155,"मोकाट जनावरं रस्त्यावर बसतात, रात्री गाड्या धडकतात",Marathi,Other,llm_generated
+1156,"बागेतली खेळणी गंजलीत, पोरांना लागतंय",Marathi,Other,llm_generated
+1157,"गावाकडची मुक्कामी एसटी बंद केली, आता पोरं शहरात अडकतात",Marathi,Other,llm_generated
+1158,"रहिवासी दाखला ऑनलाईन कसा काढायचा?",Marathi,Other,llm_generated
+1159,"शेजारी लग्नाच्या आधी आठ दिवस रात्री दोनपर्यंत स्पीकर लावलाय",Marathi,Other,llm_generated
+1160,"बस थांब्याचं शेड वाऱ्यानं उडून गेलं, आता उन्हात उभं राहावं लागतं",Marathi,Other,llm_generated
+1161,"महानगरपालिकेच्या वेबसाईटवर तक्रार केली की चोवीस तासात बंद असं दाखवतात. प्रत्यक्षात काम झालेलं नसतं. फोन केला तर कुणी उचलत नाही आणि कार्यालयात गेलं तर साहेब नाहीत. सामान्य माणसाने जायचं तरी कुठं?",Marathi,Other,llm_generated
+1162,"सार्वजनिक वाचनालयात वर्तमानपत्रंच येत नाहीत",Marathi,Other,llm_generated
+1163,"मोकाट कुत्र्यांनी शाळेच्या वाटेवर उच्छाद मांडलाय, पोरं घाबरतात",Marathi,Other,llm_generated
+1164,"शाळेसमोर झेब्रा क्रॉसिंग आणि वाहतूक पोलीस दोन्ही नाहीत",Marathi,Other,llm_generated
+1165,"घरपट्टी भरली तरी अजून पावती मिळाली नाही",Marathi,Other,llm_generated
+1166,"समाजमंदिर कार्यक्रमासाठी कसं बुक करायचं?",Marathi,Other,llm_generated
+1167,"उद्यान दुपारी बंद ठेवतात, मग आम्ही कधी जायचं?",Marathi,Other,llm_generated
+1168,"गल्लीत एकाने बेकायदेशीर गॅस रिफिलिंग सुरू केलंय, स्फोटाचा धोका आहे",Marathi,Other,llm_generated
+1169,"वादळात लिंबाचं मोठं झाड पडलंय, रस्ता बंद झालाय",Marathi,Other,llm_generated
+1170,"माझ्या मुलाला शिष्यवृत्तीसाठी रहिवासी दाखला लागतो. नगरपरिषदेत तीन आठवडे चकरा मारतोय, प्रत्येक वेळी साहेब रजेवर. अर्जाची शेवटची तारीख पुढच्या आठवड्यात आहे. कृपया लवकर दाखला मिळवून द्या, नाहीतर मुलाचं वर्ष वाया जाईल.",Marathi,Other,llm_generated
+1171,"मध्यरात्री मोटारसायकलचे हॉर्न वाजवत पोरं फिरतात",Marathi,Other,llm_generated
+1172,"प्रभाग कार्यालयात लोकांना बसायला खुर्च्या आणि प्यायला पाणी नाही",Marathi,Other,llm_generated
+1173,"रेल्वे फाटक बराच वेळ बंद राहतं, उड्डाणपूल कधी होणार?",Marathi,Other,llm_generated
+1174,"यात्रेच्या काळात जादा एसटी सोडा",Marathi,Other,llm_generated
+1175,"माकडं घरात घुसून भांडी पळवतात, पोरांना चावतात",Marathi,Other,llm_generated
+1176,"घराजवळ अजगर दिसला, सर्पमित्राचा नंबर द्या",Marathi,Other,llm_generated
+1177,"इमारतीच्या छतावर मोबाईल टॉवर उभारतायत, रहिवाशांना विचारलंच नाही",Marathi,Other,llm_generated
+1178,"स्मशानभूमीत दहनासाठी जास्तीचे पैसे मागतात",Marathi,Other,llm_generated
+1179,"कब्रस्तानाच्या भिंतीला भगदाड पडलंय, जनावरं आत जातात",Marathi,Other,llm_generated
+1180,"बायपासवर रात्री ट्रकवाले भरधाव गाड्या चालवतात",Marathi,Other,llm_generated
+1181,"आमच्या गावातून तालुक्याला जाण्यासाठी दिवसात फक्त दोन एसटी बस आहेत, सकाळी सातची आणि संध्याकाळी पाचची. दुपारी दवाखाना किंवा बँकेच्या कामासाठी जाणाऱ्यांना खासगी वाहनाशिवाय पर्याय नाही. दुपारी एक तरी फेरी वाढवावी अशी ग्रामस्थांची मागणी आहे.",Marathi,Other,llm_generated
+1182,"रात्री शेजारच्या फॅब्रिकेशन वर्कशॉपमध्ये ग्राइंडरचा आवाज चालू असतो",Marathi,Other,llm_generated
+1183,"आधार अपडेटचं केंद्र नगरपरिषदेत कोणत्या दिवशी सुरू असतं?",Marathi,Other,llm_generated
+1184,"क्रीडा संकुलाच्या मैदानावर लाइट नाही, संध्याकाळी सराव होत नाही",Marathi,Other,llm_generated
+1185,"बाजारपेठेतल्या एकेरी वाहतुकीच्या नियमाचं कुणीच पालन करत नाही",Marathi,Other,llm_generated
+1186,"दारू पिऊन पोरं रात्री गल्लीत गोंधळ घालतात",Marathi,Other,llm_generated
+1187,"मोकाट गाढवं रात्री ओरडतात आणि अंगणात घुसतात",Marathi,Other,llm_generated
+1188,"आमच्या रस्त्याला नाव आणि फलक नाही, पत्ता सांगताना अडचण येते",Marathi,Other,llm_generated
+1189,"नगरपालिकेच्या शाळेत मुलींसाठी स्वच्छतागृह नाही",Marathi,Other,llm_generated
+1190,"विनंती की नगरपरिषदेच्या अभ्यासिकेची वेळ रात्री दहापर्यंत वाढवावी. स्पर्धा परीक्षेची तयारी करणाऱ्या विद्यार्थ्यांना घरी अभ्यासाला जागा नसते.",Marathi,Other,llm_generated
+1191,"विद्यार्थी पास अजून मिळाला नाही, कॉलेज सुरू होऊन महिना झाला",Marathi,Other,llm_generated
+1192,"नवरात्रीत रात्री बारानंतरही गरबा आणि स्पीकर चालू असतात",Marathi,Other,llm_generated
+1193,"रिक्षावाले मीटरने जात नाहीत, स्टेशनवरून दुप्पट भाडं घेतात",Marathi,Other,llm_generated
+1194,"नदीवरचा जुना पूल कमकुवत झालाय तरी जड वाहनं अजून जातात",Marathi,Other,llm_generated
+1195,"बंद पडलेल्या खाणीच्या खड्ड्यात पाणी आहे, पोरं तिथं पोहायला जातात, धोका आहे",Marathi,Other,llm_generated
+1196,"जिल्हा परिषद शाळेच्या वर्गावरचे पत्रे उडून गेलेत, पावसात वर्ग भरत नाही",Marathi,Other,llm_generated
+1197,"आठवडे बाजारच्या दिवशी मैदानाचा पूर्ण चिखल होतो, पोरांना खेळता येत नाही",Marathi,Other,llm_generated
+1198,"नमस्कार. आमच्या भागातील ज्येष्ठ नागरिक संघाला दर आठवड्याला एकत्र बसण्यासाठी जागा हवी आहे. नगरपरिषदेच्या समाजमंदिराचा एक हॉल आठवड्यातून एकदा मिळू शकेल का? त्यासाठी अर्ज कुठे आणि कसा करावा याबाबत मार्गदर्शन करावे.",Marathi,Other,llm_generated
+1199,"बांधकाम परवानगीच्या फाईलबद्दल चौकशी केली तर कोणी उत्तर देत नाही",Marathi,Other,llm_generated
+1200,"कोणत्या कामासाठी कोणत्या विभागाकडे जायचं, याची एक यादी तरी कार्यालयात लावा",Marathi,Other,llm_generated
