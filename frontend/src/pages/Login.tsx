@@ -13,6 +13,7 @@ const DEMO: Record<RoleKey, string[][]> = {
   admin: [["Admin", "admin@example.com", "Admin@123"]],
 };
 
+
 /** One page for log in and sign up. Citizens create accounts here; officers and admins are created by the project team. */
 export default function Login({ mode }: { mode: "login" | "register" }) {
   const { t } = useTranslation();
@@ -27,7 +28,7 @@ export default function Login({ mode }: { mode: "login" | "register" }) {
   const isLogin = mode === "login";
   const [params, setParams] = useSearchParams();
   const asParam = params.get("as");
-  const role: RoleKey = isRole(asParam) ? asParam : "citizen";
+  const role: RoleKey = isRole(asParam) ? asParam : "Citizen";
   const pick = (r: RoleKey) => { setParams({ as: r }, { replace: true }); setError(""); setEmail(""); setPassword(""); };
 
   async function submit(e: FormEvent) {
