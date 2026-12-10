@@ -56,41 +56,4 @@ function Actions({ c, onDone }: { c: Complaint; onDone: () => void }) {
   );
 }
 
-export default function MyComplaints() {
-  const { t } = useTranslation();
-  const [rows, setRows] = useState<Complaint[] | null>(null);
-  const [filter, setFilter] = useState("all");
-  const [error, setError] = useState("");
 
-  const load = useCallback(async () => {
-    try {
-      const list = await api<Complaint[]>("/complaints/mine");
-      setRows(await Promise.all(list.map((c) => api<Complaint>(`/complaints/${c.id}`))));
-    } catch (e) { setError((e as Error).message); }
-  }, []);
-  useEffect(() => { load(); }, [load]);
-
-  const OPEN = ["in_review", "assigned", "in_progress", "reopened"];
-  const shown = (rows ?? []).filter((c) => filter === "all" || (filter === "open" ? OPEN.includes(c.status) : c.status === filter));
-  const pills: [string, string][] = [["all", t("complaint.allStatus")], ["open", t("complaint.open")], ["resolved", t("status.resolved")], ["closed", t("status.closed")]];
-  return (
-    <div className="section max-w-4xl space-y-5 py-8 lg:py-10">
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="mr-auto text-3xl sm:text-4xl">{t("nav.mine")}</h1>
-        <Link to="/new" className="btn btn-primary"><FilePlus2 size={16} />{t("nav.new")}</Link>
-      </div>
-      <div className="flex flex-wrap gap-2" role="group">
-        {pills.map(([k, label]) => (
-          <button key={k} onClick={() => setFilter(k)} aria-pressed={filter === k}
-            className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm font-semibold transition ${filter === k ? "border-brand-700 bg-brand-700 text-white" : "border-line bg-white text-ink hover:border-brand-300"}`}>{label}</button>
-        ))}
-      </div>
-      <ErrorBox message={error} />
-      {!rows && !error && <Spinner label={t("common.loading")} />}
-      {rows && shown.length === 0 && (
-        <div className="card flex flex-col items-center py-10 text-center"><EmptyIllustration className="w-44" /><p className="mt-3 text-ink-soft">{t("complaint.emptyMine")}</p></div>
-      )}
-      <div className="space-y-4">{shown.map((c) => <ComplaintCard key={c.id} c={c}><Actions c={c} onDone={load} /></ComplaintCard>)}</div>
-    </div>
-  );
-}
